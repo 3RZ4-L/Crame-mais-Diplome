@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cf76wkuovjhv2"]
+
+[ext_resource type="Texture2D" uid="uid://coqa7wp6ke1w2" path="res://assets/edt.png" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D" unique_id=291188468]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1563225731]
+offset_right = 1155.0
+offset_bottom = 647.0
+color = Color(0.92250836, 0.95359665, 0.9989663, 1)
+
+[node name="Panel" type="Panel" parent="ColorRect" unique_id=1715375756]
+modulate = Color(0.6509804, 0.7921569, 0.9254902, 1)
+self_modulate = Color(2.5873199, 5.8226557, 7.697841, 0.7254902)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0050000004
+anchor_top = 0.085
+anchor_right = 0.224
+anchor_bottom = 0.99100006
+offset_left = -0.4309454
+offset_top = 0.004940033
+offset_right = 0.27999878
+offset_bottom = -0.17706299
+
+[node name="edt" type="Sprite2D" parent="." unique_id=1517168883]
+position = Vector2(709.375, 348.5)
+scale = Vector2(0.41437495, 0.37977368)
+texture = ExtResource("1_wtcfe")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="edt" unique_id=1825906867]
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.091000006
+anchor_right = 0.98200005
+anchor_bottom = 0.97800004
+offset_left = -1000.88696
+offset_top = -706.64984
+offset_right = -999.59595
+offset_bottom = -707.48987
+layout_direction = 2
+theme_override_constants/separation = 9
+accessibility_region = true
+
+[node name="VBoxLundi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1811636747]
+layout_mode = 2
+
+[node name="VBoxMardi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=585491313]
+layout_mode = 2
+
+[node name="VBoxMercredi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=144847546]
+layout_mode = 2
+
+[node name="VBoxJeudi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=511331055]
+layout_mode = 2
+
+[node name="VBoxVendredi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1969823633]
+layout_mode = 2
+
+[node name="VBoxSamedi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=2146735446]
+layout_mode = 2
+
+[node name="VBoxDimanche" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1043828367]
+layout_mode = 2
