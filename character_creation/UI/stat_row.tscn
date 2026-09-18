@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpiyh2r7mgean"]
+
+[node name="StatRow" type="VBoxContainer" unique_id=1380926722]
+
+[node name="StatName" type="Label" parent="." unique_id=2147162192]
+layout_mode = 2
+text = "Santé mentale"
+
+[node name="Controls" type="HBoxContainer" parent="." unique_id=2109722189]
+layout_mode = 2
+
+[node name="DecreaseButton" type="Button" parent="Controls" unique_id=1170817503]
+layout_mode = 2
+text = "<"
+
+[node name="Bar" type="ProgressBar" parent="Controls" unique_id=507808440]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+step = 1.0
+value = 6.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="Controls" unique_id=1543888732]
+layout_mode = 2
+text = "X/XX"
+
+[node name="IncreaseButton" type="Button" parent="Controls" unique_id=976906621]
+layout_mode = 2
+text = ">"
