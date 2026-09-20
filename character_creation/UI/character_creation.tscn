@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bfy7qvjb62mpo" path="res://character_creation/UI/character_creation.gd" id="1_36c1c"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="1_fmm3y"]
-[ext_resource type="PackedScene" uid="uid://cpiyh2r7mgean" path="res://character_creation/UI/stat_row.tscn" id="2_36c1c"]
 [ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="2_hk65n"]
 
 [node name="CharacterCreation" type="Control" unique_id=84887927]
@@ -34,6 +33,7 @@ theme_override_constants/separation = 16
 [node name="Title" type="Label" parent="Margin/Content" unique_id=1415746371]
 layout_mode = 2
 text = "Creation d'un personnage"
+horizontal_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="Margin/Content" unique_id=190732656]
 custom_minimum_size = Vector2(160, 160)
@@ -42,15 +42,24 @@ texture = ExtResource("1_fmm3y")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Role" type="Label" parent="Margin/Content" unique_id=1566449232]
+layout_mode = 2
+text = "Classe : XXXXX"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Points" type="Label" parent="Margin/Content" unique_id=1188030827]
 layout_mode = 2
 text = "Vous avez : x points"
 
-[node name="Stats" type="VBoxContainer" parent="Margin/Content" unique_id=2075568354]
+[node name="StatsScroll" type="ScrollContainer" parent="Margin/Content" unique_id=236948483]
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="StatRow" parent="Margin/Content/Stats" unique_id=1380926722 instance=ExtResource("2_36c1c")]
+[node name="Stats" type="VBoxContainer" parent="Margin/Content/StatsScroll" unique_id=2075568354]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Effects" type="Label" parent="Margin/Content" unique_id=874798452]
 layout_mode = 2

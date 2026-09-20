@@ -1,41 +1,27 @@
 extends Control
 
+const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
+
+const STAT_TITLES: Dictionary[StringName, String] = {
+	&"menthal_health" : "Santé mentale",
+	&"intelligence" : "Intelligence",
+	&"mobility" : "Mobilité",
+	&"endurance" : "Endurance",
+	&"discipline" : "Discipline",
+	&"motivation" : "Motivation"
+}
+
 @export var selected_role: PlayerRole
 
 var player: Player
+var stat_rows: Array[StatRow] = []
 
-@onready var lblPoints: Label = $Margin/Content/Points
+@onready var points_label: Label = $Margin/Content/Points
 @onready var portrait: TextureRect = $Margin/Content/Portrait
+@onready var role_label: Label = $Margin/Content/Role
 
-@onready var health_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var health_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
-	
-@onready var intelligence_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var intelligence_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
-
-@onready var mobility_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var mobility_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
-
-@onready var endurance_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var endurance_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
-
-@onready var discipline_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var discipline_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
-
-@onready var motivation_bar: ProgressBar = \
-	$Margin/Content/Stats/StatRow/Controls/Bar
-@onready var motivation_value: Label = \
-	$Margin/Content/Stats/StatRow/Controls/Value
+@onready var stats_container: VBoxContainer = \
+	$Margin/Content/StatsScroll/Stats
 
 func _ready() -> void:
 	if(selected_role == null):
@@ -44,34 +30,32 @@ func _ready() -> void:
 	
 	player = Player.new(selected_role)
 	
-	lblPoints.text = "Vous avez : %d points" %player.point
+	for stat_id in Player.STAT_IDS:
+		var row: StatRow = STAT_ROW_SCENE.instantiate()
+		
+		stats_container.add_child(row)
+		row.setup(stat_id, STAT_TITLES[stat_id])
+		
+		row.change_requested.connect(_on_change_requested)
+		stat_rows.append(row)
 	
-	health_bar.value = player.menthal_health
-	health_value.text = "%d / %d"%[player.menthal_health, int(health_bar.max_value)]
-	
-	intelligence_bar.value = player.intelligence
-	intelligence_value.text = "%d / %d"%[player.intelligence, int(intelligence_bar.max_value)]
-	
-	mobility_bar.value = player.mobility
-	mobility_value.text = "%d / %d"%[player.mobility, int(mobility_bar.max_value)]
-	
-	endurance_bar.value = player.endurance
-	endurance_value.text = "%d / %d"%[player.endurance, int(endurance_bar.max_value)]
-	
-	discipline_bar.value = player.discipline
-	discipline_value.text = "%d / %d"%[player.discipline, int(discipline_bar.max_value)]
-	
-	motivation_bar.value = player.motivation
-	motivation_value.text = "%d / %d"%[player.motivation, int(motivation_bar.max_value)]
+	player.stats_changed.connect(_refresh_ui)
+	_refresh_ui()
 	
 	if player.role.portrait != null:
 		portrait.texture = player.role.portrait
-		
-	print("Role: ", player.role.diplay_name)
-	print("Mental health: ", player.menthal_health)
-	print("Intelligence: ", player.intelligence)
-	print("Mobility: ", player.mobility)
-	print("Endurance: ", player.endurance)
-	print("Discipline: ", player.discipline)
-	print("Motivation: ", player.motivation)
-	print("Money: ", player.money, "€")
+
+func _on_change_requested(stat_id: StringName, amount: int)->void:
+	player.change_stat(stat_id, amount)
+
+func _refresh_ui()->void:
+	role_label.text = "Classe choisie : %s" % player.role.display_name
+	points_label.text = "Vous avez : %d points" % player.point
+	
+	for row in stat_rows:
+		row.update_view(
+			player.get_stat(row.stat_id),
+			player.get_initial_stat(row.stat_id),
+			player.MAX_STAT,
+			player.point
+		)

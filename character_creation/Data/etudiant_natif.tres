@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_44f5g")
 id = &"etudiant_natif"
-diplay_name = "Étudiant natif"
+display_name = "Étudiant natif"
 base_mental_health = 8
 base_intelligence = 8
 base_mobility = 8

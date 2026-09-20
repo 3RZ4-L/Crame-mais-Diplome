@@ -2,7 +2,7 @@ class_name PlayerRole
 extends Resource
 
 @export var id: StringName = &""
-@export var diplay_name : String = ""
+@export var display_name : String = ""
 @export var portrait: Texture2D
 
 @export_group("Base characteristics")
