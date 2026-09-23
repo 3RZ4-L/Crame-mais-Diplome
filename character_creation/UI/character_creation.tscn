@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bfy7qvjb62mpo" path="res://character_creation/UI/character_creation.gd" id="1_36c1c"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="1_fmm3y"]
-[ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="2_hk65n"]
+[ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="2_hk65n"]
+[ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="3_0mlfk"]
 
 [node name="CharacterCreation" type="Control" unique_id=84887927]
 layout_mode = 3
@@ -12,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36c1c")
-selected_role = ExtResource("2_hk65n")
+roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk")])
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=395814806]
 layout_mode = 1
@@ -34,6 +35,9 @@ theme_override_constants/separation = 16
 layout_mode = 2
 text = "Creation d'un personnage"
 horizontal_alignment = 1
+
+[node name="RoleSelector" type="OptionButton" parent="Margin/Content" unique_id=949912473]
+layout_mode = 2
 
 [node name="Portrait" type="TextureRect" parent="Margin/Content" unique_id=190732656]
 custom_minimum_size = Vector2(160, 160)
@@ -64,6 +68,7 @@ size_flags_horizontal = 3
 [node name="Effects" type="Label" parent="Margin/Content" unique_id=874798452]
 layout_mode = 2
 text = "Vous aves les effets : "
+autowrap_mode = 3
 
 [node name="Confirm" type="Button" parent="Margin/Content" unique_id=488038736]
 layout_mode = 2

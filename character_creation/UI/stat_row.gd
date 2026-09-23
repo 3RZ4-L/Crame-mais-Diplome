@@ -24,15 +24,15 @@ func setup(id: StringName, title : String)->void:
 	stat_name.text = title
 
 ## updates UI after changes
-func update_view(value : int, minn: int, maxx: int,points: int)->void:
+func update_view(value : int, minn: int, maxx: int,points: int, editable : bool = true)->void:
 	bar.min_value = 0
 	bar.max_value = maxx
 	bar.value = value
 	
 	value_label.text = "%d / %d" % [value, maxx]
 	
-	decrease_button.visible = value > minn
-	increase_button.visible = value < maxx
+	decrease_button.visible = editable and value > minn
+	increase_button.visible = editable and value < maxx
 	
 	increase_button.disabled = points <= 0
 
