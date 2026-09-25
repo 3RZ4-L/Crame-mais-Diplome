@@ -86,6 +86,7 @@ func _on_confirm_pressed()->void:
 		return
 		
 	player = result
+	GameSession.player = result
 	
 	print("Created : ", player.role.display_name,
 	", health: ",player.mental_health)
