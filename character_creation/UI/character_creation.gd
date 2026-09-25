@@ -1,6 +1,6 @@
 extends Control
 
-signal character_created(created_player : Player)
+signal character_created
 
 const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
 
@@ -15,7 +15,7 @@ const STAT_TITLES: Dictionary[StringName, String] = {
 
 const EFFECT_TEXT: Dictionary[StringName, String] = {
 	&"disciplined" : "Discipline : pertes de santé mentale -50%",
-	&"undesciplined" : "Faible discipline : pertes de santé mentale +50%",
+	&"undisciplined" : "Faible discipline : pertes de santé mentale +50%",
 	&"motivated" : "Motivation : gains d'intellignece +50%",
 	&"unmotivated" : "Faible motivation : gains d'intelligence -50%"
 }
@@ -86,12 +86,12 @@ func _on_confirm_pressed()->void:
 		return
 		
 	player = result
-	GameSession.player = result
+	GameSession.store_player(result)
 	
 	print("Created : ", player.role.display_name,
 	", health: ",player.mental_health)
 	
-	character_created.emit(player)
+	character_created.emit()
 	
 func _refresh_ui()->void:
 	var role: PlayerRole = draft.get_role()

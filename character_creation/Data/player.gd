@@ -32,3 +32,26 @@ func _init(
 	
 	buffs = active_buffs.duplicate()
 	debuffs = active_debuffs.duplicate()
+
+func copy()->Player:
+	var stats: Dictionary[StringName, int]={
+		&"mental_health" : mental_health,
+		&"intelligence" : intelligence,
+		&"mobility" : mobility,
+		&"endurance" : endurance,
+		&"discipline" : discipline,
+		&"motivation" : motivation
+	}
+	
+	var role_copy : PlayerRole = null
+	
+	if role != null:
+		role_copy = role.duplicate(true) as PlayerRole
+	
+	return Player.new(
+		role_copy,
+		stats,
+		money,
+		buffs,
+		debuffs
+	)
