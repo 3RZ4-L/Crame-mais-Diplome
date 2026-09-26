@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bxm724nsas88g"]
+
+[ext_resource type="Texture2D" uid="uid://coqa7wp6ke1w2" path="res://assets/edt.png" id="1_ccaov"]
+
+[sub_resource type="GDScript" id="GDScript_nenk8"]
+script/source = "extends Control
+
+const CelluleScene = preload(\"res://Cellule.tscn\")   # ✅ une seule scène
+const HAUTEUR_CRENEAU := 40.0
+const NB_CRENEAUX := 24
+
+@onready var vbox_jours: Array[VBoxContainer] = [
+	$/root/Grille/EDT/Lundi, $/root/Grille/EDT/Mardi, $/root/Grille/EDT/Mercredi,
+	$/root/Grille/EDT/Jeudi, $/root/Grille/EDT/Vendredi, $/root/Grille/EDT/Samedi, $/root/Grille/EDT/Dimanche
+]
+
+var emploi_du_temps := {
+	0: [
+		{\"debut\": 0, \"duree\": 2, \"nom\": \"Maths\"},
+		{\"debut\": 4, \"duree\": 1, \"nom\": \"Anglais\"},
+		{\"debut\": 6, \"duree\": 8, \"nom\": \"TP Info\"},
+	],
+	1: [],
+}
+
+func _ready() -> void:
+	for jour in range(7):
+		remplir_jour(jour, emploi_du_temps.get(jour, []))
+
+func remplir_jour(jour: int, cours_du_jour: Array) -> void:
+	var vbox := vbox_jours[jour]
+
+	for enfant in vbox.get_children():
+		enfant.queue_free()
+
+	var creneau_courant := 0
+	for c in cours_du_jour:
+		var trou: int = c[\"debut\"] - creneau_courant
+		if trou > 0:
+			_ajouter_spacer(vbox, trou)
+
+		var cellule := CelluleScene.instantiate()
+		cellule.setup(c[\"nom\"], c[\"duree\"])          # ✅ setup AVANT add_child
+		cellule.coordonnees = Vector2i(jour, c[\"debut\"])
+		cellule.cellule_cliquee.connect(_on_cellule_cliquee)
+		vbox.add_child(cellule)
+
+		creneau_courant = c[\"debut\"] + c[\"duree\"]
+
+	var trou_fin := NB_CRENEAUX - creneau_courant
+	if trou_fin > 0:
+		_ajouter_spacer(vbox, trou_fin)
+
+func _ajouter_spacer(vbox: VBoxContainer, duree: int) -> void:
+	var spacer := CelluleScene.instantiate()   # ✅ même scène
+	spacer.setup_spacer(duree)
+	vbox.add_child(spacer)
+
+func _on_cellule_cliquee(coords: Vector2i) -> void:
+	print(\"clic : jour=%d créneau=%d\" % [coords.x, coords.y])
+"
+
+[node name="Grille" type="Sprite2D" unique_id=8380317]
+position = Vector2(695, 324.00003)
+scale = Vector2(0.41437495, 0.37977368)
+texture = ExtResource("1_ccaov")
+
+[node name="EDT" type="Panel" parent="." unique_id=278506161]
+anchors_preset = -1
+anchor_left = 0.134
+anchor_top = 0.07499999
+anchor_right = 0.98120666
+anchor_bottom = 0.98241353
+offset_left = -999.2218
+offset_top = -706.4076
+offset_right = -999.51733
+offset_bottom = -707.14764
+script = SubResource("GDScript_nenk8")
+metadata/_edit_use_anchors_ = true
+
+[node name="Lundi" type="VBoxContainer" parent="EDT" unique_id=283263339]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.003
+anchor_top = 0.012
+anchor_right = 0.143
+anchor_bottom = 0.98800004
+offset_left = -0.24857521
+offset_top = 0.315938
+offset_right = -0.5864868
+offset_bottom = -0.31604004
+
+[node name="Mardi" type="VBoxContainer" parent="EDT" unique_id=1319481303]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.147
+anchor_top = 0.012
+anchor_right = 0.287
+anchor_bottom = 0.99200004
+offset_left = -0.11343384
+offset_top = 5.5822325
+offset_right = -0.45132446
+offset_bottom = -0.21069336
+
+[node name="Mercredi" type="VBoxContainer" parent="EDT" unique_id=789102867]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.291
+anchor_top = 0.012
+anchor_right = 0.43100002
+anchor_bottom = 0.99200004
+offset_left = 0.021697998
+offset_top = 5.5822325
+offset_right = -0.31622314
+offset_bottom = -0.21069336
+
+[node name="Jeudi" type="VBoxContainer" parent="EDT" unique_id=1076514533]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43400002
+anchor_top = 0.012
+anchor_right = 0.573
+anchor_bottom = 0.99000007
+offset_left = -0.5647583
+offset_top = 2.9490862
+offset_right = 0.7890625
+offset_bottom = -0.26342773
+
+[node name="Vendredi" type="VBoxContainer" parent="EDT" unique_id=1801295928]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.57900006
+anchor_top = 0.012
+anchor_right = 0.71900004
+anchor_bottom = 0.99000007
+offset_left = 0.29187012
+offset_top = 2.9490862
+offset_right = -0.046020508
+offset_bottom = -0.26342773
+
+[node name="Samedi" type="VBoxContainer" parent="EDT" unique_id=1473144841]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.72300005
+anchor_top = 0.012
+anchor_right = 0.86300004
+anchor_bottom = 0.99000007
+offset_left = 0.42700195
+offset_top = 2.9490862
+offset_right = 0.08898926
+offset_bottom = -0.26342773
+
+[node name="Dimanche" type="VBoxContainer" parent="EDT" unique_id=717543761]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.86700004
+anchor_top = 0.012
+anchor_right = 1.0070001
+anchor_bottom = 0.99200004
+offset_left = 0.56225586
+offset_top = 5.5822325
+offset_right = 0.22424316
+offset_bottom = -0.21069336

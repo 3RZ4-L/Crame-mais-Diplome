@@ -28,37 +28,44 @@ position = Vector2(709.375, 348.5)
 scale = Vector2(0.41437495, 0.37977368)
 texture = ExtResource("1_wtcfe")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="edt" unique_id=1825906867]
-anchors_preset = -1
-anchor_left = 0.13800001
-anchor_top = 0.091000006
-anchor_right = 0.98200005
-anchor_bottom = 0.97800004
-offset_left = -1000.88696
-offset_top = -706.64984
-offset_right = -999.59595
-offset_bottom = -707.48987
-layout_direction = 2
-theme_override_constants/separation = 9
-accessibility_region = true
+[node name="VBoxLundi" type="VBoxContainer" parent="edt" unique_id=1811636747]
+offset_left = -724.88696
+offset_top = -577.97577
+offset_right = -724.88696
+offset_bottom = 675.02423
 
-[node name="VBoxLundi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1811636747]
-layout_mode = 2
+[node name="VBoxMardi" type="VBoxContainer" parent="edt" unique_id=585491313]
+offset_left = -715.88696
+offset_top = -577.97577
+offset_right = -715.88696
+offset_bottom = 675.02423
 
-[node name="VBoxMardi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=585491313]
-layout_mode = 2
+[node name="VBoxMercredi" type="VBoxContainer" parent="edt" unique_id=144847546]
+offset_left = -706.88696
+offset_top = -577.97577
+offset_right = -706.88696
+offset_bottom = 675.02423
 
-[node name="VBoxMercredi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=144847546]
-layout_mode = 2
+[node name="VBoxJeudi" type="VBoxContainer" parent="edt" unique_id=511331055]
+offset_left = -697.88696
+offset_top = -577.97577
+offset_right = -697.88696
+offset_bottom = 675.02423
 
-[node name="VBoxJeudi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=511331055]
-layout_mode = 2
+[node name="VBoxVendredi" type="VBoxContainer" parent="edt" unique_id=1969823633]
+offset_left = -688.8869
+offset_top = -577.97577
+offset_right = -688.8869
+offset_bottom = 675.02423
 
-[node name="VBoxVendredi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1969823633]
-layout_mode = 2
+[node name="VBoxSamedi" type="VBoxContainer" parent="edt" unique_id=2146735446]
+offset_left = -679.88696
+offset_top = -577.97577
+offset_right = -679.88696
+offset_bottom = 675.02423
 
-[node name="VBoxSamedi" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=2146735446]
-layout_mode = 2
-
-[node name="VBoxDimanche" type="VBoxContainer" parent="edt/HBoxContainer" unique_id=1043828367]
-layout_mode = 2
+[node name="VBoxDimanche" type="VBoxContainer" parent="edt" unique_id=1043828367]
+offset_left = -670.88696
+offset_top = -577.97577
+offset_right = -670.88696
+offset_bottom = 675.02423
