@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EDTData" format=3 uid="uid://dboyolva3vg1d"]
+
+[ext_resource type="Script" uid="uid://dng8erq4o5e8c" path="res://Scripts/EDTData.gd" id="1_ja1t8"]
+
+[resource]
+script = ExtResource("1_ja1t8")
+metadata/_custom_type_script = "uid://dng8erq4o5e8c"

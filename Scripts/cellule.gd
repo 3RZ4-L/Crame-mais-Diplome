@@ -1,4 +1,4 @@
-extends Panel
+extends Control
 const HAUTEUR_CRENEAU = 40.0
 
 @onready var label: Label = $Label
@@ -17,18 +17,16 @@ func setup(nom: String, duree: int) -> void:
 	if label != null:
 		label.text = nom
 	else:
-		push_warning("Label introuvable dans Cellule.tscn — texte ignoré : " + nom)
-		_afficher_texte_secours(nom)
+		var l := Label.new()
+		l.name = "LabelSecours"
+		l.text = nom
+		add_child(l)
 
-func setup_spacer(duree: int) -> void:
-	custom_minimum_size.y = duree * 40.0
+func setup_spacer(duree: int, creneau : int) -> void:
+	custom_minimum_size.y = duree * HAUTEUR_CRENEAU
+	if (creneau == 0 && duree > 1):
+		custom_minimum_size.y = duree * HAUTEUR_CRENEAU + (2*duree-2)
 	if label != null:
 		label.text = ""
 	else:
 		pass
-
-func _afficher_texte_secours(texte: String) -> void:
-	var l := Label.new()
-	l.name = "LabelSecours"
-	l.text = texte
-	add_child(l)
