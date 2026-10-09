@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="1_fmm3y"]
 [ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="2_hk65n"]
 [ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="3_0mlfk"]
+[ext_resource type="Resource" uid="uid://cb0bo7muun57u" path="res://character_creation/Data/etudiant_etranger.tres" id="4_0mlfk"]
 
 [node name="CharacterCreation" type="Control" unique_id=84887927]
 layout_mode = 3
@@ -13,7 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_36c1c")
-roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk")])
+roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk"), ExtResource("4_0mlfk")])
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=395814806]
 layout_mode = 1

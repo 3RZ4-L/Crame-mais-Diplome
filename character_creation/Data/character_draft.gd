@@ -102,6 +102,14 @@ func get_buffs()-> Array[StringName]:
 	if get_stat(&"motivation") > 7:
 		conditional.append(&"motivated")
 		
+	if get_stat(&"mobility") > 7 && get_stat(&"mobility") != 9 && _starting_money >= 300:
+		_starting_money -= 300
+		conditional.append(&"Has a bike")
+		
+	if get_stat(&"mobility") == 10 && _starting_money >= 2000:
+		_starting_money -= 2000
+		conditional.append(&"Has a car")
+		
 	return _merge_effects(_role_buffs, conditional)
 	
 func get_debuffs()->Array[StringName]:
