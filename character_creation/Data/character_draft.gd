@@ -61,11 +61,17 @@ func get_base_stat(stat_id : StringName) ->int:
 	
 func get_available_points() -> int:
 	var spent : int = 0
-	
 	for bonus in _bonuses.values():
 		spent += bonus
-	
 	return _starting_points - spent
+	
+func get_remaining_money()->int:
+	match get_transport_buff():
+		&"Has a car":
+			return _starting_money - 2000
+		&"Has a bike":
+			return _starting_money - 300
+	return _starting_money
 	
 func is_complete()->bool:
 	return _completed
@@ -102,13 +108,9 @@ func get_buffs()-> Array[StringName]:
 	if get_stat(&"motivation") > 7:
 		conditional.append(&"motivated")
 		
-	if get_stat(&"mobility") > 7 && get_stat(&"mobility") != 9 && _starting_money >= 300:
-		_starting_money -= 300
-		conditional.append(&"Has a bike")
-		
-	if get_stat(&"mobility") == 10 && _starting_money >= 2000:
-		_starting_money -= 2000
-		conditional.append(&"Has a car")
+	var transport := get_transport_buff()
+	if transport != &"":
+		conditional.append(transport)
 		
 	return _merge_effects(_role_buffs, conditional)
 	
@@ -122,6 +124,15 @@ func get_debuffs()->Array[StringName]:
 		conditioanl.append(&"unmotivated")
 		
 	return _merge_effects(_role_debuffs, conditioanl)
+	
+func get_transport_buff()->StringName:
+	var mobility := get_stat(&"mobility")
+	
+	if mobility == 10 and _starting_money >= 2000:
+		return &"Has a car"
+	elif mobility >= 8 and _starting_money >= 300:
+		return &"Has a bike"
+	return &""
 	
 func _merge_effects(
 	inherited: Array[StringName],
@@ -147,7 +158,7 @@ func finish()->Player:
 	var result := Player.new(
 		_role,
 		final_stats,
-		_starting_money,
+		get_remaining_money(),
 		get_buffs(),
 		get_debuffs()
 	)
