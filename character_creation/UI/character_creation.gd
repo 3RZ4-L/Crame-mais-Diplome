@@ -1,0 +1,132 @@
+extends Control
+
+signal character_created(created_player : Player)
+
+const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
+
+const STAT_TITLES: Dictionary[StringName, String] = {
+	&"mental_health" : "Santé mentale",
+	&"intelligence" : "Intellignece",
+	&"mobility" : "Mobilité",
+	&"endurance" : "Endurance",
+	&"discipline" : "Discipline",
+	&"motivation" : "Motivation"
+}
+
+const EFFECT_TEXT: Dictionary[StringName, String] = {
+	&"disciplined" : "Discipline : pertes de santé mentale -50%",
+	&"undesciplined" : "Faible discipline : pertes de santé mentale +50%",
+	&"motivated" : "Motivation : gains d'intellignece +50%",
+	&"unmotivated" : "Faible motivation : gains d'intelligence -50%"
+}
+
+@export var roles: Array[PlayerRole] = []
+
+var draft : CharacterDraft
+var player : Player
+var stat_row : Array[StatRow] = []
+
+@onready var role_selector: OptionButton = $Margin/Content/RoleSelector
+@onready var points_label : Label = $Margin/Content/Points
+@onready var portrait : TextureRect = $Margin/Content/Portrait
+@onready var default_portrait : Texture2D = portrait.texture
+@onready var role_label : Label = $Margin/Content/Role
+@onready var effects_label : Label = $Margin/Content/Effects
+@onready var confirm_button : Button = $Margin/Content/Confirm
+
+@onready var stat_container : VBoxContainer = \
+	$Margin/Content/StatsScroll/Stats
+
+func _ready()->void:
+	if roles.is_empty() or roles.has(null):
+		push_error("Fill the Roles array in the Inspector.")
+		confirm_button.disabled = true
+		return
+		
+	role_selector.clear()
+	
+	for role in roles:
+		role_selector.add_item(role.display_name)
+		
+	for stat_id in CharacterDraft.STAT_IDS:
+		var row: StatRow = STAT_ROW_SCENE.instantiate()
+		
+		stat_container.add_child(row)
+		row.setup(stat_id, STAT_TITLES[stat_id])
+		row.change_requested.connect(_on_change_requested)
+
+		stat_row.append(row)
+	
+	role_selector.item_selected.connect(_on_role_selected)
+	
+	confirm_button.pressed.connect(_on_confirm_pressed)
+	
+	role_selector.select(0)
+	_on_role_selected(0)
+		
+func _on_role_selected(index : int)->void:
+	if draft != null:
+		if draft.is_complete():
+			return
+	
+		draft.changed.disconnect(_refresh_ui)
+	
+	draft = CharacterDraft.new(roles[index])
+	draft.changed.connect(_refresh_ui)
+	
+	_refresh_ui()
+	
+func _on_change_requested(stat_id : StringName, amount : int)->void:
+	draft.change_stat(stat_id, amount)
+	
+func _on_confirm_pressed()->void:
+	var result: Player = draft.finish()
+	
+	if result == null:
+		return
+		
+	player = result
+	
+	print("Created : ", player.role.display_name,
+	", health: ",player.mental_health)
+	
+	character_created.emit(player)
+	
+func _refresh_ui()->void:
+	var role: PlayerRole = draft.get_role()
+	
+	role_label.text = "Classe choisie : %s"%role.display_name
+	portrait.texture = (role.portrait if role.portrait != null else default_portrait)
+	
+	if draft.is_complete():
+		points_label.text = "Personnage créé"
+	else:
+		points_label.text = "Vous avez : %d points"%draft.get_available_points()
+		
+	role_selector.disabled = draft.is_complete()
+	confirm_button.disabled = draft.is_complete()
+	
+	for row in stat_row:
+		row.update_view(
+			draft.get_stat(row.stat_id),
+			draft.get_base_stat(row.stat_id),
+			CharacterDraft.MAX_STAT,
+			draft.get_available_points(),
+			not draft.is_complete()
+		)
+	var lines : PackedStringArray = []
+	
+	for effect_id in draft.get_buffs():
+		lines.append(
+			"Buff : " + EFFECT_TEXT.get(effect_id, str(effect_id))
+		)
+		
+	for effect_id in draft.get_debuffs():
+		lines.append(
+			"Debuff : " + EFFECT_TEXT.get(effect_id, str(effect_id))
+		)
+		
+	if lines.is_empty():
+		effects_label.text = "Aucune effet actif"
+	else:
+		effects_label.text = "\n".join(lines)

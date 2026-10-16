@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cpiyh2r7mgean"]
+
+[ext_resource type="Script" uid="uid://bc114pq8bqd86" path="res://character_creation/UI/stat_row.gd" id="1_nh0ot"]
+
+[node name="StatRow" type="VBoxContainer" unique_id=1380926722]
+script = ExtResource("1_nh0ot")
+
+[node name="StatName" type="Label" parent="." unique_id=2147162192]
+layout_mode = 2
+text = "Santé mentale"
+
+[node name="Controls" type="HBoxContainer" parent="." unique_id=2109722189]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DecreaseSlot" type="MarginContainer" parent="Controls" unique_id=1078975538]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+
+[node name="DecreaseButton" type="Button" parent="Controls/DecreaseSlot" unique_id=1170817503]
+layout_mode = 2
+text = "<"
+
+[node name="Bar" type="ProgressBar" parent="Controls" unique_id=507808440]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+step = 1.0
+value = 6.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="Controls" unique_id=1543888732]
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+text = "X/XX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IncreaseSlot" type="MarginContainer" parent="Controls" unique_id=1931449729]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+
+[node name="IncreaseButton" type="Button" parent="Controls/IncreaseSlot" unique_id=976906621]
+layout_mode = 2
+text = ">"
