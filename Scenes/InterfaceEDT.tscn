@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b2jxbl2kn7etb"]
+
+[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://Scenes/EmploieDuTemps.tscn" id="1_advx4"]
+
+[sub_resource type="Theme" id="Theme_8o8rr"]
+
+[node name="InterfaceEdt" type="Node2D" unique_id=503886748]
+
+[node name="Panel" type="Panel" parent="." unique_id=297589902]
+offset_right = 1151.0
+offset_bottom = 649.0
+theme = SubResource("Theme_8o8rr")
+
+[node name="Grille" parent="Panel" unique_id=8380317 instance=ExtResource("1_advx4")]
+position = Vector2(699, 328.00003)
+
+[node name="Panel2" type="Panel" parent="." unique_id=2114441205]
+offset_right = 277.0
+offset_bottom = 649.0

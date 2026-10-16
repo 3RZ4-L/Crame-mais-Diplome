@@ -12,32 +12,30 @@ script = ExtResource("2_jw63g")
 [node name="Control" type="Control" parent="." unique_id=1847261636]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -728.80853
-offset_top = -584.5587
-offset_right = 972.54913
+offset_left = -750.52795
+offset_top = -618.7897
+offset_right = 972.5492
 offset_bottom = 679.3518
 
 [node name="Lundi" type="VBoxContainer" parent="Control" unique_id=1577314864]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.141
+anchor_right = 0.143
 anchor_bottom = 1.0
-offset_left = -1.7166138e-05
-offset_top = 4.4822693e-05
-offset_right = 0.108551025
-offset_bottom = 0.08947754
+offset_right = -0.40003967
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Mardi" type="VBoxContainer" parent="Control" unique_id=1854423699]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.14500001
-anchor_right = 0.286
+anchor_right = 0.289
 anchor_bottom = 1.0
-offset_left = 0.30311584
-offset_right = 0.41168213
-offset_bottom = 0.08947754
+offset_left = 1.1537933
+offset_right = -0.9692993
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Mercredi" type="VBoxContainer" parent="Control" unique_id=188066610]
@@ -46,10 +44,9 @@ anchors_preset = -1
 anchor_left = 0.28800002
 anchor_right = 0.42800003
 anchor_bottom = 1.0
-offset_left = 0.5986023
-offset_top = 3.0517578e-05
-offset_right = 2.4084473
-offset_bottom = 0.08947754
+offset_left = 5.7537537
+offset_right = 10.522949
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Jeudi" type="VBoxContainer" parent="Control" unique_id=355069401]
@@ -58,10 +55,9 @@ anchors_preset = -1
 anchor_left = 0.43
 anchor_right = 0.57100004
 anchor_bottom = 1.0
-offset_left = 0.6758423
-offset_top = 4.5776367e-05
-offset_right = 0.7843628
-offset_bottom = 0.08947754
+offset_left = 12.076843
+offset_right = 15.122864
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Vendredi" type="VBoxContainer" parent="Control" unique_id=1270563607]
@@ -70,10 +66,9 @@ anchors_preset = -1
 anchor_left = 0.574
 anchor_right = 0.71300006
 anchor_bottom = 1.0
-offset_left = -0.23150635
-offset_top = 4.5776367e-05
-offset_right = 3.279663
-offset_bottom = 0.08947754
+offset_left = 14.953735
+offset_right = 21.445923
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Samedi" type="VBoxContainer" parent="Control" unique_id=2113824774]
@@ -82,10 +77,9 @@ anchors_preset = -1
 anchor_left = 0.716
 anchor_right = 0.85800004
 anchor_bottom = 1.0
-offset_left = -0.1541748
-offset_top = 4.5776367e-05
-offset_right = -1.7469482
-offset_bottom = 0.08947754
+offset_left = 20.276733
+offset_right = 21.599731
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
 
 [node name="Dimanche" type="VBoxContainer" parent="Control" unique_id=522075936]
@@ -94,8 +88,34 @@ anchors_preset = -1
 anchor_left = 0.86200005
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.36706543
-offset_top = 4.5776367e-05
-offset_right = 5.579834
-offset_bottom = 0.08947754
+offset_left = 19.707397
+offset_right = 27.922852
+offset_bottom = 27.65857
 theme_override_constants/separation = 7
+
+[node name="BtnPrev" type="Button" parent="Control" unique_id=1511105872]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.001
+anchor_top = 1.024
+anchor_right = 0.054
+anchor_bottom = 1.0660001
+offset_left = -1.7013577
+offset_top = -0.048217773
+offset_right = -2.5822372
+offset_bottom = -0.4696045
+action_mode = 0
+text = "<"
+
+[node name="BtnNext" type="Button" parent="Control" unique_id=1431210884]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08800001
+anchor_top = 1.024
+anchor_right = 0.14
+anchor_bottom = 1.0660001
+offset_left = 4.7301636
+offset_top = -0.047973633
+offset_right = 5.550644
+offset_bottom = -0.46936035
+text = ">"

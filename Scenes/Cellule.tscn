@@ -2,6 +2,27 @@
 
 [ext_resource type="Script" uid="uid://3hkqpqfo7xak" path="res://Scripts/cellule.gd" id="1_nenk8"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.65098, 0.792157, 0.92549, 1)  ; #a6caec
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.74902, 0.85098, 0.94902, 1)   ; plus clair
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.54902, 0.709804, 0.87451, 1)  ; plus foncé
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
 [node name="Control" type="Control" unique_id=2001707318]
 layout_mode = 3
 anchors_preset = 15
@@ -16,6 +37,9 @@ anchor_right = 1.0
 anchor_bottom = 0.98600006
 offset_right = -1.0
 offset_bottom = 0.021972656
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
 
 [node name="Label" type="Label" parent="." unique_id=1765961071]
 layout_mode = 1

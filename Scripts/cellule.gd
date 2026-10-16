@@ -1,5 +1,5 @@
 extends Control
-const HAUTEUR_CRENEAU = 40.0
+const HAUTEUR_CRENEAU = 44.0
 
 @onready var label: Label = $Label
 
