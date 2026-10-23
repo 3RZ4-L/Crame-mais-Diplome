@@ -1,4 +1,3 @@
-class_name CardManager
 extends RefCounted
 
 signal availability_changed
