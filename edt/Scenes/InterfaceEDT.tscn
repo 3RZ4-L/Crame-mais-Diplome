@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2jxbl2kn7etb"]
 
-[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://Scenes/EmploieDuTemps.tscn" id="1_advx4"]
+[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_advx4"]
 
 [sub_resource type="Theme" id="Theme_8o8rr"]
 
