@@ -2,21 +2,23 @@ extends Sprite2D
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 
+@onready var card_panel: Panel = %Panel
+
 var edt_data: EDTData = EDTData.new()
 @export var semaine_active: int = 1
 @onready var vbox_jours: Array[VBoxContainer] = [
-	get_node("Control/Lundi"),
-	get_node("Control/Mardi"),
-	get_node("Control/Mercredi"),
-	get_node("Control/Jeudi"),
-	get_node("Control/Vendredi"),
-	get_node("Control/Samedi"),
-	get_node("Control/Dimanche")
+	%Lundi,
+	%Mardi,
+	%Mercredi,
+	%Jeudi,
+	%Vendredi,
+	%Samedi,
+	%Dimanche
 ]
 var jour_actif: int = 0
 
-@onready var btn_prev: Button = $Control/BtnPrev
-@onready var btn_next: Button = $Control/BtnNext
+@onready var btn_prev: Button = %BtnPrev
+@onready var btn_next: Button = %BtnNext
 
 func _ready() -> void:
 	var semaine: Dictionary = edt_data.get("semaine%d" % semaine_active)
@@ -25,6 +27,7 @@ func _ready() -> void:
 	afficher_jour(jour_actif)
 	btn_prev.pressed.connect(_on_prev)
 	btn_next.pressed.connect(_on_next)
+	card_panel.placer.connect(ajouter_carte)
 
 func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 	var vbox := vbox_jours[jour]
@@ -44,7 +47,10 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 
 		var cellule := CelluleScene.instantiate()
 		vbox.add_child(cellule)
-		cellule.setup(c["nom"], c["duree"])
+		if c["type"] == 0:
+			cellule.setup(c["nom"], c["duree"])
+		else:
+			cellule.setup_from_card(c["action"])
 		cellule.coordonnees = Vector2i(jour, c["debut"])
 		cellule.cellule_cliquee.connect(_on_cellule_cliquee)
 
@@ -65,6 +71,41 @@ func afficher_jour(jour: int) -> void:
 		var actif := (j == jour_actif)
 		vbox_jours[j].modulate = Color(1, 1, 1, 1) if actif else Color(1, 1, 1, 0.5)
 		_set_mouse_filter_recursif(vbox_jours[j], actif)
+
+func _trouver_creneau_libre(cours: Array, duree: int) -> int:
+	var occupe := PackedByteArray()
+	occupe.resize(NB_CRENEAUX)
+	for c in cours:
+		for i in range(c["debut"], c["debut"] + c["duree"]):
+			if i >= 0 and i < NB_CRENEAUX:
+				occupe[i] = 1
+	var consecutif := 0
+	for i in range(12, NB_CRENEAUX):
+		if occupe[i] == 0:
+			consecutif += 1
+			if consecutif >= duree:
+				return i - duree + 1
+		else:
+			consecutif = 0
+	return -1
+
+func ajouter_carte(action: ActionCard) -> void:
+	var semaine: Dictionary = edt_data.get("semaine%d" % semaine_active)
+	var cours_du_jour: Array = semaine.get(jour_actif, [])
+	var debut_libre := _trouver_creneau_libre(cours_du_jour, action.duration_hours)
+	if debut_libre == -1:
+		print("Pas de créneau assez grand pour %s" % action.title)
+		return
+	cours_du_jour.append({
+		"debut": debut_libre,
+		"duree": action.duration_hours,
+		"nom": action.title,
+		"type": 1,
+		"action": action
+	})
+	semaine[jour_actif] = cours_du_jour
+	remplir_jour(jour_actif, cours_du_jour)
+	afficher_jour(jour_actif)
 
 func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 	if node is Control:

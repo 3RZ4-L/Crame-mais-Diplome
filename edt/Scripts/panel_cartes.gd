@@ -1,6 +1,7 @@
 extends Panel
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
+signal placer(ActionCard)
 @onready var _cards: VBoxContainer = $Cartes
 
 func _ready() -> void:
@@ -49,5 +50,6 @@ func _get_cards() -> Array[ActionCard]:
 
 	return result
 
-func _on_card_clicked(card: ActionCard) -> void:
-	print("Carte cliquée : ", card.title)
+func _on_card_clicked(view: CardView) -> void:
+	placer.emit(view.card)
+	view.queue_free()

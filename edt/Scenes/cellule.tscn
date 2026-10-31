@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dmpsthcqgyx3l"]
+
+[ext_resource type="Script" uid="uid://3hkqpqfo7xak" path="res://edt/Scripts/cellule.gd" id="1_nenk8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lwipm"]
+bg_color = Color(0.6509804, 0.7921569, 0.9254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vceap"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yl4cs"]
+bg_color = Color(0.6509804, 0.7921569, 0.9254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsxja"]
+bg_color = Color(0.33333334, 0.43529412, 0.5294118, 0.14117648)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1460743175]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lwipm")
+script = ExtResource("1_nenk8")
+
+[node name="Titre" type="Label" parent="." unique_id=1158723265]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1949764662]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vceap")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yl4cs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lsxja")

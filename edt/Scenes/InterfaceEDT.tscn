@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://b2jxbl2kn7etb"]
+[gd_scene format=3 uid="uid://baxrll0xbymjm"]
 
-[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_advx4"]
-[ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_1m1kg"]
+[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_utv67"]
+[ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_urlgu"]
 
 [sub_resource type="Theme" id="Theme_8o8rr"]
 
@@ -10,10 +10,12 @@ offset_right = 1151.0
 offset_bottom = 649.0
 theme = SubResource("Theme_8o8rr")
 
-[node name="Grille" parent="." unique_id=8380317 instance=ExtResource("1_advx4")]
+[node name="Grille" parent="." unique_id=8380317 instance=ExtResource("1_utv67")]
+unique_name_in_owner = true
 position = Vector2(699, 328.00003)
 
 [node name="Panel" type="Panel" parent="." unique_id=2114441205]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.063
@@ -21,7 +23,7 @@ anchor_right = 0.23900001
 anchor_bottom = 1.0
 offset_top = 0.11299896
 offset_right = -0.089019775
-script = ExtResource("2_1m1kg")
+script = ExtResource("2_urlgu")
 
 [node name="Cartes" type="VBoxContainer" parent="Panel" unique_id=1729926179]
 unique_name_in_owner = true
