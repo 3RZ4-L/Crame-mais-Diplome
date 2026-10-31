@@ -58,3 +58,11 @@ func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -
 		elif target_player.debuffs.has(&"unmotivated"):
 			amount = int(round(amount * 0.5))
 	return amount
+
+func format_effects() -> String:
+	var lines: Array[String] = []
+	for stat_id in get_effects():
+		var amount: int = get_effects()[stat_id]
+		if amount != 0:
+			lines.append("%s %+d" % [stat_id, amount])
+	return "\n".join(lines)
