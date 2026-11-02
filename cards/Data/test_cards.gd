@@ -16,7 +16,7 @@ func _ready() -> void:
 	var prefecture: ActionCard = load("res://cards/Data/prefecture.tres")
 
 	var manager := CardManager.new([menage, prefecture])
-	manager.start_game(&"etranger")
+	manager.start_game(&"etudiant_etranger")
 
 	while true:
 		var week: int = manager.get_current_week()
