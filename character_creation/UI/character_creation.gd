@@ -1,6 +1,6 @@
 extends Control
 
-signal character_created(created_player : Player)
+signal character_created
 
 const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
 
@@ -15,19 +15,24 @@ const STAT_TITLES: Dictionary[StringName, String] = {
 
 const EFFECT_TEXT: Dictionary[StringName, String] = {
 	&"disciplined" : "Discipline : pertes de santé mentale -50%",
-	&"undesciplined" : "Faible discipline : pertes de santé mentale +50%",
+	&"undisciplined" : "Faible discipline : pertes de santé mentale +50%",
 	&"motivated" : "Motivation : gains d'intellignece +50%",
-	&"unmotivated" : "Faible motivation : gains d'intelligence -50%"
+	&"unmotivated" : "Faible motivation : gains d'intelligence -50%",
+	&"Has a bike" : "Vélo (300€)",
+	&"Has a car" : "Voiture(2000€)"
 }
 
 @export var roles: Array[PlayerRole] = []
+
+@export var next_scene: PackedScene
 
 var draft : CharacterDraft
 var player : Player
 var stat_row : Array[StatRow] = []
 
 @onready var role_selector: OptionButton = $Margin/Content/RoleSelector
-@onready var points_label : Label = $Margin/Content/Points
+@onready var points_label : Label = $Margin/Content/Summary/Points
+@onready var money_label : Label = $Margin/Content/Summary/Money
 @onready var portrait : TextureRect = $Margin/Content/Portrait
 @onready var default_portrait : Texture2D = portrait.texture
 @onready var role_label : Label = $Margin/Content/Role
@@ -80,17 +85,27 @@ func _on_change_requested(stat_id : StringName, amount : int)->void:
 	draft.change_stat(stat_id, amount)
 	
 func _on_confirm_pressed()->void:
+	if next_scene == null:
+		push_warning("Assign Next Scene in the Inspector.")
+		return
+	
 	var result: Player = draft.finish()
 	
 	if result == null:
 		return
 		
 	player = result
+	GameSession.store_player(result)
 	
 	print("Created : ", player.role.display_name,
 	", health: ",player.mental_health)
 	
-	character_created.emit(player)
+	character_created.emit()
+	
+	var error := get_tree().change_scene_to_packed(next_scene)
+	
+	if error != OK:
+		push_error("Unable to open the next scene: %s" %error)
 	
 func _refresh_ui()->void:
 	var role: PlayerRole = draft.get_role()
@@ -102,6 +117,8 @@ func _refresh_ui()->void:
 		points_label.text = "Personnage créé"
 	else:
 		points_label.text = "Vous avez : %d points"%draft.get_available_points()
+		
+	money_label.text = "Argent : %d €" %draft.get_remaining_money()
 		
 	role_selector.disabled = draft.is_complete()
 	confirm_button.disabled = draft.is_complete()
