@@ -2,7 +2,7 @@ extends Sprite2D
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 
-@onready var card_panel: Panel = %Panel
+@onready var card_panel: PanelCartes = %Panel
 
 var edt_data: EDTData = EDTData.new()
 @export var semaine_active: int = 1
@@ -106,6 +106,7 @@ func ajouter_carte(action: ActionCard) -> void:
 	semaine[jour_actif] = cours_du_jour
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
+	card_panel.valider_placement(action)
 
 func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 	if node is Control:
@@ -115,14 +116,14 @@ func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 
 func _on_prev() -> void:
 	if jour_actif > 0:
-		btn_prev.position.x -=  250
-		btn_next.position.x -=  250
+		btn_prev.position.x -= 250
+		btn_next.position.x -= 250
 		afficher_jour(jour_actif - 1)
 
 func _on_next() -> void:
 	if jour_actif < 6:
-		btn_prev.position.x +=  250
-		btn_next.position.x +=  250
+		btn_prev.position.x += 250
+		btn_next.position.x += 250
 		afficher_jour(jour_actif + 1)
 
 func _on_cellule_cliquee(coords: Vector2i) -> void:
