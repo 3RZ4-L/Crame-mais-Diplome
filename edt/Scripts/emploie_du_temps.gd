@@ -35,8 +35,11 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 	for enfant in vbox.get_children():
 		enfant.queue_free()
 
+	var cours_tries := cours_du_jour.duplicate()
+	cours_tries.sort_custom(func(a, b): return a["debut"] < b["debut"])
+
 	var creneau_courant := 0
-	for c in cours_du_jour:
+	for c in cours_tries:
 		var trou: int = c["debut"] - creneau_courant
 		if trou > 0:
 			var spacer := CelluleScene.instantiate()
@@ -80,7 +83,7 @@ func _trouver_creneau_libre(cours: Array, duree: int) -> int:
 			if i >= 0 and i < NB_CRENEAUX:
 				occupe[i] = 1
 	var consecutif := 0
-	for i in range(12, NB_CRENEAUX):
+	for i in range(0, NB_CRENEAUX):
 		if occupe[i] == 0:
 			consecutif += 1
 			if consecutif >= duree:

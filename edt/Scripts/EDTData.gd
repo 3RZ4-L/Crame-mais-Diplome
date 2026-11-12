@@ -1,6 +1,7 @@
 extends Resource
 class_name EDTData
 @export var semaine_active : int = 1
+
 @export var semaine1 = {
 	0: [
 		{"debut": 1,  "duree": 4, "nom": "S12 - TP\nBlindauer E.\n207", "type": 0},
@@ -36,5 +37,5 @@ class_name EDTData
 	],
 	6: [
 		{"debut": 9,  "duree": 3, "nom": "\n", "type": 0},
-	],
+	]
 }

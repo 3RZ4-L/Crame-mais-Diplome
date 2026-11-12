@@ -6,6 +6,7 @@
 [sub_resource type="Theme" id="Theme_8o8rr"]
 
 [node name="InterfaceEDT" type="Panel" unique_id=297589902]
+propagate_maximum_size = true
 offset_right = 1151.0
 offset_bottom = 649.0
 theme = SubResource("Theme_8o8rr")
