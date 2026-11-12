@@ -1,33 +1,33 @@
 class_name Player
-extends RefCounted
+extends Resource
 
-var role: PlayerRole
+@export var role: PlayerRole
 
-var mental_health : int
-var intelligence : int
-var mobility : int
-var endurance : int
-var discipline : int
-var motivation : int
-var money : int
+@export var mental_health : int
+@export var intelligence : int
+@export var mobility : int
+@export var endurance : int
+@export var discipline : int
+@export var motivation : int
+@export var money : int
 
-var buffs : Array[StringName]
-var debuffs : Array[StringName]
+@export var buffs : Array[StringName]
+@export var debuffs : Array[StringName]
 
 func _init(
-	selected_role : PlayerRole,
-	stats : Dictionary[StringName, int],
-	starting_money : int,
-	active_buffs : Array[StringName],
-	active_debuffs : Array[StringName]
+	selected_role : PlayerRole = null,
+	stats : Dictionary[StringName, int] = {},
+	starting_money : int = 0,
+	active_buffs : Array[StringName] = [],
+	active_debuffs : Array[StringName] = []
 ) -> void:
 	role = selected_role
-	mental_health = stats[&"mental_health"]
-	intelligence = stats[&"intelligence"]
-	mobility = stats[&"mobility"]
-	endurance = stats[&"endurance"]
-	discipline = stats[&"discipline"]
-	motivation = stats[&"motivation"]
+	mental_health = stats.get(&"mental_health",0)
+	intelligence = stats.get(&"intelligence", 0)
+	mobility = stats.get(&"mobility", 0)
+	endurance = stats.get(&"endurance", 0)
+	discipline = stats.get(&"discipline", 0)
+	motivation = stats.get(&"motivation",0)
 	money = starting_money
 	
 	buffs = active_buffs.duplicate()
