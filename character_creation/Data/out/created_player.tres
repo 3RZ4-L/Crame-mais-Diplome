@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Player" format=3]
 
-[ext_resource type="Script" path="res://character_creation/Data/player_role.gd" id="1_4dgby"]
-[ext_resource type="Script" path="res://character_creation/Data/player.gd" id="2_rvmu0"]
+[ext_resource type="Script" path="res://character_creation/Data/player_role.gd" id="1_hrd3c"]
+[ext_resource type="Script" path="res://character_creation/Data/player.gd" id="2_u7rar"]
 
-[sub_resource type="Resource" id="Resource_l03pw"]
-script = ExtResource("1_4dgby")
+[sub_resource type="Resource" id="Resource_wkc8c"]
+script = ExtResource("1_hrd3c")
 id = &"etudiant_natif"
 display_name = "Étudiant natif"
 base_mental_health = 8
@@ -17,8 +17,8 @@ base_money = 2000
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
 
 [resource]
-script = ExtResource("2_rvmu0")
-role = SubResource("Resource_l03pw")
+script = ExtResource("2_u7rar")
+role = SubResource("Resource_wkc8c")
 mental_health = 8
 intelligence = 5
 mobility = 7
