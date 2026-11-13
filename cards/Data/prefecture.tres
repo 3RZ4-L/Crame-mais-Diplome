@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://j41avid58e0q"]
+[gd_resource type="Resource" script_class="ActionCard" format=3]
 
-[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Data/action_card.gd" id="1_agy3s"]
+[ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_card"]
 
 [resource]
-script = ExtResource("1_agy3s")
+script = ExtResource("1_card")
 id = &"prefecture"
 title = "Aller à la préfecture"
 is_mandatory = true
 profile = &"etudiant_etranger"
-duration_hours = 4
 first_week = 2
+beginnig = 0
+end_limit = 30
+duration_hours = 4
+allowed_days = Array[int]([1])
 effect_mental_health = -1
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

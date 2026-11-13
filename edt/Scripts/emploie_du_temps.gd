@@ -78,7 +78,8 @@ func afficher_jour(jour: int) -> void:
 		vbox_jours[j].modulate = Color(1, 1, 1, 1) if actif else Color(1, 1, 1, 0.5)
 		_set_mouse_filter_recursif(vbox_jours[j], actif)
 
-func _trouver_creneau_libre(cours: Array, debut :int, duree: int) -> int:
+## Premier créneau libre pouvant accueillir "duree" créneaux, entre "debut" et "fin" (exclu)
+func _trouver_creneau_libre(cours: Array, debut: int, fin: int, duree: int) -> int:
 	var occupe := PackedByteArray()
 	occupe.resize(NB_CRENEAUX)
 
@@ -87,7 +88,7 @@ func _trouver_creneau_libre(cours: Array, debut :int, duree: int) -> int:
 			if i >= 0 and i < NB_CRENEAUX:
 				occupe[i] = 1
 	var consecutif := 0
-	for i in range(debut, NB_CRENEAUX):
+	for i in range(maxi(debut, 0), mini(fin, NB_CRENEAUX)):
 		if occupe[i] == 0:
 			consecutif += 1
 			if consecutif >= duree:
@@ -99,18 +100,28 @@ func _trouver_creneau_libre(cours: Array, debut :int, duree: int) -> int:
 func ajouter_carte(action: ActionCard) -> void:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	var cours_du_jour: Array = semaine.get(jour_actif, [])
-	var debut_libre := _trouver_creneau_libre(cours_du_jour, action.beginnig ,action.duration_hours)
-	if debut_libre == -1:
-		print("Pas de créneau assez grand pour %s" % action.title)
-		replacer.emit(action)
+
+	if not action.is_allowed_on_day(jour_actif):
+		_refuser(action, "« %s » : seulement %s." % [action.title, action.format_days()])
 		return
-	cours_du_jour.append({
+
+	var debut_libre := _trouver_creneau_libre(cours_du_jour, action.beginnig, action.end_limit, action.duration_hours)
+	if debut_libre == -1:
+		_refuser(action, "Pas de place pour « %s » (%s) ce jour-là." % [action.title, action.format_window()])
+		return
+
+	var nouvelle_entree := {
 		"debut": debut_libre,
 		"duree": action.duration_hours,
 		"nom": action.title,
 		"type": 1,
 		"action": action
-	})
+	}
+	if not _garde_place_pour_obligatoires(nouvelle_entree):
+		_refuser(action, "Garde de la place pour une carte obligatoire.")
+		return
+
+	cours_du_jour.append(nouvelle_entree)
 	semaine[jour_actif] = cours_du_jour
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
@@ -118,8 +129,35 @@ func ajouter_carte(action: ActionCard) -> void:
 	if action.name_effect == "nuit_blanche":
 		_planifier_sieste()
 
+func _refuser(action: ActionCard, message: String) -> void:
+	print(message)
+	card_panel.afficher_message(message)
+	replacer.emit(action)
+
+## Évite de bloquer la partie : après avoir posé "candidate", chaque carte obligatoire
+## en attente doit encore pouvoir se placer sur au moins un jour autorisé
+func _garde_place_pour_obligatoires(candidate: Dictionary) -> bool:
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+	for obligatoire in card_panel.manager.get_pending_mandatory_cards():
+		if obligatoire == candidate["action"]:
+			continue
+		var trouve := false
+		for jour in range(7):
+			if not obligatoire.is_allowed_on_day(jour):
+				continue
+			var base: Array = semaine.get(jour, [])
+			var cours: Array = base.duplicate()
+			if jour == jour_actif:
+				cours.append(candidate)
+			if _trouver_creneau_libre(cours, obligatoire.beginnig, obligatoire.end_limit, obligatoire.duration_hours) != -1:
+				trouve = true
+				break
+		if not trouve:
+			return false
+	return true
+
 ## Après une Nuit blanche, le lendemain commence par une Sieste (8h-12h)
-## qui prend la place des cours du matin
+## qui prend la place des cours du matin (mais pas des cartes déjà posées)
 func _planifier_sieste() -> void:
 	if jour_actif >= 6:
 		print("Nuit blanche un dimanche : pas de sieste cette semaine.")
@@ -128,19 +166,22 @@ func _planifier_sieste() -> void:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	var lendemain: int = jour_actif + 1
 	var cours: Array = semaine.get(lendemain, [])
-	for i in range(cours.size() - 1, -1, -1):
-		if cours[i]["debut"] < sieste.beginnig + sieste.duration_hours:
-			cours.remove_at(i)
-	cours.append({
-		"debut": sieste.beginnig,
+	var sans_cours: Array = cours.filter(func(c): return not (c["type"] == 0 and c["debut"] < sieste.end_limit))
+	var debut: int = _trouver_creneau_libre(sans_cours, sieste.beginnig, sieste.end_limit, sieste.duration_hours)
+	if debut == -1:
+		card_panel.afficher_message("Pas de sieste : ta matinée de demain est déjà prise.")
+		return
+	sans_cours.append({
+		"debut": debut,
 		"duree": sieste.duration_hours,
 		"nom": sieste.title,
 		"type": 1,
 		"action": sieste
 	})
-	semaine[lendemain] = cours
-	remplir_jour(lendemain, cours)
+	semaine[lendemain] = sans_cours
+	remplir_jour(lendemain, sans_cours)
 	card_panel.valider_placement(sieste)
+	card_panel.afficher_message("Nuit blanche : demain matin, tu récupères en dormant.")
 
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
 func _on_semaine_changee(numero: int) -> void:
