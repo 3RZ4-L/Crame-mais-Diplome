@@ -9,6 +9,9 @@ const CARD_PATHS: Array[String] = [
 	"res://cards/Data/menage.tres",
 	"res://cards/Data/nuit_blanche.tres",
 	"res://cards/Data/prefecture.tres",
+	"res://cards/Data/reviser.tres",
+	"res://cards/Data/sport.tres",
+	"res://cards/Data/amis.tres",
 ]
 
 const COULEUR_PRET := Color(0.18, 0.55, 0.30)
