@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://disxvaf18q23l"]
+
+[ext_resource type="Script" uid="uid://6qsaer6l72gw" path="res://edt/Scripts/panel_infos.gd" id="1_ei32k"]
+[ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_1exal"]
+
+[node name="PanelInfos" type="Panel" unique_id=868610412]
+propagate_maximum_size = true
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.063
+offset_bottom = 0.11299896
+script = ExtResource("1_ei32k")
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1399002942]
+clip_contents = true
+layout_mode = 0
+offset_right = 62.0
+offset_bottom = 41.0
+texture = ExtResource("2_1exal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="Portrait" unique_id=115095005]
+layout_mode = 0
+offset_right = 66.0
+offset_bottom = 40.0
+
+[node name="LblReussite" type="Label" parent="." unique_id=2012109035]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 661.0
+offset_top = 9.0
+offset_right = 799.0
+offset_bottom = 32.0
+text = "Réussite scolaire: "
+
+[node name="LbLSanteMentale" type="Label" parent="." unique_id=1461344774]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 907.0
+offset_top = 10.0
+offset_right = 1028.0
+offset_bottom = 33.0
+text = "Santé mentale: "
+
+[node name="LblRessources" type="Label" parent="." unique_id=371854609]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 146.0
+offset_top = 10.0
+offset_right = 328.0
+offset_bottom = 33.0
+text = "Ressources financière : "
