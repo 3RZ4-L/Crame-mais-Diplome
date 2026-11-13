@@ -85,28 +85,35 @@ func _on_change_requested(stat_id : StringName, amount : int)->void:
 	draft.change_stat(stat_id, amount)
 	
 func _on_confirm_pressed()->void:
-	if next_scene == null:
-		push_warning("Assign Next Scene in the Inspector.")
-		return
-	
-	var result: Player = draft.finish()
-	
-	if result == null:
+	if player == null:
+		player=draft.finish();
+		
+	if player == null:
 		return
 		
-	player = result
-	GameSession.store_player(result)
+	var div_err := DirAccess.make_dir_recursive_absolute("res://character_creation/Data/out")
 	
-	print("Created : ", player.role.display_name,
-	", health: ",player.mental_health)
+	if div_err != OK:
+		push_error("Unable to create folder: %s" % error_string(div_err))
+		confirm_button.disabled = false
+		return
+		
+	var save_err := ResourceSaver.save(player.copy(), "res://character_creation/Data/out/created_player.tres")
+	if save_err != OK:
+		push_error("Unable to save player: %s" % error_string(save_err))
+		confirm_button.disabled = false;
+		return
 	
+	confirm_button.disabled = true
+	GameSession.store_player(player)
 	character_created.emit()
 	
-	var error := get_tree().change_scene_to_packed(next_scene)
-	
-	if error != OK:
-		push_error("Unable to open the next scene: %s" %error)
-	
+	if next_scene != null:
+		var scene_err := get_tree().change_scene_to_packed(next_scene)
+		
+		if scene_err != OK:
+			push_error("Unable to open scene: %s" % error_string(scene_err))
+			
 func _refresh_ui()->void:
 	var role: PlayerRole = draft.get_role()
 	

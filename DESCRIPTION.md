@@ -38,17 +38,19 @@ Exemple dans une autre scène :
 ```gdscript
 extends Node
 
+@export var player_template: Player
+
 var player: Player
 
-
 func _ready() -> void:
-    player = GameSession.create_player_copy()
+	player = GameSession.create_player_copy()
 
-    if player == null:
-        push_warning("Aucun personnage créé.")
-        return
+	if player == null and player_template != null:
+		player = player_template.copy()
 
-    player.money += 100
+	if player == null:
+		push_error("Assign Player Template in the Inspector.")
+		return
 ```
 
 Cette modification concerne uniquement la copie obtenue. Les caractéristiques, l’argent, les listes d’effets et les paramètres du rôle sont indépendants. La texture externe du portrait peut rester partagée.
