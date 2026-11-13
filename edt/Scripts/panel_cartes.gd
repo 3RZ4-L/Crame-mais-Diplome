@@ -2,6 +2,7 @@ class_name PanelCartes
 extends Panel
 
 signal placer(card: ActionCard)
+signal semaine_changee(semaine: int)
 
 const CARD_PATHS: Array[String] = [
 	"res://cards/Data/menage.tres",
@@ -9,9 +10,16 @@ const CARD_PATHS: Array[String] = [
 	"res://cards/Data/prefecture.tres",
 ]
 
+const COULEUR_PRET := Color(0.18, 0.55, 0.30)
+const COULEUR_SURVOL := Color(0.25, 0.68, 0.38)
+const COULEUR_APPUI := Color(0.12, 0.40, 0.22)
+const COULEUR_BLOQUE := Color(0.80, 0.40, 0.15)
+const COULEUR_FIN := Color(0.35, 0.35, 0.45)
+
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager
 var player: Player
+var _bouton_semaine: Button
 
 @onready var _cards: VBoxContainer = $Cartes
 
@@ -28,8 +36,61 @@ func _ready() -> void:
 	manager = CardManager.new(_load_cards())
 	manager.start_game(profile)
 	manager.availability_changed.connect(_populate)
+	manager.availability_changed.connect(_maj_bouton_semaine)
+	_creer_bouton_semaine()
 	_populate()
+	_maj_bouton_semaine()
 	_print_stats("Départ")
+
+## Style plein d'une couleur, coins arrondis
+func _creer_style(couleur: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = couleur
+	style.set_corner_radius_all(6)
+	return style
+
+## Bouton "Valider la semaine", créé en code en bas du panel
+func _creer_bouton_semaine() -> void:
+	_bouton_semaine = Button.new()
+	_bouton_semaine.add_theme_font_size_override("font_size", 16)
+	for nom_couleur in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
+		_bouton_semaine.add_theme_color_override(nom_couleur, Color.WHITE)
+	_bouton_semaine.add_theme_stylebox_override("normal", _creer_style(COULEUR_PRET))
+	_bouton_semaine.add_theme_stylebox_override("hover", _creer_style(COULEUR_SURVOL))
+	_bouton_semaine.add_theme_stylebox_override("pressed", _creer_style(COULEUR_APPUI))
+	_bouton_semaine.add_theme_stylebox_override("disabled", _creer_style(COULEUR_BLOQUE))
+	_bouton_semaine.anchor_left = 0.0
+	_bouton_semaine.anchor_right = 1.0
+	_bouton_semaine.anchor_top = 1.0
+	_bouton_semaine.anchor_bottom = 1.0
+	_bouton_semaine.offset_left = 8
+	_bouton_semaine.offset_right = -8
+	_bouton_semaine.offset_top = -56
+	_bouton_semaine.offset_bottom = -8
+	_bouton_semaine.pressed.connect(_on_valider_semaine)
+	add_child(_bouton_semaine)
+
+## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
+func _maj_bouton_semaine() -> void:
+	var semaine: int = manager.get_current_week()
+	if manager.is_last_week():
+		_bouton_semaine.text = "Semaine %d / %d (dernière)" % [semaine, CardManager.MAX_WEEK]
+		_bouton_semaine.disabled = true
+		_bouton_semaine.add_theme_stylebox_override("disabled", _creer_style(COULEUR_FIN))
+	elif manager.can_advance_week():
+		_bouton_semaine.text = "Valider la semaine %d / %d" % [semaine, CardManager.MAX_WEEK]
+		_bouton_semaine.disabled = false
+	else:
+		_bouton_semaine.text = "Cartes obligatoires à placer"
+		_bouton_semaine.disabled = true
+		_bouton_semaine.add_theme_stylebox_override("disabled", _creer_style(COULEUR_BLOQUE))
+
+func _on_valider_semaine() -> void:
+	if manager.advance_week():
+		var semaine: int = manager.get_current_week()
+		print("=== Semaine %d ===" % semaine)
+		semaine_changee.emit(semaine)
+		_print_stats("Début semaine %d" % semaine)
 
 ## Joueur de test : valeurs lues telles quelles sur le rôle d'Oleksii
 func _make_test_player() -> Player:
