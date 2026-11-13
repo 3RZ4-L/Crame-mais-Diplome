@@ -2,7 +2,7 @@ extends Sprite2D
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 
-@onready var card_panel: Panel = %Panel
+@onready var card_panel: PanelCartes = %Panel
 signal replacer(ActionCard)
 
 var edt_data: EDTData = EDTData.new()
@@ -29,6 +29,7 @@ func _ready() -> void:
 	btn_prev.pressed.connect(_on_prev)
 	btn_next.pressed.connect(_on_next)
 	card_panel.placer.connect(ajouter_carte)
+	card_panel.semaine_changee.connect(_on_semaine_changee)
 
 func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 	var vbox := vbox_jours[jour]
@@ -113,6 +114,28 @@ func ajouter_carte(action: ActionCard) -> void:
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
 	card_panel.valider_placement(action)
+
+## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
+func _on_semaine_changee(numero: int) -> void:
+	semaine_active = numero - 1
+	if not edt_data.emploie_du_temps.has(semaine_active):
+		edt_data.emploie_du_temps[semaine_active] = _creer_semaine_vierge()
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+	for jour in range(7):
+		remplir_jour(jour, semaine.get(jour, []))
+	afficher_jour(jour_actif)
+
+## Provisoire : nouvelle semaine = cours de la semaine 0, sans les cartes posées
+func _creer_semaine_vierge() -> Dictionary:
+	var modele: Dictionary = edt_data.emploie_du_temps[0]
+	var vierge: Dictionary = {}
+	for jour in modele:
+		var cours: Array = []
+		for c in modele[jour]:
+			if c["type"] == 0:
+				cours.append(c.duplicate())
+		vierge[jour] = cours
+	return vierge
 
 func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 	if node is Control:
