@@ -1,6 +1,7 @@
 extends Sprite2D
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
+const SIESTE_PATH := "res://cards/Data/sieste.tres"
 
 @onready var card_panel: PanelCartes = %Panel
 signal replacer(ActionCard)
@@ -114,6 +115,32 @@ func ajouter_carte(action: ActionCard) -> void:
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
 	card_panel.valider_placement(action)
+	if action.name_effect == "nuit_blanche":
+		_planifier_sieste()
+
+## Après une Nuit blanche, le lendemain commence par une Sieste (8h-12h)
+## qui prend la place des cours du matin
+func _planifier_sieste() -> void:
+	if jour_actif >= 6:
+		print("Nuit blanche un dimanche : pas de sieste cette semaine.")
+		return
+	var sieste: ActionCard = load(SIESTE_PATH)
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+	var lendemain: int = jour_actif + 1
+	var cours: Array = semaine.get(lendemain, [])
+	for i in range(cours.size() - 1, -1, -1):
+		if cours[i]["debut"] < sieste.beginnig + sieste.duration_hours:
+			cours.remove_at(i)
+	cours.append({
+		"debut": sieste.beginnig,
+		"duree": sieste.duration_hours,
+		"nom": sieste.title,
+		"type": 1,
+		"action": sieste
+	})
+	semaine[lendemain] = cours
+	remplir_jour(lendemain, cours)
+	card_panel.valider_placement(sieste)
 
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
 func _on_semaine_changee(numero: int) -> void:
