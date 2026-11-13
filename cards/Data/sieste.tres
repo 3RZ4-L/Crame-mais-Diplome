@@ -7,6 +7,7 @@ script = ExtResource("1_card")
 id = &"sieste"
 title = "Sieste"
 beginnig = 0
+end_limit = 9
 duration_hours = 8
 effect_mental_health = 2
 effect_intelligence = -1

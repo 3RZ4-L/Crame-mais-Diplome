@@ -28,6 +28,7 @@ var manager: CardManager
 var player: Player
 var _bouton_semaine: Button
 var _partie_finie: bool = false
+var _label_message: Label
 
 @onready var _cards: VBoxContainer = $Cartes
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_creer_defilement()
+	_creer_message()
 	_creer_bouton_semaine()
 	_populate()
 	_maj_bouton_semaine()
@@ -63,7 +65,7 @@ func _creer_defilement() -> void:
 	defilement.offset_left = _cards.offset_left
 	defilement.offset_right = _cards.offset_right
 	defilement.offset_top = _cards.offset_top
-	defilement.offset_bottom = -64
+	defilement.offset_bottom = -104
 	add_child(defilement)
 	_cards.reparent(defilement)
 	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -204,6 +206,7 @@ func _populate() -> void:
 		var view: CardView = card_view_scene.instantiate()
 		_cards.add_child(view)
 		view.setup(card)
+		_personnaliser_carte(view, card)
 		view.card_clicked.connect(_on_card_clicked)
 		_laisser_passer_la_molette(view)
 
@@ -231,3 +234,37 @@ func _print_stats(label: String) -> void:
 		label, player.mental_health, player.intelligence, player.mobility,
 		player.endurance, player.discipline, player.motivation, player.money
 	])
+
+## Zone de message au-dessus du bouton (refus de placement, infos)
+func _creer_message() -> void:
+	_label_message = Label.new()
+	_label_message.anchor_left = 0.0
+	_label_message.anchor_right = 1.0
+	_label_message.anchor_top = 1.0
+	_label_message.anchor_bottom = 1.0
+	_label_message.offset_left = 8
+	_label_message.offset_right = -8
+	_label_message.offset_top = -100
+	_label_message.offset_bottom = -60
+	_label_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_message.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_label_message.add_theme_font_size_override("font_size", 12)
+	_label_message.add_theme_color_override("font_color", Color(1.0, 0.75, 0.4))
+	add_child(_label_message)
+
+## Affiche un message pendant 4 secondes
+func afficher_message(texte: String) -> void:
+	_label_message.text = texte
+	await get_tree().create_timer(4.0).timeout
+	if is_instance_valid(_label_message) and _label_message.text == texte:
+		_label_message.text = ""
+
+## Affiche sur la carte son horaire, sa durée et le nombre de placements restants
+func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
+	var titre: Label = view.find_child("Title", true, false) as Label
+	var description: Label = view.find_child("Description", true, false) as Label
+	if titre != null and card.max_per_week > 1:
+		titre.text = "%s ×%d" % [card.title, manager.get_remaining(card)]
+	if description != null:
+		description.text = card.format_placement()
