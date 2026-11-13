@@ -1,6 +1,10 @@
 class_name ActionCard
 extends Resource
 
+## Valeurs provisoires, à valider avec l'équipe
+const STAT_MIN: int = 0
+const STAT_MAX: int = 10
+
 @export var id: StringName = &""
 @export var title: String = ""
 @export_multiline var description: String = ""
@@ -38,7 +42,7 @@ func get_effects() -> Dictionary[StringName, int]:
 
 ## Applique les effets de la carte sur un Player, en tenant compte
 ## de ses buffs/debuffs (discipline module les pertes de santé mentale,
-## motivation module les gains d'intelligence)
+## motivation module les gains d'intelligence). Les stats restent entre STAT_MIN et STAT_MAX.
 func apply_to(target_player: Player) -> void:
 	var effects := get_effects()
 
@@ -47,7 +51,10 @@ func apply_to(target_player: Player) -> void:
 		if amount == 0:
 			continue
 		amount = _apply_modifiers(stat_id, amount, target_player)
-		target_player.set(stat_id, int(target_player.get(stat_id)) + amount)
+		var nouvelle_valeur: int = int(target_player.get(stat_id)) + amount
+		if stat_id != &"money":
+			nouvelle_valeur = clampi(nouvelle_valeur, STAT_MIN, STAT_MAX)
+		target_player.set(stat_id, nouvelle_valeur)
 
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
 	if stat_id == &"mental_health" and amount < 0:
