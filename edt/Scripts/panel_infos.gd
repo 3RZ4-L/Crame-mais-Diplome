@@ -1,11 +1,12 @@
 extends Panel
 
+var Player = load("res://character_creation/Data/out/created_player.tres")
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
+	%LblReussite.text = "Réussite scolaire: " + str((Player.intelligence + Player.discipline - Player.mental_health) * Player.motivation)
+	%LblRessources.text = "Ressources financière : " + str(Player.money)
+	%LbLSanteMentale.text = "Santé mentale: " + str(Player.mental_health)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
