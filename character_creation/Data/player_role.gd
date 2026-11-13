@@ -20,3 +20,6 @@ extends Resource
 @export_group("Starting effects")
 @export var starting_buffs: Array[StringName] = []
 @export var starting_debuffs: Array[StringName] = []
+
+@export_group("Cards")
+@export var cards : Array[ActionCard] = []

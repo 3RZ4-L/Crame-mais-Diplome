@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://cg3j3va1av6s2"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Data/action_card.gd" id="1_wakas"]
+
+[resource]
+script = ExtResource("1_wakas")
+id = &"nuit_blanche"
+title = "Nuit blanche de révisions"
+effect_mental_health = -2
+effect_intelligence = -2
+name_effect = "nuit_blanche"
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"
