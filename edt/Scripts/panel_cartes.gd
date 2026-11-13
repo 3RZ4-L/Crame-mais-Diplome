@@ -3,6 +3,7 @@ extends Panel
 
 signal placer(card: ActionCard)
 signal semaine_changee(semaine: int)
+signal joueur_modifie(joueur: Player)
 
 const CARD_PATHS: Array[String] = [
 	"res://cards/Data/menage.tres",
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
+	joueur_modifie.emit.call_deferred(player)
 
 ## Style plein d'une couleur, coins arrondis
 func _creer_style(couleur: Color) -> StyleBoxFlat:
@@ -91,6 +93,7 @@ func _on_valider_semaine() -> void:
 		print("=== Semaine %d ===" % semaine)
 		semaine_changee.emit(semaine)
 		_print_stats("Début semaine %d" % semaine)
+		joueur_modifie.emit(player)
 
 ## Joueur de test : valeurs lues telles quelles sur le rôle d'Oleksii
 func _make_test_player() -> Player:
@@ -129,6 +132,7 @@ func _on_card_clicked(view: CardView) -> void:
 func valider_placement(card: ActionCard) -> void:
 	if manager.place_card(card, player):
 		_print_stats("Après « %s »" % card.title)
+		joueur_modifie.emit(player)
 
 func _print_stats(label: String) -> void:
 	print("[%s] santé mentale=%d | intelligence=%d | mobilité=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
