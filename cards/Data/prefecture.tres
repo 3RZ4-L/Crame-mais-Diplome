@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_agy3s")
+id = &"prefecture"
 title = "Aller à la préfecture"
 is_mandatory = true
 profile = &"etranger"

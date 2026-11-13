@@ -4,9 +4,8 @@
 
 [resource]
 script = ExtResource("1_wakas")
-title = "Nuit blanche"
-beginnig = 28
-duration_hours = 2
+id = &"nuit_blanche"
+title = "Nuit blanche de révisions"
 effect_mental_health = -2
 effect_intelligence = -2
 name_effect = "nuit_blanche"

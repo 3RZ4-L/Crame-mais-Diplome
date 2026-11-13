@@ -79,7 +79,7 @@ func afficher_jour(jour: int) -> void:
 func _trouver_creneau_libre(cours: Array, debut :int, duree: int) -> int:
 	var occupe := PackedByteArray()
 	occupe.resize(NB_CRENEAUX)
-	
+
 	for c in cours:
 		for i in range(c["debut"], c["debut"] + c["duree"]):
 			if i >= 0 and i < NB_CRENEAUX:
@@ -112,6 +112,7 @@ func ajouter_carte(action: ActionCard) -> void:
 	semaine[jour_actif] = cours_du_jour
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
+	card_panel.valider_placement(action)
 
 func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 	if node is Control:
@@ -121,14 +122,14 @@ func _set_mouse_filter_recursif(node: Node, actif: bool) -> void:
 
 func _on_prev() -> void:
 	if jour_actif > 0:
-		btn_prev.position.x -=  250
-		btn_next.position.x -=  250
+		btn_prev.position.x -= 250
+		btn_next.position.x -= 250
 		afficher_jour(jour_actif - 1)
 
 func _on_next() -> void:
 	if jour_actif < 6:
-		btn_prev.position.x +=  250
-		btn_next.position.x +=  250
+		btn_prev.position.x += 250
+		btn_next.position.x += 250
 		afficher_jour(jour_actif + 1)
 
 func _on_cellule_cliquee(coords: Vector2i) -> void:
