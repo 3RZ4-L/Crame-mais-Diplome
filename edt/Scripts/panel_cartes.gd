@@ -41,11 +41,28 @@ func _ready() -> void:
 	manager.start_game(profile)
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
+	_creer_defilement()
 	_creer_bouton_semaine()
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
 	joueur_modifie.emit.call_deferred(player)
+
+## Met la liste de cartes dans un ScrollContainer (créé en code pour ne pas toucher à la scène)
+func _creer_defilement() -> void:
+	var defilement := ScrollContainer.new()
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	defilement.anchor_left = _cards.anchor_left
+	defilement.anchor_right = _cards.anchor_right
+	defilement.anchor_top = _cards.anchor_top
+	defilement.anchor_bottom = 1.0
+	defilement.offset_left = _cards.offset_left
+	defilement.offset_right = _cards.offset_right
+	defilement.offset_top = _cards.offset_top
+	defilement.offset_bottom = -64
+	add_child(defilement)
+	_cards.reparent(defilement)
+	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 ## Style plein d'une couleur, coins arrondis
 func _creer_style(couleur: Color) -> StyleBoxFlat:
@@ -127,6 +144,14 @@ func _populate() -> void:
 		_cards.add_child(view)
 		view.setup(card)
 		view.card_clicked.connect(_on_card_clicked)
+		_laisser_passer_la_molette(view)
+
+## Les cartes laissent passer la molette de la souris au ScrollContainer
+func _laisser_passer_la_molette(view: CardView) -> void:
+	view.mouse_filter = Control.MOUSE_FILTER_PASS
+	var bouton: Button = view.find_child("Button", true, false) as Button
+	if bouton != null:
+		bouton.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _on_card_clicked(view: CardView) -> void:
 	placer.emit(view.card)
