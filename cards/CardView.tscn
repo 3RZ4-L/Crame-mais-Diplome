@@ -39,6 +39,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "Titre"
 horizontal_alignment = 1
+clip_text = true
 
 [node name="Description" type="Label" parent="VBoxContainer" unique_id=1542758893]
 unique_name_in_owner = true

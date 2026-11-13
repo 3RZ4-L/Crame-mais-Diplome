@@ -9,6 +9,7 @@ extends Resource
 @export var profile: StringName = &""  # vide = concerne tous les profils
 
 @export_group("Placement")
+@export var beginnig: int = 1
 @export var duration_hours: int = 1
 @export_range(1, 5) var first_week: int = 1
 @export var recurring: bool = true  # true = revient chaque semaine dès first_week ; false = uniquement à first_week
@@ -21,6 +22,8 @@ extends Resource
 @export var effect_discipline: int = 0
 @export var effect_motivation: int = 0
 @export var effect_money: int = 0
+
+@export var name_effect: String = ""
 
 func get_effects() -> Dictionary[StringName, int]:
 	return {

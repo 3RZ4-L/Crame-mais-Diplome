@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_34c7y")
 title = "Faire le ménage"
+duration_hours = 4
 effect_mental_health = 1
 effect_intelligence = -1
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"
