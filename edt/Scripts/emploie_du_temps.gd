@@ -3,9 +3,10 @@ const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 
 @onready var card_panel: Panel = %Panel
+signal replacer(ActionCard)
 
 var edt_data: EDTData = EDTData.new()
-@export var semaine_active: int = 1
+@export var semaine_active: int = 0
 @onready var vbox_jours: Array[VBoxContainer] = [
 	%Lundi,
 	%Mardi,
@@ -21,7 +22,7 @@ var jour_actif: int = 0
 @onready var btn_next: Button = %BtnNext
 
 func _ready() -> void:
-	var semaine: Dictionary = edt_data.get("semaine%d" % semaine_active)
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	for jour in range(7):
 		remplir_jour(jour, semaine.get(jour, []))
 	afficher_jour(jour_actif)
@@ -75,15 +76,16 @@ func afficher_jour(jour: int) -> void:
 		vbox_jours[j].modulate = Color(1, 1, 1, 1) if actif else Color(1, 1, 1, 0.5)
 		_set_mouse_filter_recursif(vbox_jours[j], actif)
 
-func _trouver_creneau_libre(cours: Array, duree: int) -> int:
+func _trouver_creneau_libre(cours: Array, debut :int, duree: int) -> int:
 	var occupe := PackedByteArray()
 	occupe.resize(NB_CRENEAUX)
+	
 	for c in cours:
 		for i in range(c["debut"], c["debut"] + c["duree"]):
 			if i >= 0 and i < NB_CRENEAUX:
 				occupe[i] = 1
 	var consecutif := 0
-	for i in range(0, NB_CRENEAUX):
+	for i in range(debut, NB_CRENEAUX):
 		if occupe[i] == 0:
 			consecutif += 1
 			if consecutif >= duree:
@@ -93,11 +95,12 @@ func _trouver_creneau_libre(cours: Array, duree: int) -> int:
 	return -1
 
 func ajouter_carte(action: ActionCard) -> void:
-	var semaine: Dictionary = edt_data.get("semaine%d" % semaine_active)
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	var cours_du_jour: Array = semaine.get(jour_actif, [])
-	var debut_libre := _trouver_creneau_libre(cours_du_jour, action.duration_hours)
+	var debut_libre := _trouver_creneau_libre(cours_du_jour, action.beginnig ,action.duration_hours)
 	if debut_libre == -1:
 		print("Pas de créneau assez grand pour %s" % action.title)
+		replacer.emit(action)
 		return
 	cours_du_jour.append({
 		"debut": debut_libre,

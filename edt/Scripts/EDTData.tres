@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_bs3q2")
+emploie_du_temps = {}
 metadata/_custom_type_script = "uid://dng8erq4o5e8c"
