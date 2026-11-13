@@ -5,6 +5,9 @@ extends RefCounted
 const SEUIL_REUSSITE: int = 5  # intelligence minimale pour valider l'année
 const SEUIL_SEREIN: int = 6    # santé mentale minimale pour finir "serein"
 
+## Dernier résultat calculé, lu par l'écran de fin (end_screen/end_screen.tscn)
+static var dernier_resultat: Dictionary = {}
+
 ## Fin immédiate : la santé mentale est tombée à 0
 static func est_abandon(joueur: Player) -> bool:
 	return joueur.mental_health <= 0
@@ -13,7 +16,7 @@ static func calculer_score(joueur: Player) -> int:
 	var bonus: int = joueur.endurance + joueur.discipline + joueur.motivation
 	return joueur.mental_health * 100 + joueur.intelligence * 100 + bonus * 10 + int(joueur.money / 10.0)
 
-## Retourne { "fin": nom de la fin, "message": texte, "score": nombre }
+## Calcule la fin de partie, la mémorise dans dernier_resultat et la retourne
 static func evaluer(joueur: Player) -> Dictionary:
 	var fin: String
 	var message: String
@@ -29,4 +32,12 @@ static func evaluer(joueur: Player) -> Dictionary:
 	else:
 		fin = "Diplômé épuisé"
 		message = "Tu as ton diplôme, mais de justesse et à bout de forces."
-	return {"fin": fin, "message": message, "score": calculer_score(joueur)}
+	dernier_resultat = {
+		"fin": fin,
+		"message": message,
+		"score": calculer_score(joueur),
+		"sante": joueur.mental_health,
+		"intelligence": joueur.intelligence,
+		"argent": joueur.money
+	}
+	return dernier_resultat
