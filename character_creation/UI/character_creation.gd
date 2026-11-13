@@ -105,7 +105,6 @@ func _on_confirm_pressed()->void:
 		return
 	
 	confirm_button.disabled = true
-	GameSession.store_player(player)
 	character_created.emit()
 	
 	if next_scene != null:
