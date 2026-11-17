@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="ActionCard" format=3]
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://mwsh6xonjfkv"]
 
-[ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Logic/action_card.gd" id="1_card"]
 
 [resource]
 script = ExtResource("1_card")
 id = &"amis"
 title = "Sortir entre amis"
 beginnig = 20
-end_limit = 30
 duration_hours = 6
 allowed_days = Array[int]([4, 5])
 max_per_week = 2
