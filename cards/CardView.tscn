@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://diowltxew52yr" path="res://cards/card_view.gd" id="1_c5og8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
-bg_color = Color(0.65098, 0.792157, 0.92549, 1)
+bg_color = Color(0.34117648, 0.39215687, 0.5647059, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
