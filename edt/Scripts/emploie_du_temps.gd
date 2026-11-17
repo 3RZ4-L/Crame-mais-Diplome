@@ -2,6 +2,7 @@ extends Sprite2D
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 const SIESTE_PATH := "res://cards/Data/sieste.tres"
+const JOURS := 7
 
 @onready var card_panel: PanelCartes = %Panel
 signal replacer(ActionCard)
@@ -9,13 +10,7 @@ signal replacer(ActionCard)
 var edt_data: EDTData = EDTData.new()
 @export var semaine_active: int = 0
 @onready var vbox_jours: Array[VBoxContainer] = [
-	%Lundi,
-	%Mardi,
-	%Mercredi,
-	%Jeudi,
-	%Vendredi,
-	%Samedi,
-	%Dimanche
+	%Lundi, %Mardi, %Mercredi, %Jeudi, %Vendredi, %Samedi, %Dimanche
 ]
 var jour_actif: int = 0
 
@@ -24,7 +19,7 @@ var jour_actif: int = 0
 
 func _ready() -> void:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
-	for jour in range(7):
+	for jour in JOURS:
 		remplir_jour(jour, semaine.get(jour, []))
 	afficher_jour(jour_actif)
 	btn_prev.pressed.connect(_on_prev)
@@ -34,7 +29,6 @@ func _ready() -> void:
 
 func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 	var vbox := vbox_jours[jour]
-
 	for enfant in vbox.get_children():
 		enfant.queue_free()
 
@@ -45,35 +39,32 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 	for c in cours_tries:
 		var trou: int = c["debut"] - creneau_courant
 		if trou > 0:
-			var spacer := CelluleScene.instantiate()
-			vbox.add_child(spacer)
-			spacer.setup_spacer(trou, creneau_courant)
-			spacer.coordonnees = Vector2i(jour, creneau_courant)
-			spacer.cellule_cliquee.connect(_on_cellule_cliquee)
-
-		var cellule := CelluleScene.instantiate()
-		vbox.add_child(cellule)
-		if c["type"] == 0:
-			cellule.setup(c["nom"], c["duree"])
-		else:
-			cellule.setup_from_card(c["action"])
-		cellule.coordonnees = Vector2i(jour, c["debut"])
-		cellule.cellule_cliquee.connect(_on_cellule_cliquee)
-
+			_ajouter_cellule(vbox, jour, creneau_courant, trou, null)
+		_ajouter_cellule(vbox, jour, c["debut"], c["duree"], c)
 		creneau_courant = c["debut"] + c["duree"]
 
 	var trou_fin := NB_CRENEAUX - creneau_courant
 	if trou_fin > 0:
-		var spacer := CelluleScene.instantiate()
-		vbox.add_child(spacer)
-		spacer.setup_spacer(trou_fin, creneau_courant)
-		spacer.coordonnees = Vector2i(jour, creneau_courant)
-		spacer.cellule_cliquee.connect(_on_cellule_cliquee)
+		_ajouter_cellule(vbox, jour, creneau_courant, trou_fin, null)
+
+
+func _ajouter_cellule(vbox: VBoxContainer, jour: int, debut: int, duree: int, cours) -> void:
+	var cellule = CelluleScene.instantiate()
+	vbox.add_child(cellule)
+	if cours == null:
+		cellule.setup_spacer(duree, debut)
+	else:
+		if cours["type"] == 0:
+			cellule.setup(cours["nom"], cours["duree"])
+		else:
+			cellule.setup_from_card(cours["action"])
+	cellule.coordonnees = Vector2i(jour, debut)
+	cellule.cellule_cliquee.connect(_on_cellule_cliquee)
+
 
 func afficher_jour(jour: int) -> void:
-	jour_actif = clampi(jour, 0, 6)
-
-	for j in range(7):
+	jour_actif = clampi(jour, 0, JOURS - 1)
+	for j in JOURS:
 		var actif := (j == jour_actif)
 		vbox_jours[j].modulate = Color(1, 1, 1, 1) if actif else Color(1, 1, 1, 0.5)
 		_set_mouse_filter_recursif(vbox_jours[j], actif)
@@ -82,7 +73,6 @@ func afficher_jour(jour: int) -> void:
 func _trouver_creneau_libre(cours: Array, debut: int, fin: int, duree: int) -> int:
 	var occupe := PackedByteArray()
 	occupe.resize(NB_CRENEAUX)
-
 	for c in cours:
 		for i in range(c["debut"], c["debut"] + c["duree"]):
 			if i >= 0 and i < NB_CRENEAUX:
@@ -126,7 +116,7 @@ func ajouter_carte(action: ActionCard) -> void:
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
 	card_panel.valider_placement(action)
-	if action.name_effect == "nuit_blanche":
+	if action.name_effect == "nuit_blanche" || action.name_effect == "job_weekday":
 		_planifier_sieste()
 
 func _refuser(action: ActionCard, message: String) -> void:
@@ -134,19 +124,19 @@ func _refuser(action: ActionCard, message: String) -> void:
 	card_panel.afficher_message(message)
 	replacer.emit(action)
 
-## Évite de bloquer la partie : après avoir posé "candidate", chaque carte obligatoire
-## en attente doit encore pouvoir se placer sur au moins un jour autorisé
+
+## Évite de bloquer la partie : après "candidate", chaque obligatoire en attente
+## doit encore pouvoir se placer sur au moins un jour autorisé
 func _garde_place_pour_obligatoires(candidate: Dictionary) -> bool:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	for obligatoire in card_panel.manager.get_pending_mandatory_cards():
 		if obligatoire == candidate["action"]:
 			continue
 		var trouve := false
-		for jour in range(7):
+		for jour in JOURS:
 			if not obligatoire.is_allowed_on_day(jour):
 				continue
-			var base: Array = semaine.get(jour, [])
-			var cours: Array = base.duplicate()
+			var cours: Array = semaine.get(jour, []).duplicate()
 			if jour == jour_actif:
 				cours.append(candidate)
 			if _trouver_creneau_libre(cours, obligatoire.beginnig, obligatoire.end_limit, obligatoire.duration_hours) != -1:
@@ -157,7 +147,6 @@ func _garde_place_pour_obligatoires(candidate: Dictionary) -> bool:
 	return true
 
 ## Après une Nuit blanche, le lendemain commence par une Sieste (8h-12h)
-## qui prend la place des cours du matin (mais pas des cartes déjà posées)
 func _planifier_sieste() -> void:
 	if jour_actif >= 6:
 		print("Nuit blanche un dimanche : pas de sieste cette semaine.")
@@ -171,35 +160,28 @@ func _planifier_sieste() -> void:
 	if debut == -1:
 		card_panel.afficher_message("Pas de sieste : ta matinée de demain est déjà prise.")
 		return
-	sans_cours.append({
-		"debut": debut,
-		"duree": sieste.duration_hours,
-		"nom": sieste.title,
-		"type": 1,
-		"action": sieste
-	})
+	sans_cours.append({"debut": debut, "duree": sieste.duration_hours, "nom": sieste.title, "type": 1, "action": sieste})
 	semaine[lendemain] = sans_cours
 	remplir_jour(lendemain, sans_cours)
 	card_panel.valider_placement(sieste)
 	card_panel.afficher_message("Nuit blanche : demain matin, tu récupères en dormant.")
 
-## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
+
 func _on_semaine_changee(numero: int) -> void:
 	semaine_active = numero - 1
 	if not edt_data.emploie_du_temps.has(semaine_active):
 		edt_data.emploie_du_temps[semaine_active] = _creer_semaine_vierge()
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
-	for jour in range(7):
+	for jour in JOURS:
 		remplir_jour(jour, semaine.get(jour, []))
 	afficher_jour(jour_actif)
 
 ## Provisoire : nouvelle semaine = cours de la semaine 0, sans les cartes posées
 func _creer_semaine_vierge() -> Dictionary:
-	var modele: Dictionary = edt_data.emploie_du_temps[0]
 	var vierge: Dictionary = {}
-	for jour in modele:
+	for jour in edt_data.emploie_du_temps[0]:
 		var cours: Array = []
-		for c in modele[jour]:
+		for c in edt_data.emploie_du_temps[0][jour]:
 			if c["type"] == 0:
 				cours.append(c.duplicate())
 		vierge[jour] = cours

@@ -14,7 +14,8 @@ const CARD_PATHS: Array[String] = [
 	"res://cards/Data/amis.tres",
 	"res://cards/Data/inscription.tres",
 	"res://cards/Data/logement.tres",
-	"res://cards/Data/job.tres",
+	"res://cards/Data/job_weekday.tres",
+	"res://cards/Data/job_weekend.tres",
 	"res://cards/Data/repas.tres",
 ]
 
@@ -33,7 +34,7 @@ var _label_message: Label
 @onready var _cards: VBoxContainer = $Cartes
 
 func _ready() -> void:
-	player = GameSession.create_player_copy()
+	player = load("res://character_creation/Data/out/created_player.tres")
 	if player == null:
 		push_warning("Aucun personnage dans GameSession : joueur de test (rôle etudiant_etranger).")
 		player = _make_test_player()
