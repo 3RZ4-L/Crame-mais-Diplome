@@ -19,6 +19,8 @@ const CARD_PATHS: Array[String] = [
 	"res://cards/Data/repas.tres",
 ]
 
+const FIN_SCENE := "res://end_screen/end_screen.tscn"
+
 const COULEUR_PRET := Color(0.18, 0.55, 0.30)
 const COULEUR_SURVOL := Color(0.25, 0.68, 0.38)
 const COULEUR_APPUI := Color(0.12, 0.40, 0.22)
@@ -135,49 +137,7 @@ func _terminer_partie() -> void:
 	var resultat: Dictionary = GameResult.evaluer(player)
 	print("FIN : %s | score = %d" % [resultat["fin"], resultat["score"]])
 	_print_stats("Final")
-	_afficher_ecran_fin(resultat)
-
-## Écran de fin plein écran, créé en code
-func _afficher_ecran_fin(resultat: Dictionary) -> void:
-	var couche := CanvasLayer.new()
-	couche.layer = 10
-	add_child(couche)
-
-	var fond := ColorRect.new()
-	fond.color = Color(0.05, 0.07, 0.12, 0.92)
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	couche.add_child(fond)
-
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	couche.add_child(centre)
-
-	var boite := VBoxContainer.new()
-	boite.add_theme_constant_override("separation", 16)
-	centre.add_child(boite)
-
-	boite.add_child(_creer_label(resultat["fin"], 36))
-	boite.add_child(_creer_label(resultat["message"], 20))
-	boite.add_child(_creer_label("Score : %d" % resultat["score"], 28))
-	boite.add_child(_creer_label("Santé mentale %d | Réussite %d | Argent %d €" % [player.mental_health, player.intelligence, player.money], 18))
-
-	var rejouer := Button.new()
-	rejouer.text = "Rejouer"
-	rejouer.custom_minimum_size = Vector2(0, 48)
-	rejouer.pressed.connect(_on_rejouer)
-	boite.add_child(rejouer)
-
-func _creer_label(texte: String, taille: int) -> Label:
-	var label := Label.new()
-	label.text = texte
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(700, 0)
-	label.add_theme_font_size_override("font_size", taille)
-	return label
-
-func _on_rejouer() -> void:
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file(FIN_SCENE)
 
 ## Joueur de test : valeurs lues telles quelles sur le rôle d'Oleksii
 func _make_test_player() -> Player:
