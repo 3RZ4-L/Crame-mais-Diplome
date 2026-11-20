@@ -1,0 +1,211 @@
+class_name PanelCartes
+extends Panel
+
+signal placer(card: ActionCard)
+signal semaine_changee(semaine: int)
+signal joueur_modifie(joueur: Player)
+
+const CARD_PATHS: Array[String] = [
+	"res://cards/Data/menage.tres",
+	"res://cards/Data/nuit_blanche.tres",
+	"res://cards/Data/prefecture.tres",
+	"res://cards/Data/reviser.tres",
+	"res://cards/Data/sport.tres",
+	"res://cards/Data/amis.tres",
+	"res://cards/Data/inscription.tres",
+	"res://cards/Data/logement.tres",
+	"res://cards/Data/job_weekday.tres",
+	"res://cards/Data/job_weekend.tres",
+	"res://cards/Data/repas.tres",
+]
+
+const FIN_SCENE := "res://end_screen/end_screen.tscn"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+
+var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
+var manager: CardManager
+var player: Player
+var _partie_finie: bool = false
+
+# Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
+@onready var _cards: VBoxContainer = %Cartes
+@onready var _label_message: Label = %LabelMessage
+@onready var _bouton_semaine: Button = %BoutonSemaine
+
+func _ready() -> void:
+	player = _charger_joueur()
+
+	var profile: StringName = &""
+	if player.role != null:
+		profile = player.role.id
+
+	manager = CardManager.new(_load_cards())
+	manager.start_game(profile)
+	manager.availability_changed.connect(_populate)
+	manager.availability_changed.connect(_maj_bouton_semaine)
+	_bouton_semaine.pressed.connect(_on_valider_semaine)
+	Palette.appliquer_bouton(_bouton_semaine)
+	_habiller_fond()
+	ThemeLuxe.theme_change.connect(_on_theme_change)
+	_populate()
+	_maj_bouton_semaine()
+	_print_stats("Départ")
+	joueur_modifie.emit.call_deferred(player)
+
+## F11 : plein écran / fenêtre. Échap : quitte le plein écran
+func _unhandled_input(event: InputEvent) -> void:
+	var touche := event as InputEventKey
+	if touche == null or not touche.pressed or touche.echo:
+		return
+	if touche.keycode == KEY_F11 or (touche.keycode == KEY_ESCAPE and _est_plein_ecran()):
+		_basculer_plein_ecran()
+
+func _est_plein_ecran() -> bool:
+	var mode := DisplayServer.window_get_mode()
+	return mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+
+func _basculer_plein_ecran() -> void:
+	if _est_plein_ecran():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+## Charge le personnage créé. On travaille sur une copie, lue sur le disque,
+## pour que "Rejouer" reparte toujours des stats de départ
+func _charger_joueur() -> Player:
+	if ResourceLoader.exists(PLAYER_PATH):
+		var sauvegarde := ResourceLoader.load(PLAYER_PATH, "", ResourceLoader.CACHE_MODE_IGNORE) as Player
+		if sauvegarde != null:
+			return sauvegarde.copy()
+	push_warning("Aucun personnage sauvegardé : joueur de test (rôle etudiant_etranger).")
+	return _make_test_player()
+
+## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
+func _maj_bouton_semaine() -> void:
+	var semaine: int = manager.get_current_week()
+	if not manager.can_advance_week():
+		_bouton_semaine.text = "Cartes obligatoires à placer"
+		_bouton_semaine.disabled = true
+	elif manager.is_last_week():
+		_bouton_semaine.text = "Passer les examens"
+		_bouton_semaine.disabled = false
+	else:
+		_bouton_semaine.text = "Valider la semaine %d / %d" % [semaine, CardManager.MAX_WEEK]
+		_bouton_semaine.disabled = false
+
+func _on_valider_semaine() -> void:
+	if _partie_finie:
+		return
+	if manager.is_last_week():
+		_terminer_partie()
+		return
+	if manager.advance_week():
+		var semaine: int = manager.get_current_week()
+		print("=== Semaine %d ===" % semaine)
+		semaine_changee.emit(semaine)
+		_print_stats("Début semaine %d" % semaine)
+		joueur_modifie.emit(player)
+
+## Game over immédiat si la santé mentale tombe à 0
+func _verifier_game_over() -> void:
+	if not _partie_finie and GameResult.est_abandon(player):
+		_terminer_partie()
+
+func _terminer_partie() -> void:
+	_partie_finie = true
+	var resultat: Dictionary = GameResult.evaluer(player)
+	print("FIN : %s | score = %d" % [resultat["fin"], resultat["score"]])
+	_print_stats("Final")
+	get_tree().change_scene_to_file(FIN_SCENE)
+
+## Joueur de test : valeurs lues telles quelles sur le rôle d'Oleksii
+func _make_test_player() -> Player:
+	var role: PlayerRole = load("res://character_creation/Data/etudiant_etranger.tres")
+	var stats: Dictionary[StringName, int] = {
+		&"mental_health": role.base_mental_health,
+		&"intelligence": role.base_intelligence,
+		&"mobility": role.base_mobility,
+		&"endurance": role.base_endurance,
+		&"discipline": role.base_discipline,
+		&"motivation": role.base_motivation
+	}
+	return Player.new(role, stats, role.base_money, role.starting_buffs, role.starting_debuffs)
+
+func _load_cards() -> Array[ActionCard]:
+	var result: Array[ActionCard] = []
+	for path in CARD_PATHS:
+		var card: ActionCard = load(path)
+		result.append(card)
+	return result
+
+func _populate() -> void:
+	for child in _cards.get_children():
+		child.queue_free()
+
+	for card in manager.get_available_cards():
+		var view: CardView = card_view_scene.instantiate()
+		_cards.add_child(view)
+		view.setup(card)
+		_personnaliser_carte(view, card)
+		view.card_clicked.connect(_on_card_clicked)
+		_laisser_passer_la_molette(view)
+
+## Les cartes laissent passer la molette de la souris au ScrollContainer
+func _laisser_passer_la_molette(view: CardView) -> void:
+	view.mouse_filter = Control.MOUSE_FILTER_PASS
+	var bouton: Button = view.find_child("Button", true, false) as Button
+	if bouton != null:
+		bouton.mouse_filter = Control.MOUSE_FILTER_PASS
+
+func _on_card_clicked(view: CardView) -> void:
+	placer.emit(view.card)
+
+## Appelé par l'EDT une fois la carte réellement posée dans la grille
+func valider_placement(card: ActionCard) -> void:
+	if _partie_finie:
+		return
+	if manager.place_card(card, player):
+		_print_stats("Après « %s »" % card.title)
+		joueur_modifie.emit(player)
+		_verifier_game_over()
+
+func _print_stats(label: String) -> void:
+	print("[%s] santé mentale=%d | intelligence=%d | mobilité=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
+		label, player.mental_health, player.intelligence, player.mobility,
+		player.endurance, player.discipline, player.motivation, player.money
+	])
+
+## Affiche un message pendant 4 secondes
+func afficher_message(texte: String) -> void:
+	_label_message.text = texte
+	await get_tree().create_timer(4.0).timeout
+	if is_instance_valid(_label_message) and _label_message.text == texte:
+		_label_message.text = ""
+
+## Affiche sur la carte son horaire, sa durée, le nombre de placements restants (polices plus lisibles)
+func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
+	var titre: Label = view.find_child("Title", true, false) as Label
+	var description: Label = view.find_child("Description", true, false) as Label
+	var effets: Label = view.find_child("Effects", true, false) as Label
+	if titre != null:
+		titre.add_theme_font_size_override("font_size", 13)
+		if card.max_per_week > 1:
+			titre.text = "%s ×%d" % [card.title, manager.get_remaining(card)]
+	if description != null:
+		description.add_theme_font_size_override("font_size", 10)
+		description.text = card.format_placement()
+	if effets != null:
+		effets.add_theme_font_size_override("font_size", 10)
+
+## Fond sombre sur toute la fenêtre (la racine de la scène) et message en or clair
+func _habiller_fond() -> void:
+	var racine := owner as Panel
+	if racine != null:
+		racine.add_theme_stylebox_override("panel", Palette.style(Palette.actif.fond))
+	_label_message.add_theme_color_override("font_color", Palette.actif.orange)
+
+## Changement de thème : on restyle le bouton, le fond et les cartes
+func _on_theme_change() -> void:
+	Palette.appliquer_bouton(_bouton_semaine)
+	_habiller_fond()
+	_populate()

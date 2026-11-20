@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [gd_resource type="Resource" script_class="Player" format=3]
 
 [ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_u7rar"]
@@ -14,10 +15,29 @@ base_mobility = 6
 base_endurance = 5
 base_discipline = 6
 base_motivation = 8
+=======
+[gd_resource type="Resource" script_class="Player" format=3 uid="uid://j1jhqdcm53tg"]
+
+[ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="1_hrd3c"]
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Logic/action_card.gd" id="1_u7rar"]
+[ext_resource type="Script" uid="uid://6dkamjsw8my7" path="res://character_creation/Data/player.gd" id="2_u7rar"]
+
+[sub_resource type="Resource" id="Resource_wkc8c"]
+script = ExtResource("1_hrd3c")
+id = &"etudiant_natif"
+display_name = "Étudiant natif"
+base_mental_health = 8
+base_intelligence = 5
+base_mobility = 7
+base_endurance = 5
+base_discipline = 5
+base_motivation = 5
+>>>>>>> 0e99950b21878a9c1e0676cdd9b35abc5253a306
 base_money = 2000
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
 
 [resource]
+<<<<<<< HEAD
 script = ExtResource("3_qtx8y")
 role = SubResource("Resource_yrqnd")
 mental_health = 7
@@ -28,3 +48,14 @@ discipline = 6
 motivation = 8
 money = 2000
 buffs = Array[StringName]([&"motivated"])
+=======
+script = ExtResource("2_u7rar")
+role = SubResource("Resource_wkc8c")
+mental_health = 8
+intelligence = 10
+mobility = 7
+endurance = 5
+discipline = 5
+motivation = 5
+money = 2000
+>>>>>>> 0e99950b21878a9c1e0676cdd9b35abc5253a306

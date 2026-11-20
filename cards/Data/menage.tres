@@ -1,12 +1,15 @@
 [gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://d0elrlfmlv2bw"]
 
-[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Data/action_card.gd" id="1_34c7y"]
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Logic/action_card.gd" id="1_card"]
 
 [resource]
-script = ExtResource("1_34c7y")
+script = ExtResource("1_card")
 id = &"menage"
 title = "Faire le ménage"
+beginnig = 0
+end_limit = 30
 duration_hours = 4
+allowed_days = Array[int]([5, 6])
 effect_mental_health = 1
 effect_intelligence = -1
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

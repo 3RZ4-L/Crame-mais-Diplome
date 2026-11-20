@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EDTData" format=3 uid="uid://dboyolva3vg1d"]
+
+[ext_resource type="Script" uid="uid://dng8erq4o5e8c" path="res://edt/Scripts/EDTData.gd" id="1_bs3q2"]
+
+[resource]
+script = ExtResource("1_bs3q2")
+emploie_du_temps = {}
+metadata/_custom_type_script = "uid://dng8erq4o5e8c"

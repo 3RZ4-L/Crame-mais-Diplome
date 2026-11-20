@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bxm724nsas88g"]
+
+[ext_resource type="Script" uid="uid://du81n8vx3cf0r" path="res://edt/Scripts/emploie_du_temps.gd" id="1_edt"]
+
+[node name="Grille" type="Control"]
+clip_contents = true
+script = ExtResource("1_edt")
