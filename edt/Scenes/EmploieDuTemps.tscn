@@ -3,6 +3,43 @@
 [ext_resource type="Texture2D" uid="uid://coqa7wp6ke1w2" path="res://assets/edt.png" id="1_jw63g"]
 [ext_resource type="Script" uid="uid://du81n8vx3cf0r" path="res://edt/Scripts/emploie_du_temps.gd" id="2_jw63g"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.85, 0.89, 0.97, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.63, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.22, 0.32, 0.56, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.34, 0.47, 0.78, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.35, 0.62, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
 [node name="Grille" type="Sprite2D" unique_id=8380317]
 position = Vector2(695, 324.00003)
 scale = Vector2(0.41437495, 0.37977368)
@@ -72,11 +109,18 @@ anchor_left = 0.08800001
 anchor_top = 1.024
 anchor_right = 0.14
 anchor_bottom = 1.0660001
-offset_left = -770.1669
-offset_top = -737.47675
-offset_right = -769.3464
-offset_bottom = -737.89813
-text = ">"
+offset_left = -784.6461
+offset_top = -737.4769
+offset_right = -783.8256
+offset_bottom = -731.865
+theme_override_colors/font_color = Color(0.12, 0.16, 0.24, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "›"
 
 [node name="BtnPrev" type="Button" parent="." unique_id=1511105872]
 unique_name_in_owner = true
@@ -85,9 +129,16 @@ anchor_left = 0.001
 anchor_top = 1.024
 anchor_right = 0.054
 anchor_bottom = 1.0660001
-offset_left = -752.50616
-offset_top = -737.47687
-offset_right = -753.387
-offset_bottom = -737.89825
+offset_left = -750.093
+offset_top = -737.4768
+offset_right = -750.9739
+offset_bottom = -731.86487
+theme_override_colors/font_color = Color(0.12, 0.16, 0.24, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 action_mode = 0
-text = "<"
+text = "‹"

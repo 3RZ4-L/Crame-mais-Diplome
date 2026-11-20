@@ -21,19 +21,14 @@ const CARD_PATHS: Array[String] = [
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
 
-const COULEUR_PRET := Color(0.18, 0.55, 0.30)
-const COULEUR_SURVOL := Color(0.25, 0.68, 0.38)
-const COULEUR_APPUI := Color(0.12, 0.40, 0.22)
-const COULEUR_BLOQUE := Color(0.80, 0.40, 0.15)
-
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager
 var player: Player
-var _bouton_semaine: Button
 var _partie_finie: bool = false
-var _label_message: Label
 
-@onready var _cards: VBoxContainer = $Cartes
+@onready var _cards: VBoxContainer = %Cartes
+@onready var _bouton_semaine: Button = %BoutonSemaine
+@onready var _label_message: Label = %LabelMessage
 
 func _ready() -> void:
 	player = load("res://character_creation/Data/out/created_player.tres")
@@ -49,57 +44,10 @@ func _ready() -> void:
 	manager.start_game(profile)
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
-	_creer_defilement()
-	_creer_message()
-	_creer_bouton_semaine()
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
 	joueur_modifie.emit.call_deferred(player)
-
-## Met la liste de cartes dans un ScrollContainer (créé en code pour ne pas toucher à la scène)
-func _creer_defilement() -> void:
-	var defilement := ScrollContainer.new()
-	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	defilement.anchor_left = _cards.anchor_left
-	defilement.anchor_right = _cards.anchor_right
-	defilement.anchor_top = _cards.anchor_top
-	defilement.anchor_bottom = 1.0
-	defilement.offset_left = _cards.offset_left
-	defilement.offset_right = _cards.offset_right
-	defilement.offset_top = _cards.offset_top
-	defilement.offset_bottom = -104
-	add_child(defilement)
-	_cards.reparent(defilement)
-	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-## Style plein d'une couleur, coins arrondis
-func _creer_style(couleur: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = couleur
-	style.set_corner_radius_all(6)
-	return style
-
-## Bouton "Valider la semaine", créé en code en bas du panel
-func _creer_bouton_semaine() -> void:
-	_bouton_semaine = Button.new()
-	_bouton_semaine.add_theme_font_size_override("font_size", 16)
-	for nom_couleur in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
-		_bouton_semaine.add_theme_color_override(nom_couleur, Color.WHITE)
-	_bouton_semaine.add_theme_stylebox_override("normal", _creer_style(COULEUR_PRET))
-	_bouton_semaine.add_theme_stylebox_override("hover", _creer_style(COULEUR_SURVOL))
-	_bouton_semaine.add_theme_stylebox_override("pressed", _creer_style(COULEUR_APPUI))
-	_bouton_semaine.add_theme_stylebox_override("disabled", _creer_style(COULEUR_BLOQUE))
-	_bouton_semaine.anchor_left = 0.0
-	_bouton_semaine.anchor_right = 1.0
-	_bouton_semaine.anchor_top = 1.0
-	_bouton_semaine.anchor_bottom = 1.0
-	_bouton_semaine.offset_left = 8
-	_bouton_semaine.offset_right = -8
-	_bouton_semaine.offset_top = -56
-	_bouton_semaine.offset_bottom = -8
-	_bouton_semaine.pressed.connect(_on_valider_semaine)
-	add_child(_bouton_semaine)
 
 ## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
 func _maj_bouton_semaine() -> void:
@@ -195,24 +143,6 @@ func _print_stats(label: String) -> void:
 		label, player.mental_health, player.intelligence, player.mobility,
 		player.endurance, player.discipline, player.motivation, player.money
 	])
-
-## Zone de message au-dessus du bouton (refus de placement, infos)
-func _creer_message() -> void:
-	_label_message = Label.new()
-	_label_message.anchor_left = 0.0
-	_label_message.anchor_right = 1.0
-	_label_message.anchor_top = 1.0
-	_label_message.anchor_bottom = 1.0
-	_label_message.offset_left = 8
-	_label_message.offset_right = -8
-	_label_message.offset_top = -100
-	_label_message.offset_bottom = -60
-	_label_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label_message.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_label_message.add_theme_font_size_override("font_size", 12)
-	_label_message.add_theme_color_override("font_color", Color(1.0, 0.75, 0.4))
-	add_child(_label_message)
 
 ## Affiche un message pendant 4 secondes
 func afficher_message(texte: String) -> void:
