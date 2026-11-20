@@ -1,5 +1,8 @@
 class_name ThemeCouleurs
-extends Resource
+extends Theme
+
+## Vrai Theme Godot : valide dans la case Theme d un noeud (il ne change rien tout seul).
+## Le style global est applique par l autoload ThemeLuxe.
 
 ## Une palette de couleurs du jeu (jour, nuit, ...).
 ## Nouveau thème : clic droit dans ui/themes -> Nouvelle ressource -> ThemeCouleurs,
