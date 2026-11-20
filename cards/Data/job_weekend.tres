@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_7webs")
-id = &"job"
+id = &"job_weekend"
 title = "Job en restauration"
 beginnig = 0
 duration_hours = 18

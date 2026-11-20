@@ -20,21 +20,20 @@ const CARD_PATHS: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager
 var player: Player
 var _partie_finie: bool = false
 
+# Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
 @onready var _cards: VBoxContainer = %Cartes
-@onready var _bouton_semaine: Button = %BoutonSemaine
 @onready var _label_message: Label = %LabelMessage
+@onready var _bouton_semaine: Button = %BoutonSemaine
 
 func _ready() -> void:
-	player = load("res://character_creation/Data/out/created_player.tres")
-	if player == null:
-		push_warning("Aucun personnage dans GameSession : joueur de test (rôle etudiant_etranger).")
-		player = _make_test_player()
+	player = _charger_joueur()
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -44,10 +43,42 @@ func _ready() -> void:
 	manager.start_game(profile)
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
+	_bouton_semaine.pressed.connect(_on_valider_semaine)
+	Palette.appliquer_bouton(_bouton_semaine)
+	_habiller_fond()
+	ThemeLuxe.theme_change.connect(_on_theme_change)
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
 	joueur_modifie.emit.call_deferred(player)
+
+## F11 : plein écran / fenêtre. Échap : quitte le plein écran
+func _unhandled_input(event: InputEvent) -> void:
+	var touche := event as InputEventKey
+	if touche == null or not touche.pressed or touche.echo:
+		return
+	if touche.keycode == KEY_F11 or (touche.keycode == KEY_ESCAPE and _est_plein_ecran()):
+		_basculer_plein_ecran()
+
+func _est_plein_ecran() -> bool:
+	var mode := DisplayServer.window_get_mode()
+	return mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+
+func _basculer_plein_ecran() -> void:
+	if _est_plein_ecran():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+## Charge le personnage créé. On travaille sur une copie, lue sur le disque,
+## pour que "Rejouer" reparte toujours des stats de départ
+func _charger_joueur() -> Player:
+	if ResourceLoader.exists(PLAYER_PATH):
+		var sauvegarde := ResourceLoader.load(PLAYER_PATH, "", ResourceLoader.CACHE_MODE_IGNORE) as Player
+		if sauvegarde != null:
+			return sauvegarde.copy()
+	push_warning("Aucun personnage sauvegardé : joueur de test (rôle etudiant_etranger).")
+	return _make_test_player()
 
 ## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
 func _maj_bouton_semaine() -> void:
@@ -151,11 +182,30 @@ func afficher_message(texte: String) -> void:
 	if is_instance_valid(_label_message) and _label_message.text == texte:
 		_label_message.text = ""
 
-## Affiche sur la carte son horaire, sa durée et le nombre de placements restants
+## Affiche sur la carte son horaire, sa durée, le nombre de placements restants (polices plus lisibles)
 func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
 	var titre: Label = view.find_child("Title", true, false) as Label
 	var description: Label = view.find_child("Description", true, false) as Label
-	if titre != null and card.max_per_week > 1:
-		titre.text = "%s ×%d" % [card.title, manager.get_remaining(card)]
+	var effets: Label = view.find_child("Effects", true, false) as Label
+	if titre != null:
+		titre.add_theme_font_size_override("font_size", 13)
+		if card.max_per_week > 1:
+			titre.text = "%s ×%d" % [card.title, manager.get_remaining(card)]
 	if description != null:
+		description.add_theme_font_size_override("font_size", 10)
 		description.text = card.format_placement()
+	if effets != null:
+		effets.add_theme_font_size_override("font_size", 10)
+
+## Fond sombre sur toute la fenêtre (la racine de la scène) et message en or clair
+func _habiller_fond() -> void:
+	var racine := owner as Panel
+	if racine != null:
+		racine.add_theme_stylebox_override("panel", Palette.style(Palette.actif.fond))
+	_label_message.add_theme_color_override("font_color", Palette.actif.orange)
+
+## Changement de thème : on restyle le bouton, le fond et les cartes
+func _on_theme_change() -> void:
+	Palette.appliquer_bouton(_bouton_semaine)
+	_habiller_fond()
+	_populate()

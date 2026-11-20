@@ -10,40 +10,21 @@ signal card_clicked(view: CardView)
 
 var card: ActionCard
 
-const STAT_COULEURS: Dictionary[StringName, Color] = {
-	&"mental_health": Color("809bce"),
-	&"intelligence": Color("ccd5ae"),
-	&"motivation": Color("cdc1ff"),
-	&"money": Color("d9b26a"),
-}
-
-func couleur() -> Color:
-	if card.is_mandatory :
-		return Color("f4acb7")
-	var effets := card.get_effects()
-	var stat_id: StringName = &""
-	var meilleur: int = 0
-	for id in effets:
-		var v: int = effets[id]
-		if v <= 0:
-			continue
-		if v > meilleur:
-			meilleur = v
-			stat_id = id
-	if stat_id == &"":
-		return Color("d1cfe2")
-	return STAT_COULEURS[stat_id]
-
 func setup(c: ActionCard) -> void:
 	card = c
 	_title.text = card.title
 	_description.text = card.description
 	_effects.text = card.format_effects()
 	_button.text = "Placer"
-	
-	var style := StyleBoxFlat.new()
-	style.bg_color = couleur()
+
+	var t := Palette.actif
+	var style := Palette.style_carte(Palette.couleur_carte(card), card.is_mandatory, true)
+	style.set_content_margin_all(6)
 	add_theme_stylebox_override("panel", style)
+	_title.add_theme_color_override("font_color", t.texte)
+	_description.add_theme_color_override("font_color", t.texte_doux)
+	_effects.add_theme_color_override("font_color", t.dore_texte)
+	Palette.appliquer_bouton(_button)
 
 func _ready() -> void:
 	_button.pressed.connect(_on_bouton_pressed)
@@ -51,4 +32,3 @@ func _ready() -> void:
 func _on_bouton_pressed():
 	print("clic : nom carte = %s" % [_title.text])
 	card_clicked.emit(self)
-	

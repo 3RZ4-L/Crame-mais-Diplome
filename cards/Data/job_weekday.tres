@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_d4trx")
-id = &"job"
+id = &"job_weekday"
 title = "Job étudiant"
 beginnig = 22
 duration_hours = 8

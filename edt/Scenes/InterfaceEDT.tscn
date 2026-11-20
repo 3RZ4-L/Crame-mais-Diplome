@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://baxrll0xbymjm"]
 
-[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_utv67"]
-[ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_urlgu"]
-[ext_resource type="PackedScene" uid="uid://disxvaf18q23l" path="res://edt/Scenes/PanelInfos.tscn" id="3_l58dh"]
-
-[sub_resource type="Theme" id="Theme_8o8rr"]
+[ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_grille"]
+[ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_cartes"]
+[ext_resource type="PackedScene" uid="uid://disxvaf18q23l" path="res://edt/Scenes/PanelInfos.tscn" id="3_infos"]
 
 [sub_resource type="StyleBoxFlat" id="Style_normal"]
 bg_color = Color(0.85, 0.89, 0.97, 1)
@@ -23,11 +21,6 @@ shadow_offset = Vector2(0, 3)
 
 [sub_resource type="StyleBoxFlat" id="Style_pressed"]
 bg_color = Color(0.22, 0.32, 0.56, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.08, 0.28, 0.14, 1)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -60,79 +53,83 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[node name="InterfaceEDT" type="Panel" unique_id=297589902]
-propagate_maximum_size = true
+[node name="InterfaceEDT" type="Panel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_8o8rr")
 
-[node name="Grille" parent="." unique_id=8380317 instance=ExtResource("1_utv67")]
-unique_name_in_owner = true
-position = Vector2(695.6563, 362.62503)
-scale = Vector2(0.44734368, 0.4517327)
-
-[node name="Panel" type="Panel" parent="." unique_id=2114441205]
-unique_name_in_owner = true
+[node name="Marges" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.063
-anchor_right = 0.21000001
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 0.11299896
-offset_right = 0.07998657
-script = ExtResource("2_urlgu")
-
-[node name="Defilement" type="ScrollContainer" parent="Panel" unique_id=1614960573]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.24400002
-anchor_top = 0.031000001
-anchor_right = 0.78200006
-anchor_bottom = 0.82900006
-offset_left = -32.048004
-offset_top = 14.244047
-offset_right = 29.755981
-offset_bottom = 4.8077393
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Colonne" type="VBoxContainer" parent="Marges"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PanelInfos" parent="Marges/Colonne" instance=ExtResource("3_infos")]
+layout_mode = 2
+
+[node name="Corps" type="HBoxContainer" parent="Marges/Colonne"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Panel" type="Panel" parent="Marges/Colonne/Corps"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+script = ExtResource("2_cartes")
+
+[node name="Contenu" type="MarginContainer" parent="Marges/Colonne/Corps/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ColonneCartes" type="VBoxContainer" parent="Marges/Colonne/Corps/Panel/Contenu"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Defilement" type="ScrollContainer" parent="Marges/Colonne/Corps/Panel/Contenu/ColonneCartes"]
+layout_mode = 2
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Cartes" type="VBoxContainer" parent="Panel/Defilement" unique_id=798352744]
+[node name="Cartes" type="VBoxContainer" parent="Marges/Colonne/Corps/Panel/Contenu/ColonneCartes/Defilement"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LabelMessage" type="Label" parent="Panel" unique_id=1123569702]
+[node name="LabelMessage" type="Label" parent="Marges/Colonne/Corps/Panel/Contenu/ColonneCartes"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = -100.0
-offset_right = -8.0
-offset_bottom = -60.0
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
 
-[node name="BoutonSemaine" type="Button" parent="Panel" unique_id=1156085443]
+[node name="BoutonSemaine" type="Button" parent="Marges/Colonne/Corps/Panel/Contenu/ColonneCartes"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = -69.0
-offset_right = -6.0
-offset_bottom = -21.0
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.16, 0.24, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -144,10 +141,9 @@ theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 text = "Valider la semaine"
 
-[node name="PanelInfos" parent="." unique_id=868610412 instance=ExtResource("3_l58dh")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-
-[connection signal="pressed" from="Panel/BoutonSemaine" to="Panel" method="_on_valider_semaine"]
+[node name="Grille" parent="Marges/Colonne/Corps" instance=ExtResource("1_grille")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
