@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Crame mais Diplome"
-run/main_scene="uid://bxm724nsas88g"
+run/main_scene="uid://baxrll0xbymjm"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
