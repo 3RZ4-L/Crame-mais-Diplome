@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cpiyh2r7mgean"]
 
 [ext_resource type="Script" uid="uid://bc114pq8bqd86" path="res://character_creation/UI/stat_row.gd" id="1_nh0ot"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="1_qksdc"]
 
 [node name="StatRow" type="VBoxContainer" unique_id=1380926722]
+theme = ExtResource("1_qksdc")
 script = ExtResource("1_nh0ot")
 
 [node name="StatName" type="Label" parent="." unique_id=2147162192]

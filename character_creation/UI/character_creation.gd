@@ -140,7 +140,7 @@ func _refresh_ui()->void:
 	if draft.is_complete():
 		points_label.text = "Personnage créé"
 	else:
-		points_label.text = "Vous avez : %d points"%draft.get_available_points()
+		points_label.text = "Vous avez : %d choix à faire"%draft.get_available_points()
 		
 	money_label.text = "Argent : %d €" %draft.get_remaining_money()
 		
