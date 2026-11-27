@@ -1,8 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://Design/themes/theme_commun.tres" id="9_theme"]
+
 [ext_resource type="Script" path="res://end_screen/end_screen.gd" id="1_end"]
 
 [node name="EndScreen" type="Control"]
+theme = ExtResource("9_theme")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

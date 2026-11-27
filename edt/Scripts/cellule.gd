@@ -1,5 +1,10 @@
 extends Panel
 
+const COULEUR_COURS := Color(0.65, 0.79, 0.93)
+const COULEUR_PAUSE := Color(0.80, 0.84, 0.91)
+const COULEUR_BORDURE := Color(0.72, 0.58, 0.15)
+const COULEUR_TEXTE := Color(0.12, 0.16, 0.24)
+
 @onready var _titre: Label = $Titre
 
 var action_card: ActionCard
@@ -8,18 +13,27 @@ var action_card: ActionCard
 func setup_cours(nom: String, taille: int) -> void:
 	var texte := nom.strip_edges()
 	if texte == "":
-		_appliquer(Palette.style(Palette.c(&"pause"), Palette.TRANSPARENT, 4, 0), Palette.c(&"texte_doux"), "Pause", taille)
+		_appliquer(_style(COULEUR_PAUSE, 0), "Pause", taille)
 	else:
-		_appliquer(Palette.style(Palette.c(&"cours"), Palette.c(&"dore_fonce"), 4, 1), Palette.c(&"texte"), texte, taille)
+		_appliquer(_style(COULEUR_COURS, 1), texte, taille)
 
-## Cellule d'une carte posée : titre + effets sur une ligne
+## Cellule d'une carte posée : titre + effets sur une ligne, même couleur que la carte
 func setup_carte(card: ActionCard, taille: int) -> void:
 	action_card = card
 	var texte := card.title + "\n" + card.format_effects().replace("\n", " · ")
-	_appliquer(Palette.style_carte(Palette.couleur_carte(card), card.is_mandatory), Palette.c(&"texte"), texte, taille)
+	_appliquer(_style(CardView.couleur_pour(card), 1), texte, taille)
 
-func _appliquer(style: StyleBoxFlat, couleur_texte: Color, texte: String, taille: int) -> void:
+func _appliquer(style: StyleBoxFlat, texte: String, taille: int) -> void:
 	add_theme_stylebox_override("panel", style)
 	_titre.text = texte
-	_titre.add_theme_color_override("font_color", couleur_texte)
+	_titre.add_theme_color_override("font_color", COULEUR_TEXTE)
 	_titre.add_theme_font_size_override("font_size", taille)
+
+func _style(couleur: Color, bordure: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = couleur
+	s.set_corner_radius_all(4)
+	if bordure > 0:
+		s.set_border_width_all(bordure)
+		s.border_color = COULEUR_BORDURE
+	return s

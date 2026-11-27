@@ -44,8 +44,7 @@ func _ready() -> void:
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
-	Palette.utiliser_theme_commun(_bouton_semaine)
-	_habiller_fond()
+	CardView.utiliser_style_du_theme(_bouton_semaine)
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
@@ -196,10 +195,4 @@ func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
 	if effets != null:
 		effets.add_theme_font_size_override("font_size", 10)
 
-## Fond sombre sur toute la fenêtre (la racine de la scène) et message en or clair
-func _habiller_fond() -> void:
-	var racine := owner as Panel
-	if racine != null:
-		racine.add_theme_stylebox_override("panel", Palette.style(Palette.c(&"fond")))
-	_label_message.add_theme_color_override("font_color", Palette.c(&"orange"))
 
