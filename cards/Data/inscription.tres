@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_card")
 id = &"inscription"
-title = "S'inscrire à l'université"
+title = "Inscription"
 is_mandatory = true
 beginnig = 20
 duration_hours = 2
