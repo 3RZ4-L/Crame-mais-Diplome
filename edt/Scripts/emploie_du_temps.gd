@@ -4,6 +4,13 @@ const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 const SIESTE_PATH := "res://cards/Data/sieste.tres"
 const JOURS := 7
+
+# Couleurs de la grille (crème et or, comme le thème commun)
+const COULEUR_FOND := Color("fbf7ec")
+const COULEUR_ENTETE := Color("f4ecd3")
+const COULEUR_COLONNE := Color("f3ecd8")
+const COULEUR_LIGNE := Color(0.72, 0.58, 0.15, 0.25)
+const COULEUR_TEXTE := Color("1f2a44")
 const NOMS_JOURS: Array[String] = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
 
 @onready var card_panel: PanelCartes = %Panel
@@ -38,31 +45,25 @@ func _ready() -> void:
 	_btn_next.pressed.connect(_on_next)
 	card_panel.placer.connect(ajouter_carte)
 	card_panel.semaine_changee.connect(_on_semaine_changee)
-	ThemeLuxe.theme_change.connect(_on_theme_change)
 	_colonnes[0].resized.connect(_mettre_en_page)
 	_mettre_en_page.call_deferred()
 
-## Couleurs du thème actif (jour ou nuit) sur les éléments de la scène
+## Couleurs du thème commun sur les éléments de la scène
 func _appliquer_couleurs() -> void:
-	var t := Palette.actif
-	_fond.color = t.fond
+	_fond.color = COULEUR_FOND
 	for heure in _heures.get_children():
-		heure.add_theme_color_override("font_color", t.texte)
+		heure.add_theme_color_override("font_color", COULEUR_TEXTE)
 	var style_ligne := StyleBoxFlat.new()
 	style_ligne.draw_center = false
 	style_ligne.border_width_top = 1
-	style_ligne.border_color = t.ligne
+	style_ligne.border_color = COULEUR_LIGNE
 	for ligne in _lignes.get_children():
 		ligne.add_theme_stylebox_override("panel", style_ligne)
 	for j in JOURS:
-		_entetes[j].add_theme_stylebox_override("normal", Palette.style(t.panneau_clair, Palette.TRANSPARENT, 4, 0))
-		_entetes[j].add_theme_color_override("font_color", t.texte)
-		_colonnes[j].add_theme_stylebox_override("panel", Palette.style(t.colonne, Palette.TRANSPARENT, 4, 0))
-	_label_jour.add_theme_color_override("font_color", t.texte)
-
-func _on_theme_change() -> void:
-	_appliquer_couleurs()
-	_remplir_tous_les_jours()
+		_entetes[j].add_theme_stylebox_override("normal", _style_plein(COULEUR_ENTETE, Color(0, 0, 0, 0), 4, 0))
+		_entetes[j].add_theme_color_override("font_color", COULEUR_TEXTE)
+		_colonnes[j].add_theme_stylebox_override("panel", _style_plein(COULEUR_COLONNE, Color(0, 0, 0, 0), 4, 0))
+	_label_jour.add_theme_color_override("font_color", COULEUR_TEXTE)
 
 ## Les colonnes sont placées par la scène : on en déduit la taille d'un créneau pour poser les cellules
 func _mettre_en_page() -> void:
@@ -228,3 +229,13 @@ func _on_prev() -> void:
 
 func _on_next() -> void:
 	afficher_jour(jour_actif + 1)
+
+## Fond plein avec coins arrondis et liseré optionnel
+func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fond
+	s.set_corner_radius_all(rayon)
+	if epaisseur > 0:
+		s.set_border_width_all(epaisseur)
+		s.border_color = bordure
+	return s
