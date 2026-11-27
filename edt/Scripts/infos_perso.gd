@@ -1,7 +1,5 @@
 extends Panel
 
-const player: Player = preload("res://character_creation/Data/out/created_player.tres")
-
 const NB_ETOILES := 5
 
 @onready var _etoiles_sante: Label = %EtoilesSante
@@ -11,17 +9,14 @@ const NB_ETOILES := 5
 @onready var _etoiles_endurance: Label = %EtoilesEndurance
 @onready var _argent: Label = %Argent
 
-func _ready() -> void:
-	if player == null:
-		push_warning("infos_perso : player est null, fiche vide.")
-		return
-
-	_etoiles_sante.text = _etoiles(player.mental_health, 10)
-	_etoiles_intelligence.text = _etoiles(player.intelligence, 10)
-	_etoiles_motivation.text = _etoiles(player.motivation, 10)
-	_etoiles_discipline.text = _etoiles(player.discipline, 10)
-	_etoiles_endurance.text = _etoiles(player.endurance, 10)
-	_argent.text = "%d €" % player.money
+## Met à jour la fiche (appelé par la barre d'infos à chaque changement du joueur)
+func afficher(joueur: Player) -> void:
+	_etoiles_sante.text = _etoiles(joueur.mental_health, 10)
+	_etoiles_intelligence.text = _etoiles(joueur.intelligence, 10)
+	_etoiles_motivation.text = _etoiles(joueur.motivation, 10)
+	_etoiles_discipline.text = _etoiles(joueur.discipline, 10)
+	_etoiles_endurance.text = _etoiles(joueur.endurance, 10)
+	_argent.text = "%d €" % joueur.money
 
 func _etoiles(valeur: int, max_valeur: int) -> String:
 	if max_valeur <= 0:

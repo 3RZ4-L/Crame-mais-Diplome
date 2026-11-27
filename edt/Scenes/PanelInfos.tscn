@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://6qsaer6l72gw" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_icon"]
-[ext_resource type="Script" uid="uid://fu4ehr7yc2gp" path="res://ui/bouton_theme.gd" id="3_theme"]
 [ext_resource type="PackedScene" uid="uid://b1yrttig6acfb" path="res://edt/Scenes/InfosPerso.tscn" id="4_ocyo1"]
 
 [node name="PanelInfos" type="Panel" unique_id=1073203586]
@@ -73,12 +72,6 @@ text = "Santé mentale: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BoutonTheme" type="Button" parent="Marge/Ligne" unique_id=950208282]
-custom_minimum_size = Vector2(130, 0)
-layout_mode = 2
-text = "Mode nuit"
-script = ExtResource("3_theme")
-
 [node name="InfosPopup" parent="." unique_id=1825502183 instance=ExtResource("4_ocyo1")]
 unique_name_in_owner = true
 visible = false
@@ -87,4 +80,3 @@ offset_left = 72.0
 offset_top = 8.0
 offset_right = 271.0
 offset_bottom = 261.0
-script = null
