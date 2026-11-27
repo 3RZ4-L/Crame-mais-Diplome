@@ -1,21 +1,19 @@
 extends Panel
 
-const _player: Player = preload("res://character_creation/Data/out/created_player.tres")
-
 @onready var _portrait: TextureRect = %Portrait
 @onready var _popup: Panel = %InfosPopup
 
 func _ready() -> void:
-	if _player == null:
-		push_warning("panel_infos : player est null, infos vides.")
-		return
-
-	%LblReussite.text = "Réussite scolaire: " + str(_reussite())
-	%LblRessources.text = "Ressources financière : " + str(_player.money)
-	%LblSanteMentale.text = "Santé mentale: " + str(_player.mental_health)
-
 	_portrait.mouse_entered.connect(func(): _popup.visible = true)
 	_portrait.mouse_exited.connect(func(): _popup.visible = false)
 
-func _reussite() -> int:
-	return (_player.intelligence + _player.discipline - _player.mental_health) * _player.motivation
+## Met à jour la barre du haut et la fiche en étoiles
+## (le signal joueur_modifie du panel de cartes est relié à afficher() dans InterfaceEDT.tscn)
+func afficher(joueur: Player) -> void:
+	%LblReussite.text = "Réussite scolaire: " + str(_reussite(joueur))
+	%LblRessources.text = "Ressources financière : " + str(joueur.money)
+	%LblSanteMentale.text = "Santé mentale: " + str(joueur.mental_health)
+	_popup.afficher(joueur)
+
+func _reussite(joueur: Player) -> int:
+	return (joueur.intelligence + joueur.discipline - joueur.mental_health) * joueur.motivation
