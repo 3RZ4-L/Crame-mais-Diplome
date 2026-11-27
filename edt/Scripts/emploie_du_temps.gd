@@ -4,18 +4,19 @@ const CelluleScene = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 30
 const SIESTE_PATH := "res://cards/Data/sieste.tres"
 const JOURS := 7
-
 const NOMS_JOURS: Array[String] = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
-
-# Mise en page, en pixels de base : tout s'adapte tout seul à la taille de la fenêtre
-const LARGEUR_HEURES := 50.0
-const HAUTEUR_ENTETE := 28.0
-const HAUTEUR_NAV := 44.0
-const ECART := 4.0
-
 
 @onready var card_panel: PanelCartes = %Panel
 signal replacer(ActionCard)
+
+# Éléments de la scène EmploieDuTemps.tscn (visibles et modifiables dans l'éditeur)
+@onready var _fond: ColorRect = $Fond
+@onready var _heures: VBoxContainer = $Contenu/Tableau/Heures/Plage
+@onready var _jours: HBoxContainer = $Contenu/Tableau/ZoneJours/Jours
+@onready var _lignes: VBoxContainer = $Contenu/Tableau/ZoneJours/Lignes
+@onready var _btn_prev: Button = $Contenu/Navigation/BtnPrev
+@onready var _btn_next: Button = $Contenu/Navigation/BtnNext
+@onready var _label_jour: Label = $Contenu/Navigation/LabelJour
 
 var edt_data: EDTData = EDTData.new()
 @export var semaine_active: int = 0
@@ -24,134 +25,52 @@ var jour_actif: int = 0
 var _modele: Dictionary = {}
 var _colonnes: Array[Panel] = []
 var _entetes: Array[Label] = []
-var _heures: Array[Label] = []
-var _lignes: Array[ColorRect] = []
-var _btn_prev: Button
-var _btn_next: Button
-var _label_jour: Label
 var _slot_h: float = 16.0
 var _col_w: float = 100.0
 
 func _ready() -> void:
 	_modele = _copier_sans_cartes(edt_data.emploie_du_temps[0])
-	_construire_decor()
-	_construire_navigation()
-	card_panel.placer.connect(ajouter_carte)
-	card_panel.semaine_changee.connect(_on_semaine_changee)
-	ThemeLuxe.theme_change.connect(_reconstruire_decor)
-	resized.connect(_mettre_en_page)
-	_mettre_en_page()
-
-## Fond, lignes et libellés des heures, colonnes et en-têtes des jours
-func _construire_decor() -> void:
-	var fond := ColorRect.new()
-	fond.color = Palette.actif.fond
-	fond.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(fond)
-	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	for k in 15:
-		var ligne := ColorRect.new()
-		ligne.color = Palette.actif.ligne
-		ligne.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(ligne)
-		_lignes.append(ligne)
-
-		var heure := Label.new()
-		heure.text = "%dh00" % (8 + k)
-		heure.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		heure.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		heure.add_theme_font_size_override("font_size", 11)
-		heure.add_theme_color_override("font_color", Palette.actif.texte)
-		add_child(heure)
-		_heures.append(heure)
-
-	for j in JOURS:
-		var colonne := Panel.new()
-		colonne.add_theme_stylebox_override("panel", _style_plein(Palette.actif.colonne))
-		colonne.clip_contents = true
-		colonne.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(colonne)
-		_colonnes.append(colonne)
-
-		var entete := Label.new()
-		entete.text = NOMS_JOURS[j].to_upper()
-		entete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		entete.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		entete.add_theme_font_size_override("font_size", 12)
-		entete.add_theme_color_override("font_color", Palette.actif.texte)
-		entete.add_theme_stylebox_override("normal", _style_plein(Palette.actif.panneau_clair))
-		add_child(entete)
-		_entetes.append(entete)
-
-## Boutons précédent / suivant et nom du jour, sous la grille
-func _construire_navigation() -> void:
-	_btn_prev = _creer_bouton_nav("‹")
-	_btn_next = _creer_bouton_nav("›")
+	for colonne_jour in _jours.get_children():
+		_entetes.append(colonne_jour.get_node("Entete") as Label)
+		_colonnes.append(colonne_jour.get_node("Colonne") as Panel)
+	_appliquer_couleurs()
 	_btn_prev.pressed.connect(_on_prev)
 	_btn_next.pressed.connect(_on_next)
+	card_panel.placer.connect(ajouter_carte)
+	card_panel.semaine_changee.connect(_on_semaine_changee)
+	ThemeLuxe.theme_change.connect(_on_theme_change)
+	_colonnes[0].resized.connect(_mettre_en_page)
+	_mettre_en_page.call_deferred()
 
-	_label_jour = Label.new()
-	_label_jour.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label_jour.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label_jour.add_theme_font_size_override("font_size", 16)
-	_label_jour.add_theme_color_override("font_color", Palette.actif.texte)
-	add_child(_label_jour)
-
-func _creer_bouton_nav(texte: String) -> Button:
-	var bouton := Button.new()
-	bouton.text = texte
-	bouton.add_theme_font_size_override("font_size", 24)
-	Palette.appliquer_bouton(bouton)
-	add_child(bouton)
-	return bouton
-
-func _style_plein(couleur: Color, rayon: int = 4) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = couleur
-	style.set_corner_radius_all(rayon)
-	return style
-
-func _style_nav(fond: Color, bordure: Color) -> StyleBoxFlat:
-	var style := _style_plein(fond, 12)
-	style.set_border_width_all(2)
-	style.border_color = bordure
-	return style
-
-## Calcule toutes les positions à partir de la taille disponible, puis redessine les cours
-func _mettre_en_page() -> void:
-	if size.x < 300.0 or size.y < 200.0:
-		return
-	var zone_x := LARGEUR_HEURES
-	var zone_y := HAUTEUR_ENTETE
-	var zone_w := size.x - zone_x
-	var zone_h := size.y - HAUTEUR_ENTETE - HAUTEUR_NAV
-	_col_w = (zone_w - ECART * (JOURS - 1)) / JOURS
-	_slot_h = zone_h / NB_CRENEAUX
-
+## Couleurs du thème actif (jour ou nuit) sur les éléments de la scène
+func _appliquer_couleurs() -> void:
+	var t := Palette.actif
+	_fond.color = t.fond
+	for heure in _heures.get_children():
+		heure.add_theme_color_override("font_color", t.texte)
+	var style_ligne := StyleBoxFlat.new()
+	style_ligne.draw_center = false
+	style_ligne.border_width_top = 1
+	style_ligne.border_color = t.ligne
+	for ligne in _lignes.get_children():
+		ligne.add_theme_stylebox_override("panel", style_ligne)
 	for j in JOURS:
-		var x := zone_x + j * (_col_w + ECART)
-		_entetes[j].position = Vector2(x, 0.0)
-		_entetes[j].size = Vector2(_col_w, HAUTEUR_ENTETE - ECART)
-		_colonnes[j].position = Vector2(x, zone_y)
-		_colonnes[j].size = Vector2(_col_w, zone_h)
+		_entetes[j].add_theme_stylebox_override("normal", Palette.style(t.panneau_clair, Palette.TRANSPARENT, 4, 0))
+		_entetes[j].add_theme_color_override("font_color", t.texte)
+		_colonnes[j].add_theme_stylebox_override("panel", Palette.style(t.colonne, Palette.TRANSPARENT, 4, 0))
+	_label_jour.add_theme_color_override("font_color", t.texte)
 
-	for k in _heures.size():
-		var y := zone_y + k * 2.0 * _slot_h
-		_lignes[k].position = Vector2(zone_x, y)
-		_lignes[k].size = Vector2(zone_w, 1.0)
-		_heures[k].position = Vector2(0.0, y)
-		_heures[k].size = Vector2(LARGEUR_HEURES - 6.0, 2.0 * _slot_h)
+func _on_theme_change() -> void:
+	_appliquer_couleurs()
+	_remplir_tous_les_jours()
 
-	var y_nav := zone_y + zone_h + 4.0
-	var milieu := size.x / 2.0
-	_btn_prev.position = Vector2(milieu - 150.0, y_nav)
-	_btn_prev.size = Vector2(54.0, HAUTEUR_NAV - 8.0)
-	_label_jour.position = Vector2(milieu - 90.0, y_nav)
-	_label_jour.size = Vector2(180.0, HAUTEUR_NAV - 8.0)
-	_btn_next.position = Vector2(milieu + 96.0, y_nav)
-	_btn_next.size = Vector2(54.0, HAUTEUR_NAV - 8.0)
-
+## Les colonnes sont placées par la scène : on en déduit la taille d'un créneau pour poser les cellules
+func _mettre_en_page() -> void:
+	var colonne := _colonnes[0]
+	if colonne.size.y < 60.0:
+		return
+	_slot_h = colonne.size.y / NB_CRENEAUX
+	_col_w = colonne.size.x
 	_remplir_tous_les_jours()
 
 func _remplir_tous_les_jours() -> void:
@@ -309,16 +228,3 @@ func _on_prev() -> void:
 
 func _on_next() -> void:
 	afficher_jour(jour_actif + 1)
-
-## Changement de thème : on reconstruit le décor avec les nouvelles couleurs
-func _reconstruire_decor() -> void:
-	for enfant in get_children():
-		remove_child(enfant)
-		enfant.queue_free()
-	_colonnes.clear()
-	_entetes.clear()
-	_heures.clear()
-	_lignes.clear()
-	_construire_decor()
-	_construire_navigation()
-	_mettre_en_page()

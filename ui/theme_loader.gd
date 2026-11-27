@@ -46,8 +46,15 @@ func _ecrire_mode() -> void:
 	cfg.set_value("affichage", "mode", mode)
 	cfg.save(CHEMIN_REGLAGES)
 
-## Le fond écrit en dur dans la scène de création de perso prend la couleur du thème
+## Un fond "BackGround" écrit en dur dans une scène prend la couleur du thème choisi,
+## sauf si l'écran a son propre thème (ex : theme_commun.tres de la création de perso)
 func _on_node_added(node: Node) -> void:
 	var fond := node as ColorRect
-	if fond != null and fond.name == &"BackGround":
-		fond.color = Palette.actif.fond
+	if fond == null or fond.name != &"BackGround":
+		return
+	if fond.theme != null:
+		return
+	var parent := fond.get_parent() as Control
+	if parent != null and parent.theme != null:
+		return
+	fond.color = Palette.actif.fond
