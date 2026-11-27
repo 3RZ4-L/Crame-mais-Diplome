@@ -1,9 +1,21 @@
 extends Panel
 
-var Player = load("res://character_creation/Data/out/created_player.tres")
+const _player: Player = preload("res://character_creation/Data/out/created_player.tres")
 
+@onready var _portrait: TextureRect = %Portrait
+@onready var _popup: Panel = %InfosPopup
 
 func _ready() -> void:
-	%LblReussite.text = "Réussite scolaire: " + str((Player.intelligence + Player.discipline - Player.mental_health) * Player.motivation)
-	%LblRessources.text = "Ressources financière : " + str(Player.money)
-	%LbLSanteMentale.text = "Santé mentale: " + str(Player.mental_health)
+	if _player == null:
+		push_warning("panel_infos : player est null, infos vides.")
+		return
+
+	%LblReussite.text = "Réussite scolaire: " + str(_reussite())
+	%LblRessources.text = "Ressources financière : " + str(_player.money)
+	%LblSanteMentale.text = "Santé mentale: " + str(_player.mental_health)
+
+	_portrait.mouse_entered.connect(func(): _popup.visible = true)
+	_portrait.mouse_exited.connect(func(): _popup.visible = false)
+
+func _reussite() -> int:
+	return (_player.intelligence + _player.discipline - _player.mental_health) * _player.motivation

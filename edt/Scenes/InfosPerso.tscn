@@ -77,7 +77,7 @@ layout_mode = 2
 [node name="NomEndurance" type="Label" parent="Stats/LigneEndurance" unique_id=1147300349]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-tooltip_text = "Santé mentale"
+tooltip_text = "Endurance"
 text = "Endurance"
 
 [node name="EtoilesEndurance" type="Label" parent="Stats/LigneEndurance" unique_id=1594824174]
