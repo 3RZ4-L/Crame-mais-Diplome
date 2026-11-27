@@ -151,3 +151,5 @@ custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[connection signal="joueur_modifie" from="Marges/Colonne/Corps/Panel" to="Marges/Colonne/PanelInfos" method="afficher"]

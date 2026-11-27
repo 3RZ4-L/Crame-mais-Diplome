@@ -10,6 +10,7 @@ var _all_cards: Array[ActionCard] = []
 var _placed_counts: Dictionary = {}  # id de carte -> nombre de placements cette semaine
 var _current_week: int = 1
 var _current_profile: StringName = &""
+var effets_derniere_carte: Dictionary = {}  # effets réellement appliqués par le dernier place_card
 
 func _init(cards: Array[ActionCard]) -> void:
 	_all_cards = cards
@@ -42,10 +43,16 @@ func get_pending_mandatory_cards() -> Array[ActionCard]:
 func place_card(card: ActionCard, target_player: Player) -> bool:
 	if get_remaining(card) <= 0:
 		return false
-	card.apply_to(target_player)
+	effets_derniere_carte = card.apply_to(target_player)
 	_placed_counts[card.id] = int(_placed_counts.get(card.id, 0)) + 1
 	availability_changed.emit()
 	return true
+
+## Retire une carte posée : annule ses effets et la rend de nouveau disponible
+func unplace_card(card: ActionCard, target_player: Player, appliques: Dictionary) -> void:
+	card.retirer_effets(target_player, appliques)
+	_placed_counts[card.id] = maxi(int(_placed_counts.get(card.id, 0)) - 1, 0)
+	availability_changed.emit()
 
 func is_card_placed(card_id: StringName) -> bool:
 	return int(_placed_counts.get(card_id, 0)) > 0
