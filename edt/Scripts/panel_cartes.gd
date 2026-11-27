@@ -44,9 +44,8 @@ func _ready() -> void:
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
-	Palette.appliquer_bouton(_bouton_semaine)
+	Palette.utiliser_theme_commun(_bouton_semaine)
 	_habiller_fond()
-	ThemeLuxe.theme_change.connect(_on_theme_change)
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
@@ -201,11 +200,6 @@ func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
 func _habiller_fond() -> void:
 	var racine := owner as Panel
 	if racine != null:
-		racine.add_theme_stylebox_override("panel", Palette.style(Palette.actif.fond))
-	_label_message.add_theme_color_override("font_color", Palette.actif.orange)
+		racine.add_theme_stylebox_override("panel", Palette.style(Palette.c(&"fond")))
+	_label_message.add_theme_color_override("font_color", Palette.c(&"orange"))
 
-## Changement de thème : on restyle le bouton, le fond et les cartes
-func _on_theme_change() -> void:
-	Palette.appliquer_bouton(_bouton_semaine)
-	_habiller_fond()
-	_populate()

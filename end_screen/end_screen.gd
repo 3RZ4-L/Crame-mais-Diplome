@@ -10,7 +10,7 @@ const GAME_SCENE := "res://edt/Scenes/InterfaceEDT.tscn"
 @onready var _bouton_rejouer: Button = %BoutonRejouer
 
 func _ready() -> void:
-	$Background.color = Palette.actif.fond
+	$Background.color = Palette.c(&"fond")
 	var resultat: Dictionary = GameResult.dernier_resultat
 	if resultat.is_empty():
 		push_warning("Aucun résultat de partie : écran de fin lancé seul (valeurs de test).")
@@ -33,10 +33,10 @@ func _ready() -> void:
 func _couleur_fin(fin: String) -> Color:
 	match fin:
 		"Diplômé serein":
-			return Palette.actif.dore_texte
+			return Palette.c(&"dore_texte")
 		"Diplômé épuisé":
-			return Palette.actif.orange
-	return Palette.actif.rouge
+			return Palette.c(&"orange")
+	return Palette.c(&"rouge")
 
 func _on_rejouer() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)

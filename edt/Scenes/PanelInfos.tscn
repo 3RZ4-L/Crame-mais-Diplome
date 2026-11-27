@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://6qsaer6l72gw" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_icon"]
-[ext_resource type="Script" path="res://ui/bouton_theme.gd" id="3_theme"]
 
 [node name="PanelInfos" type="Panel"]
 custom_minimum_size = Vector2(0, 40)
@@ -68,8 +67,3 @@ text = "Santé mentale: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BoutonTheme" type="Button" parent="Marge/Ligne"]
-custom_minimum_size = Vector2(130, 0)
-layout_mode = 2
-text = "Mode nuit"
-script = ExtResource("3_theme")

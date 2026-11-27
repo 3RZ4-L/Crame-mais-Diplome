@@ -38,31 +38,25 @@ func _ready() -> void:
 	_btn_next.pressed.connect(_on_next)
 	card_panel.placer.connect(ajouter_carte)
 	card_panel.semaine_changee.connect(_on_semaine_changee)
-	ThemeLuxe.theme_change.connect(_on_theme_change)
 	_colonnes[0].resized.connect(_mettre_en_page)
 	_mettre_en_page.call_deferred()
 
-## Couleurs du thème actif (jour ou nuit) sur les éléments de la scène
+## Couleurs du thème commun sur les éléments de la scène
 func _appliquer_couleurs() -> void:
-	var t := Palette.actif
-	_fond.color = t.fond
+	_fond.color = Palette.c(&"fond")
 	for heure in _heures.get_children():
-		heure.add_theme_color_override("font_color", t.texte)
+		heure.add_theme_color_override("font_color", Palette.c(&"texte"))
 	var style_ligne := StyleBoxFlat.new()
 	style_ligne.draw_center = false
 	style_ligne.border_width_top = 1
-	style_ligne.border_color = t.ligne
+	style_ligne.border_color = Palette.c(&"ligne")
 	for ligne in _lignes.get_children():
 		ligne.add_theme_stylebox_override("panel", style_ligne)
 	for j in JOURS:
-		_entetes[j].add_theme_stylebox_override("normal", Palette.style(t.panneau_clair, Palette.TRANSPARENT, 4, 0))
-		_entetes[j].add_theme_color_override("font_color", t.texte)
-		_colonnes[j].add_theme_stylebox_override("panel", Palette.style(t.colonne, Palette.TRANSPARENT, 4, 0))
-	_label_jour.add_theme_color_override("font_color", t.texte)
-
-func _on_theme_change() -> void:
-	_appliquer_couleurs()
-	_remplir_tous_les_jours()
+		_entetes[j].add_theme_stylebox_override("normal", Palette.style(Palette.c(&"panneau_clair"), Palette.TRANSPARENT, 4, 0))
+		_entetes[j].add_theme_color_override("font_color", Palette.c(&"texte"))
+		_colonnes[j].add_theme_stylebox_override("panel", Palette.style(Palette.c(&"colonne"), Palette.TRANSPARENT, 4, 0))
+	_label_jour.add_theme_color_override("font_color", Palette.c(&"texte"))
 
 ## Les colonnes sont placées par la scène : on en déduit la taille d'un créneau pour poser les cellules
 func _mettre_en_page() -> void:
