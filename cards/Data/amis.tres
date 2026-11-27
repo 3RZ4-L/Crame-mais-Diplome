@@ -11,6 +11,6 @@ duration_hours = 6
 allowed_days = Array[int]([4, 5])
 max_per_week = 2
 effect_mental_health = 2
-effect_intelligence = -1
+effect_intelligence = -2
 effect_money = -20
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

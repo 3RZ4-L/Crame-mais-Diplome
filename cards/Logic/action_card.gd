@@ -9,7 +9,6 @@ const JOURS_COURTS: Array[String] = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "
 const STAT_LABELS: Dictionary[StringName, String] = {
 	&"mental_health": "Santé mentale",
 	&"intelligence": "Intelligence",
-	&"mobility": "Mobilité",
 	&"endurance": "Endurance",
 	&"discipline": "Discipline",
 	&"motivation": "Motivation",
@@ -35,7 +34,6 @@ const STAT_LABELS: Dictionary[StringName, String] = {
 @export_group("Effets sur les stats")
 @export var effect_mental_health: int = 0
 @export var effect_intelligence: int = 0
-@export var effect_mobility: int = 0
 @export var effect_endurance: int = 0
 @export var effect_discipline: int = 0
 @export var effect_motivation: int = 0
@@ -47,7 +45,6 @@ func get_effects() -> Dictionary[StringName, int]:
 	return {
 		&"mental_health": effect_mental_health,
 		&"intelligence": effect_intelligence,
-		&"mobility": effect_mobility,
 		&"endurance": effect_endurance,
 		&"discipline": effect_discipline,
 		&"motivation": effect_motivation,
