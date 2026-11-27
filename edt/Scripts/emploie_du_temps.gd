@@ -97,6 +97,7 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 			cellule.setup_cours(c["nom"], taille)
 		else:
 			cellule.setup_carte(c["action"], taille)
+			cellule.clic_carte.connect(_on_clic_carte.bind(jour, c), CONNECT_DEFERRED)
 
 func afficher_jour(jour: int) -> void:
 	jour_actif = clampi(jour, 0, JOURS - 1)
@@ -152,7 +153,7 @@ func ajouter_carte(action: ActionCard) -> void:
 	semaine[jour_actif] = cours_du_jour
 	remplir_jour(jour_actif, cours_du_jour)
 	afficher_jour(jour_actif)
-	card_panel.valider_placement(action)
+	nouvelle_entree["appliques"] = card_panel.valider_placement(action)
 	if action.name_effect == "nuit_blanche" || action.name_effect == "job_weekday":
 		_planifier_sieste()
 
@@ -239,3 +240,22 @@ func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> St
 		s.set_border_width_all(epaisseur)
 		s.border_color = bordure
 	return s
+
+## Clic sur une carte posée dans la grille : on la retire (effets annulés, carte de nouveau disponible)
+func _on_clic_carte(jour: int, entree: Dictionary) -> void:
+	var action: ActionCard = entree["action"]
+	if action.id == &"sieste":
+		card_panel.afficher_message("La sieste est automatique : elle ne peut pas être retirée.")
+		return
+	if action.name_effect == "nuit_blanche" or action.name_effect == "job_weekday":
+		card_panel.afficher_message("« %s » ne peut pas être retirée : elle déclenche la sieste du lendemain." % action.title)
+		return
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+	var cours: Array = semaine.get(jour, [])
+	var index := cours.find(entree)
+	if index == -1:
+		return
+	cours.remove_at(index)
+	remplir_jour(jour, cours)
+	card_panel.retirer_carte(action, entree.get("appliques", {}))
+	card_panel.afficher_message("« %s » retirée." % action.title)

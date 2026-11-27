@@ -1,9 +1,8 @@
 extends Panel
 
-var Player = load("res://character_creation/Data/out/created_player.tres")
-
-
-func _ready() -> void:
-	%LblReussite.text = "Réussite scolaire: " + str((Player.intelligence + Player.discipline - Player.mental_health) * Player.motivation)
-	%LblRessources.text = "Ressources financière : " + str(Player.money)
-	%LbLSanteMentale.text = "Santé mentale: " + str(Player.mental_health)
+## Barre d'infos du haut : mise à jour à chaque changement du joueur
+## (le signal joueur_modifie du panel de cartes est relié à afficher() dans InterfaceEDT.tscn)
+func afficher(joueur: Player) -> void:
+	%LblReussite.text = "Réussite scolaire: " + str((joueur.intelligence + joueur.discipline - joueur.mental_health) * joueur.motivation)
+	%LblRessources.text = "Ressources financière : " + str(joueur.money)
+	%LbLSanteMentale.text = "Santé mentale: " + str(joueur.mental_health)

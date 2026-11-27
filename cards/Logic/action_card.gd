@@ -57,7 +57,8 @@ func get_effects() -> Dictionary[StringName, int]:
 ## Applique les effets de la carte sur un Player, en tenant compte
 ## de ses buffs/debuffs (discipline module les pertes de santé mentale,
 ## motivation module les gains d'intelligence). Les stats restent entre STAT_MIN et STAT_MAX.
-func apply_to(target_player: Player) -> void:
+func apply_to(target_player: Player) -> Dictionary:
+	var appliques: Dictionary = {}
 	var effects := get_effects()
 
 	for stat_id in effects:
@@ -65,10 +66,19 @@ func apply_to(target_player: Player) -> void:
 		if amount == 0:
 			continue
 		amount = _apply_modifiers(stat_id, amount, target_player)
-		var nouvelle_valeur: int = int(target_player.get(stat_id)) + amount
+		var ancienne_valeur: int = int(target_player.get(stat_id))
+		var nouvelle_valeur: int = ancienne_valeur + amount
 		if stat_id != &"money":
 			nouvelle_valeur = clampi(nouvelle_valeur, STAT_MIN, STAT_MAX)
 		target_player.set(stat_id, nouvelle_valeur)
+		appliques[stat_id] = nouvelle_valeur - ancienne_valeur
+
+	return appliques
+
+## Annule les effets réellement appliqués (valeurs renvoyées par apply_to)
+func retirer_effets(target_player: Player, appliques: Dictionary) -> void:
+	for stat_id in appliques:
+		target_player.set(stat_id, int(target_player.get(stat_id)) - int(appliques[stat_id]))
 
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
 	if stat_id == &"mental_health" and amount < 0:

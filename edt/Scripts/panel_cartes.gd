@@ -159,13 +159,24 @@ func _on_card_clicked(view: CardView) -> void:
 	placer.emit(view.card)
 
 ## Appelé par l'EDT une fois la carte réellement posée dans la grille
-func valider_placement(card: ActionCard) -> void:
+func valider_placement(card: ActionCard) -> Dictionary:
 	if _partie_finie:
-		return
+		return {}
+	var appliques: Dictionary = {}
 	if manager.place_card(card, player):
+		appliques = manager.effets_derniere_carte
 		_print_stats("Après « %s »" % card.title)
 		joueur_modifie.emit(player)
 		_verifier_game_over()
+	return appliques
+
+## Retire une carte posée : ses effets sont annulés et elle redevient disponible
+func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
+	if _partie_finie:
+		return
+	manager.unplace_card(card, player, appliques)
+	_print_stats("Retirée « %s »" % card.title)
+	joueur_modifie.emit(player)
 
 func _print_stats(label: String) -> void:
 	print("[%s] santé mentale=%d | intelligence=%d | mobilité=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
