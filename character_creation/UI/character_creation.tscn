@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfy7qvjb62mpo" path="res://character_creation/UI/character_creation.gd" id="1_36c1c"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="1_fmm3y"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="1_g65ol"]
 [ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="2_hk65n"]
 [ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="3_0mlfk"]
 [ext_resource type="Resource" uid="uid://cb0bo7muun57u" path="res://character_creation/Data/etudiant_etranger.tres" id="4_0mlfk"]
@@ -14,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_g65ol")
 script = ExtResource("1_36c1c")
 roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk"), ExtResource("4_0mlfk"), ExtResource("5_xtxo8")])
 
@@ -25,7 +27,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.09019608, 0.1254902, 0.18039216, 1)
+theme = ExtResource("1_g65ol")
+color = Color(1, 0.99215686, 0.96862745, 1)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=395814806]
 layout_mode = 1

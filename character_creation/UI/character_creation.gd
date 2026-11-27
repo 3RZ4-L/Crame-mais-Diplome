@@ -43,15 +43,21 @@ var stat_row : Array[StatRow] = []
 	$Margin/Content/StatsScroll/Stats
 
 func _ready()->void:
+	_set_details_visible(false)
+	confirm_button.disabled = true
+	
+	role_selector.clear()
+	role_selector.add_item("Cliquer pour choisir un class")
+	role_selector.set_item_disabled(0, true)
+	
 	if roles.is_empty() or roles.has(null):
 		push_error("Fill the Roles array in the Inspector.")
 		confirm_button.disabled = true
 		return
-		
-	role_selector.clear()
 	
 	for role in roles:
 		role_selector.add_item(role.display_name)
+	role_selector.select(0)
 		
 	for stat_id in CharacterDraft.STAT_IDS:
 		var row: StatRow = STAT_ROW_SCENE.instantiate()
@@ -63,28 +69,40 @@ func _ready()->void:
 		stat_row.append(row)
 	
 	role_selector.item_selected.connect(_on_role_selected)
-	
 	confirm_button.pressed.connect(_on_confirm_pressed)
-	
-	role_selector.select(0)
-	_on_role_selected(0)
+		
+func _set_details_visible(show_details : bool)-> void:
+	role_label.visible = show_details
+	$Margin/Content/Summary.visible = show_details
+	$Margin/Content/StatsScroll.visible = show_details
+	effects_label.visible = show_details
+	confirm_button.visible = show_details
 		
 func _on_role_selected(index : int)->void:
+	if index <= 0 or index > roles.size():
+		return
+	
 	if draft != null:
 		if draft.is_complete():
 			return
 	
 		draft.changed.disconnect(_refresh_ui)
 	
-	draft = CharacterDraft.new(roles[index])
+	draft = CharacterDraft.new(roles[index - 1])
 	draft.changed.connect(_refresh_ui)
 	
 	_refresh_ui()
+	_set_details_visible(true)
 	
 func _on_change_requested(stat_id : StringName, amount : int)->void:
+	if draft == null:
+		return
 	draft.change_stat(stat_id, amount)
 	
 func _on_confirm_pressed()->void:
+	if draft == null:
+		return
+	
 	if player == null:
 		player=draft.finish();
 		
@@ -122,7 +140,7 @@ func _refresh_ui()->void:
 	if draft.is_complete():
 		points_label.text = "Personnage créé"
 	else:
-		points_label.text = "Vous avez : %d points"%draft.get_available_points()
+		points_label.text = "Vous avez : %d choix à faire"%draft.get_available_points()
 		
 	money_label.text = "Argent : %d €" %draft.get_remaining_money()
 		
