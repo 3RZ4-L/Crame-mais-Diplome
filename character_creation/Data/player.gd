@@ -5,7 +5,6 @@ extends Resource
 
 @export var mental_health : int
 @export var intelligence : int
-@export var mobility : int
 @export var endurance : int
 @export var discipline : int
 @export var motivation : int
@@ -24,7 +23,6 @@ func _init(
 	role = selected_role
 	mental_health = stats.get(&"mental_health",0)
 	intelligence = stats.get(&"intelligence", 0)
-	mobility = stats.get(&"mobility", 0)
 	endurance = stats.get(&"endurance", 0)
 	discipline = stats.get(&"discipline", 0)
 	motivation = stats.get(&"motivation",0)
@@ -37,7 +35,6 @@ func copy()->Player:
 	var stats: Dictionary[StringName, int]={
 		&"mental_health" : mental_health,
 		&"intelligence" : intelligence,
-		&"mobility" : mobility,
 		&"endurance" : endurance,
 		&"discipline" : discipline,
 		&"motivation" : motivation

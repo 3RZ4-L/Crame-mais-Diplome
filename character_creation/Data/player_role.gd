@@ -8,7 +8,6 @@ extends Resource
 @export_group("Base characteristics")
 @export_range(0,10) var base_mental_health: int = 1
 @export_range(0,10) var base_intelligence: int = 1
-@export_range(0,10) var base_mobility: int = 1
 @export_range(0,10) var base_endurance: int = 1
 @export_range(0,10) var base_discipline: int = 1
 @export_range(0,10) var base_motivation: int = 1
