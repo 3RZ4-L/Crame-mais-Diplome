@@ -1,6 +1,7 @@
 extends Control
 
 @export var next_scene: PackedScene
+@export var settings_sound: AudioStream
 
 @onready var start_button: Button = $Margin/Layout/Center/Menu/Startbutton
 @onready var settings_button: Button = $Margin/Layout/Center/Menu/SettingsButton
@@ -29,12 +30,15 @@ func _on_start_pressed()->void:
 	if next_scene == null:
 		push_warning("Asign Next Scene in the MainMenu Inspector")
 		return
-		
+	
+	SoundFX.play_effect()
+	
 	var error := get_tree().change_scene_to_packed(next_scene)
 	if error != OK:
 		push_error("Unable to open the next scene : %s" %error)
 		
 func _on_settings_pressed()->void:
+	SoundFX.play_effect(settings_sound)
 	var volume := AudioServer.get_bus_volume_linear(_master_bus)
 	volume_slider.set_value_no_signal(volume*100.0)
 	settings_dialog.popup_centered(Vector2i(420, 180))
