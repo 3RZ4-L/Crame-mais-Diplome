@@ -167,7 +167,7 @@ func _add_notif(message : String, color: StringName = &"")->void:
 		_notif_tween.tween_property(notif_window, "modulate:a", 0.35, 0.15)
 		_notif_tween.tween_property(notif_window, "modulate:a", 1.0, 0.15)
 		
-	_notif_tween.tween_interval(9.4)
+	_notif_tween.tween_interval(5.4)
 	_notif_tween.tween_property(notif_window, "modulate:a", 0.0, 1.0)
 	_notif_tween.tween_callback(notif_window.hide)
 	
