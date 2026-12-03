@@ -1,0 +1,573 @@
+[gd_resource type="Theme" format=3 uid="uid://bx18p6aeshkao"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+resource_name = "Panneau ivoire"
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.9922, 0.9686, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_button_disabled"]
+resource_name = "Bouton desactive"
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9569, 0.9255, 0.8275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_button_focus"]
+resource_name = "Focus bouton"
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.35, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_button_hover"]
+resource_name = "Bouton survole"
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9255, 0.8314, 0.5333, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7882, 0.6353, 0.1529, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_button_pressed"]
+resource_name = "Bouton appuye"
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.7882, 0.6353, 0.1529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_button_normal"]
+resource_name = "Bouton normal"
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.9922, 0.9686, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7882, 0.6353, 0.1529, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="DPITexture" id="Icon_check_on"]
+resource_name = "Case cochee"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#c9a227' stroke='#b8932a' stroke-width='2'/><path d='M5 9l3 3 5-6' fill='none' stroke='#fffdf7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_check_on_disabled"]
+resource_name = "Case cochee desactivee"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/><path d='M5 9l3 3 5-6' fill='none' stroke='#b8a365' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_radio_on"]
+resource_name = "Choix actif"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><circle cx='9' cy='9' r='7' fill='#fffdf7' stroke='#b8932a' stroke-width='2'/><circle cx='9' cy='9' r='4' fill='#c9a227'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_radio_on_disabled"]
+resource_name = "Choix actif desactive"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><circle cx='9' cy='9' r='7' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/><circle cx='9' cy='9' r='4' fill='#b8a365'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_radio_off"]
+resource_name = "Choix vide"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><circle cx='9' cy='9' r='7' fill='#fffdf7' stroke='#b8932a' stroke-width='2'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_radio_off_disabled"]
+resource_name = "Choix vide desactive"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><circle cx='9' cy='9' r='7' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_check_off"]
+resource_name = "Case vide"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#fffdf7' stroke='#b8932a' stroke-width='2'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_check_off_disabled"]
+resource_name = "Case vide desactivee"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_toggle_on"]
+resource_name = "Interrupteur allume"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'><rect x='1' y='1' width='34' height='18' rx='9' fill='#c9a227' stroke='#b8932a' stroke-width='2'/><circle cx='26' cy='10' r='6' fill='#fffdf7'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_toggle_on_disabled"]
+resource_name = "Interrupteur allume desactive"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'><rect x='1' y='1' width='34' height='18' rx='9' fill='#ecd488' stroke='#cdbd8a' stroke-width='2'/><circle cx='26' cy='10' r='6' fill='#fbf7ec' stroke='#cdbd8a' stroke-width='1.5'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_toggle_off"]
+resource_name = "Interrupteur eteint"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'><rect x='1' y='1' width='34' height='18' rx='9' fill='#f4ecd3' stroke='#b8932a' stroke-width='2'/><circle cx='10' cy='10' r='6' fill='#fffdf7' stroke='#b8932a' stroke-width='1.5'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_toggle_off_disabled"]
+resource_name = "Interrupteur eteint desactive"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'><rect x='1' y='1' width='34' height='18' rx='9' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/><circle cx='10' cy='10' r='6' fill='#fbf7ec' stroke='#cdbd8a' stroke-width='1.5'/></svg>"
+
+[sub_resource type="StyleBoxFlat" id="Style_fill_hover"]
+resource_name = "Remplissage dore clair"
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9255, 0.8314, 0.5333, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_fill"]
+resource_name = "Remplissage dore"
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7882, 0.6353, 0.1529, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_fill_pressed"]
+resource_name = "Remplissage dore fonce"
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_track"]
+resource_name = "Piste de jauge"
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9569, 0.9255, 0.8275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxLine" id="Style_separator_horizontal"]
+resource_name = "Separateur dore horizontal"
+color = Color(0.7216, 0.5765, 0.1647, 0.5)
+grow_begin = 0.0
+grow_end = 0.0
+
+[sub_resource type="Gradient" id="Gradient_grabber"]
+offsets = PackedFloat32Array(0, 0.65, 0.8, 0.88, 1)
+colors = PackedColorArray(1, 0.9922, 0.9686, 1, 1, 0.9922, 0.9686, 1, 0.7882, 0.6353, 0.1529, 1, 0.7882, 0.6353, 0.1529, 1, 0.7882, 0.6353, 0.1529, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_grabber"]
+resource_name = "Poignee ivoire et or"
+gradient = SubResource("Gradient_grabber")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_grabber_disabled"]
+offsets = PackedFloat32Array(0, 0.65, 0.8, 0.88, 1)
+colors = PackedColorArray(0.9569, 0.9255, 0.8275, 1, 0.9569, 0.9255, 0.8275, 1, 0.8039, 0.7412, 0.5412, 1, 0.8039, 0.7412, 0.5412, 1, 0.8039, 0.7412, 0.5412, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_grabber_disabled"]
+resource_name = "Poignee desactivee"
+gradient = SubResource("Gradient_grabber_disabled")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_grabber_hover"]
+offsets = PackedFloat32Array(0, 0.65, 0.8, 0.88, 1)
+colors = PackedColorArray(0.9255, 0.8314, 0.5333, 1, 0.9255, 0.8314, 0.5333, 1, 0.7216, 0.5765, 0.1647, 1, 0.7216, 0.5765, 0.1647, 1, 0.7216, 0.5765, 0.1647, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_grabber_hover"]
+resource_name = "Poignee survolee"
+gradient = SubResource("Gradient_grabber_hover")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="Style_focus"]
+resource_name = "Contour de focus"
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4784, 0.3608, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
+[sub_resource type="StyleBoxFlat" id="Style_menu_hover"]
+resource_name = "Selection du menu"
+bg_color = Color(0.9569, 0.9255, 0.8275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="DPITexture" id="Icon_arrow_down"]
+resource_name = "Fleche bas"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M3 5l4 4 4-4' fill='none' stroke='#b8932a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_arrow_right"]
+resource_name = "Fleche droite"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M5 3l4 4-4 4' fill='none' stroke='#b8932a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_arrow_left"]
+resource_name = "Fleche gauche"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M9 3L5 7l4 4' fill='none' stroke='#b8932a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="StyleBoxFlat" id="Style_background"]
+resource_name = "Fond creme"
+bg_color = Color(0.9843, 0.9686, 0.9255, 1)
+
+[sub_resource type="DPITexture" id="Icon_arrow_up"]
+resource_name = "Fleche haut"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M3 9l4-4 4 4' fill='none' stroke='#b8932a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_updown"]
+resource_name = "Fleches haut et bas"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='20' viewBox='0 0 14 20'><path d='M3 7l4-4 4 4M3 13l4 4 4-4' fill='none' stroke='#b8932a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+
+[sub_resource type="StyleBoxLine" id="Style_separator_vertical"]
+resource_name = "Separateur dore vertical"
+color = Color(0.7216, 0.5765, 0.1647, 0.5)
+grow_begin = 0.0
+grow_end = 0.0
+vertical = true
+
+[sub_resource type="DPITexture" id="Icon_close"]
+resource_name = "Fermer"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M4 4l6 6M10 4l-6 6' stroke='#b8932a' stroke-width='2' stroke-linecap='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_indeterminate"]
+resource_name = "Case partielle"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#c9a227' stroke='#b8932a' stroke-width='2'/><path d='M5 9h8' stroke='#fffdf7' stroke-width='2' stroke-linecap='round'/></svg>"
+
+[sub_resource type="DPITexture" id="Icon_indeterminate_disabled"]
+resource_name = "Case partielle desactivee"
+_source = "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><rect x='2' y='2' width='14' height='14' rx='3' fill='#f4ecd3' stroke='#cdbd8a' stroke-width='2'/><path d='M5 9h8' stroke='#b8a365' stroke-width='2' stroke-linecap='round'/></svg>"
+
+[sub_resource type="StyleBoxFlat" id="Style_window_frame"]
+bg_color = Color(0.9569, 0.9255, 0.8275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7216, 0.5765, 0.1647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 1.0
+expand_margin_top = 36.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[resource]
+resource_name = "Theme commun - Clair"
+default_font_size = 14
+AcceptDialog/styles/panel = SubResource("Style_panel")
+Button/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+Button/colors/font_disabled_color = Color(0.3569, 0.3922, 0.4706, 1)
+Button/colors/font_focus_color = Color(0.1216, 0.1647, 0.2667, 1)
+Button/colors/font_hover_color = Color(0.1216, 0.1647, 0.2667, 1)
+Button/colors/font_hover_pressed_color = Color(0.1216, 0.1647, 0.2667, 1)
+Button/colors/font_pressed_color = Color(0.1216, 0.1647, 0.2667, 1)
+Button/styles/disabled = SubResource("Style_button_disabled")
+Button/styles/focus = SubResource("Style_button_focus")
+Button/styles/hover = SubResource("Style_button_hover")
+Button/styles/hover_pressed = SubResource("Style_button_pressed")
+Button/styles/normal = SubResource("Style_button_normal")
+Button/styles/pressed = SubResource("Style_button_pressed")
+CheckBox/icons/checked = SubResource("Icon_check_on")
+CheckBox/icons/checked_disabled = SubResource("Icon_check_on_disabled")
+CheckBox/icons/radio_checked = SubResource("Icon_radio_on")
+CheckBox/icons/radio_checked_disabled = SubResource("Icon_radio_on_disabled")
+CheckBox/icons/radio_unchecked = SubResource("Icon_radio_off")
+CheckBox/icons/radio_unchecked_disabled = SubResource("Icon_radio_off_disabled")
+CheckBox/icons/unchecked = SubResource("Icon_check_off")
+CheckBox/icons/unchecked_disabled = SubResource("Icon_check_off_disabled")
+CheckButton/icons/checked = SubResource("Icon_toggle_on")
+CheckButton/icons/checked_disabled = SubResource("Icon_toggle_on_disabled")
+CheckButton/icons/unchecked = SubResource("Icon_toggle_off")
+CheckButton/icons/unchecked_disabled = SubResource("Icon_toggle_off_disabled")
+HScrollBar/styles/grabber = SubResource("Style_fill_hover")
+HScrollBar/styles/grabber_highlight = SubResource("Style_fill")
+HScrollBar/styles/grabber_pressed = SubResource("Style_fill_pressed")
+HScrollBar/styles/scroll = SubResource("Style_track")
+HScrollBar/styles/scroll_focus = SubResource("Style_track")
+HSeparator/styles/separator = SubResource("Style_separator_horizontal")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/icons/grabber = SubResource("Texture_grabber")
+HSlider/icons/grabber_disabled = SubResource("Texture_grabber_disabled")
+HSlider/icons/grabber_highlight = SubResource("Texture_grabber_hover")
+HSlider/styles/grabber_area = SubResource("Style_fill")
+HSlider/styles/grabber_area_highlight = SubResource("Style_fill_hover")
+HSlider/styles/slider = SubResource("Style_track")
+ItemList/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+ItemList/colors/font_hovered_color = Color(0.1216, 0.1647, 0.2667, 1)
+ItemList/colors/font_hovered_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+ItemList/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+ItemList/colors/guide_color = Color(0.7216, 0.5765, 0.1647, 0.25)
+ItemList/styles/cursor = SubResource("Style_focus")
+ItemList/styles/cursor_unfocused = SubResource("Style_empty")
+ItemList/styles/focus = SubResource("Style_focus")
+ItemList/styles/hovered = SubResource("Style_menu_hover")
+ItemList/styles/hovered_selected = SubResource("Style_fill_hover")
+ItemList/styles/hovered_selected_focus = SubResource("Style_fill_hover")
+ItemList/styles/panel = SubResource("Style_panel")
+ItemList/styles/selected = SubResource("Style_fill_hover")
+ItemList/styles/selected_focus = SubResource("Style_fill_hover")
+Label/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+LineEdit/colors/caret_color = Color(0.1216, 0.1647, 0.2667, 1)
+LineEdit/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+LineEdit/colors/font_placeholder_color = Color(0.3569, 0.3922, 0.4706, 1)
+LineEdit/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+LineEdit/colors/font_uneditable_color = Color(0.3569, 0.3922, 0.4706, 1)
+LineEdit/colors/selection_color = Color(0.9255, 0.8314, 0.5333, 1)
+LineEdit/styles/focus = SubResource("Style_focus")
+LineEdit/styles/normal = SubResource("Style_button_normal")
+LineEdit/styles/read_only = SubResource("Style_button_disabled")
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.3569, 0.3922, 0.4706, 1)
+NotificationBad/base_type = &"RichTextLabel"
+NotificationBad/colors/default_color = Color(0.702, 0.149, 0.1804, 1)
+NotificationGood/base_type = &"RichTextLabel"
+NotificationGood/colors/default_color = Color(0.1804, 0.4902, 0.1961, 1)
+OptionButton/constants/arrow_margin = 10
+OptionButton/constants/modulate_arrow = 0
+OptionButton/icons/arrow = SubResource("Icon_arrow_down")
+Panel/styles/panel = SubResource("Style_panel")
+PanelContainer/styles/panel = SubResource("Style_panel")
+PopupMenu/colors/font_accelerator_color = Color(0.3569, 0.3922, 0.4706, 1)
+PopupMenu/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+PopupMenu/colors/font_disabled_color = Color(0.3569, 0.3922, 0.4706, 1)
+PopupMenu/colors/font_hover_color = Color(0.4784, 0.3608, 0, 1)
+PopupMenu/colors/font_separator_color = Color(0.4784, 0.3608, 0, 1)
+PopupMenu/constants/v_separation = 8
+PopupMenu/icons/checked = SubResource("Icon_check_on")
+PopupMenu/icons/checked_disabled = SubResource("Icon_check_on_disabled")
+PopupMenu/icons/radio_checked = SubResource("Icon_radio_on")
+PopupMenu/icons/radio_checked_disabled = SubResource("Icon_radio_on_disabled")
+PopupMenu/icons/radio_unchecked = SubResource("Icon_radio_off")
+PopupMenu/icons/radio_unchecked_disabled = SubResource("Icon_radio_off_disabled")
+PopupMenu/icons/submenu = SubResource("Icon_arrow_right")
+PopupMenu/icons/submenu_mirrored = SubResource("Icon_arrow_left")
+PopupMenu/icons/unchecked = SubResource("Icon_check_off")
+PopupMenu/icons/unchecked_disabled = SubResource("Icon_check_off_disabled")
+PopupMenu/styles/hover = SubResource("Style_menu_hover")
+PopupMenu/styles/labeled_separator_left = SubResource("Style_separator_horizontal")
+PopupMenu/styles/labeled_separator_right = SubResource("Style_separator_horizontal")
+PopupMenu/styles/panel = SubResource("Style_panel")
+PopupMenu/styles/separator = SubResource("Style_separator_horizontal")
+ProgressBar/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+ProgressBar/constants/outline_size = 0
+ProgressBar/styles/background = SubResource("Style_track")
+ProgressBar/styles/fill = SubResource("Style_fill")
+RichTextLabel/colors/default_color = Color(0.1216, 0.1647, 0.2667, 1)
+RichTextLabel/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+RichTextLabel/colors/selection_color = Color(0.9255, 0.8314, 0.5333, 1)
+ScreenBackground/base_type = &"Panel"
+ScreenBackground/styles/panel = SubResource("Style_background")
+SpinBox/colors/down_disabled_icon_modulate = Color(1, 1, 1, 0.4)
+SpinBox/colors/up_disabled_icon_modulate = Color(1, 1, 1, 0.4)
+SpinBox/icons/down = SubResource("Icon_arrow_down")
+SpinBox/icons/down_disabled = SubResource("Icon_arrow_down")
+SpinBox/icons/down_hover = SubResource("Icon_arrow_down")
+SpinBox/icons/down_pressed = SubResource("Icon_arrow_down")
+SpinBox/icons/up = SubResource("Icon_arrow_up")
+SpinBox/icons/up_disabled = SubResource("Icon_arrow_up")
+SpinBox/icons/up_hover = SubResource("Icon_arrow_up")
+SpinBox/icons/up_pressed = SubResource("Icon_arrow_up")
+SpinBox/icons/updown = SubResource("Icon_updown")
+SpinBox/styles/down_background = SubResource("Style_menu_hover")
+SpinBox/styles/down_background_disabled = SubResource("Style_menu_hover")
+SpinBox/styles/down_background_hovered = SubResource("Style_fill_hover")
+SpinBox/styles/down_background_pressed = SubResource("Style_fill")
+SpinBox/styles/field_and_buttons_separator = SubResource("Style_separator_vertical")
+SpinBox/styles/up_background = SubResource("Style_menu_hover")
+SpinBox/styles/up_background_disabled = SubResource("Style_menu_hover")
+SpinBox/styles/up_background_hovered = SubResource("Style_fill_hover")
+SpinBox/styles/up_background_pressed = SubResource("Style_fill")
+SpinBox/styles/up_down_buttons_separator = SubResource("Style_separator_horizontal")
+TabBar/colors/font_disabled_color = Color(0.3569, 0.3922, 0.4706, 0.6)
+TabBar/colors/font_hovered_color = Color(0.1216, 0.1647, 0.2667, 1)
+TabBar/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+TabBar/colors/font_unselected_color = Color(0.3569, 0.3922, 0.4706, 1)
+TabBar/icons/close = SubResource("Icon_close")
+TabBar/icons/decrement = SubResource("Icon_arrow_left")
+TabBar/icons/decrement_highlight = SubResource("Icon_arrow_left")
+TabBar/icons/increment = SubResource("Icon_arrow_right")
+TabBar/icons/increment_highlight = SubResource("Icon_arrow_right")
+TabBar/styles/button_highlight = SubResource("Style_fill_hover")
+TabBar/styles/button_pressed = SubResource("Style_fill")
+TabBar/styles/tab_disabled = SubResource("Style_button_disabled")
+TabBar/styles/tab_focus = SubResource("Style_focus")
+TabBar/styles/tab_hovered = SubResource("Style_button_hover")
+TabBar/styles/tab_selected = SubResource("Style_button_normal")
+TabBar/styles/tab_unselected = SubResource("Style_button_disabled")
+TabContainer/colors/font_disabled_color = Color(0.3569, 0.3922, 0.4706, 0.6)
+TabContainer/colors/font_hovered_color = Color(0.1216, 0.1647, 0.2667, 1)
+TabContainer/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+TabContainer/colors/font_unselected_color = Color(0.3569, 0.3922, 0.4706, 1)
+TabContainer/icons/decrement = SubResource("Icon_arrow_left")
+TabContainer/icons/decrement_highlight = SubResource("Icon_arrow_left")
+TabContainer/icons/increment = SubResource("Icon_arrow_right")
+TabContainer/icons/increment_highlight = SubResource("Icon_arrow_right")
+TabContainer/icons/menu = SubResource("Icon_arrow_down")
+TabContainer/icons/menu_highlight = SubResource("Icon_arrow_down")
+TabContainer/styles/panel = SubResource("Style_panel")
+TabContainer/styles/tab_disabled = SubResource("Style_button_disabled")
+TabContainer/styles/tab_focus = SubResource("Style_focus")
+TabContainer/styles/tab_hovered = SubResource("Style_button_hover")
+TabContainer/styles/tab_selected = SubResource("Style_button_normal")
+TabContainer/styles/tab_unselected = SubResource("Style_button_disabled")
+TabContainer/styles/tabbar_background = SubResource("Style_empty")
+TextEdit/colors/background_color = Color(0, 0, 0, 0)
+TextEdit/colors/caret_background_color = Color(1, 0.9922, 0.9686, 1)
+TextEdit/colors/caret_color = Color(0.1216, 0.1647, 0.2667, 1)
+TextEdit/colors/current_line_color = Color(0.9569, 0.9255, 0.8275, 0.5)
+TextEdit/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+TextEdit/colors/font_placeholder_color = Color(0.3569, 0.3922, 0.4706, 1)
+TextEdit/colors/font_readonly_color = Color(0.3569, 0.3922, 0.4706, 1)
+TextEdit/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+TextEdit/colors/search_result_border_color = Color(0.7216, 0.5765, 0.1647, 1)
+TextEdit/colors/search_result_color = Color(0.9255, 0.8314, 0.5333, 1)
+TextEdit/colors/selection_color = Color(0.9255, 0.8314, 0.5333, 1)
+TextEdit/colors/word_highlighted_color = Color(0.9255, 0.8314, 0.5333, 0.5)
+TextEdit/styles/focus = SubResource("Style_focus")
+TextEdit/styles/normal = SubResource("Style_panel")
+TextEdit/styles/read_only = SubResource("Style_button_disabled")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.4784, 0.3608, 0, 1)
+TitleLabel/font_sizes/font_size = 28
+Tree/colors/children_hl_line_color = Color(0.7882, 0.6353, 0.1529, 1)
+Tree/colors/custom_button_font_highlight = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/colors/drop_on_item_color = Color(0.7882, 0.6353, 0.1529, 0.4)
+Tree/colors/drop_position_color = Color(0.7216, 0.5765, 0.1647, 1)
+Tree/colors/font_color = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/colors/font_disabled_color = Color(0.3569, 0.3922, 0.4706, 1)
+Tree/colors/font_hovered_color = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/colors/font_hovered_dimmed_color = Color(0.3569, 0.3922, 0.4706, 1)
+Tree/colors/font_hovered_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/colors/font_selected_color = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/colors/guide_color = Color(0.7216, 0.5765, 0.1647, 0.25)
+Tree/colors/parent_hl_line_color = Color(0.7216, 0.5765, 0.1647, 1)
+Tree/colors/relationship_line_color = Color(0.7216, 0.5765, 0.1647, 0.5)
+Tree/colors/title_button_color = Color(0.1216, 0.1647, 0.2667, 1)
+Tree/icons/arrow = SubResource("Icon_arrow_down")
+Tree/icons/arrow_collapsed = SubResource("Icon_arrow_right")
+Tree/icons/arrow_collapsed_mirrored = SubResource("Icon_arrow_left")
+Tree/icons/checked = SubResource("Icon_check_on")
+Tree/icons/checked_disabled = SubResource("Icon_check_on_disabled")
+Tree/icons/indeterminate = SubResource("Icon_indeterminate")
+Tree/icons/indeterminate_disabled = SubResource("Icon_indeterminate_disabled")
+Tree/icons/select_arrow = SubResource("Icon_arrow_down")
+Tree/icons/unchecked = SubResource("Icon_check_off")
+Tree/icons/unchecked_disabled = SubResource("Icon_check_off_disabled")
+Tree/icons/updown = SubResource("Icon_updown")
+Tree/styles/button_hover = SubResource("Style_button_hover")
+Tree/styles/button_pressed = SubResource("Style_button_pressed")
+Tree/styles/cursor = SubResource("Style_focus")
+Tree/styles/cursor_unfocused = SubResource("Style_empty")
+Tree/styles/custom_button = SubResource("Style_button_normal")
+Tree/styles/custom_button_hover = SubResource("Style_button_hover")
+Tree/styles/custom_button_pressed = SubResource("Style_button_pressed")
+Tree/styles/focus = SubResource("Style_focus")
+Tree/styles/hovered = SubResource("Style_menu_hover")
+Tree/styles/hovered_dimmed = SubResource("Style_menu_hover")
+Tree/styles/hovered_selected = SubResource("Style_fill_hover")
+Tree/styles/hovered_selected_focus = SubResource("Style_fill_hover")
+Tree/styles/panel = SubResource("Style_panel")
+Tree/styles/selected = SubResource("Style_fill_hover")
+Tree/styles/selected_focus = SubResource("Style_fill_hover")
+Tree/styles/title_button_hover = SubResource("Style_button_hover")
+Tree/styles/title_button_normal = SubResource("Style_button_normal")
+Tree/styles/title_button_pressed = SubResource("Style_button_pressed")
+VScrollBar/styles/grabber = SubResource("Style_fill_hover")
+VScrollBar/styles/grabber_highlight = SubResource("Style_fill")
+VScrollBar/styles/grabber_pressed = SubResource("Style_fill_pressed")
+VScrollBar/styles/scroll = SubResource("Style_track")
+VScrollBar/styles/scroll_focus = SubResource("Style_track")
+VSeparator/styles/separator = SubResource("Style_separator_vertical")
+VSlider/constants/center_grabber = 0
+VSlider/constants/grabber_offset = 0
+VSlider/icons/grabber = SubResource("Texture_grabber")
+VSlider/icons/grabber_disabled = SubResource("Texture_grabber_disabled")
+VSlider/icons/grabber_highlight = SubResource("Texture_grabber_hover")
+VSlider/styles/grabber_area = SubResource("Style_fill")
+VSlider/styles/grabber_area_highlight = SubResource("Style_fill_hover")
+VSlider/styles/slider = SubResource("Style_track")
+Window/colors/title_color = Color(0.1216, 0.1647, 0.2667, 1)
+Window/icons/close = SubResource("Icon_close")
+Window/icons/close_pressed = SubResource("Icon_close")
+Window/styles/embedded_border = SubResource("Style_window_frame")
+Window/styles/embedded_unfocused_border = SubResource("Style_window_frame")

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d2jvrb1a735rp"]
 
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="1_3shxk"]
 [ext_resource type="Script" uid="uid://bkmj4gqhtnnwo" path="res://main_menu/main_menu.gd" id="1_oa53l"]
 [ext_resource type="AudioStream" uid="uid://cuva0lvc0pxja" path="res://audio/main_menu_music.mp3" id="2_d3a7t"]
 
@@ -10,9 +11,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_3shxk")
 script = ExtResource("1_oa53l")
 
-[node name="BackGround" type="ColorRect" parent="." unique_id=104010178]
+[node name="BackGround" type="Panel" parent="." unique_id=1418522412]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +22,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.09019608, 0.1254902, 0.18039216, 1)
+theme = ExtResource("1_3shxk")
+theme_type_variation = &"ScreenBackground"
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1195334314]
 layout_mode = 1
@@ -60,6 +63,8 @@ theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Margin/Layout/Center/Menu" unique_id=1492179152]
 layout_mode = 2
+theme = ExtResource("1_3shxk")
+theme_type_variation = &"TitleLabel"
 theme_override_font_sizes/font_size = 40
 text = "Cramé mais Diplômé"
 horizontal_alignment = 1
@@ -77,19 +82,24 @@ text = "Paramètres"
 [node name="ExitButton" type="Button" parent="Margin/Layout/Center/Menu" unique_id=719060906]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
+theme = ExtResource("1_3shxk")
 text = "Quitter"
 
 [node name="SettingsDialog" type="AcceptDialog" parent="Margin" unique_id=1387773677]
+transparent_bg = true
 oversampling_override = 1.0
 title = "Paramètres"
-size = Vector2i(138, 100)
+size = Vector2i(138, 106)
+transparent = true
+theme = ExtResource("1_3shxk")
 ok_button_text = "Fermer"
 
 [node name="SettingsContent" type="VBoxContainer" parent="Margin/SettingsDialog" unique_id=1636385039]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 130.0
-offset_bottom = 51.0
+offset_bottom = 52.0
+theme = ExtResource("1_3shxk")
 
 [node name="VolumeLabel" type="Label" parent="Margin/SettingsDialog/SettingsContent" unique_id=589290504]
 layout_mode = 2
