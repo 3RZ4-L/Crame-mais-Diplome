@@ -1,60 +1,59 @@
-Le module **`character_creation`** permet de choisir un rôle, de répartir des points et de créer un personnage. L’Autoload **`GameSession`** conserve ses données initiales et fournit des copies aux autres systèmes du jeu.
+# Création de personnage
 
-| Élément | Responsabilité |
-|---|---|
-| `PlayerRole` | Définit un rôle : nom, portrait, caractéristiques de base, argent, points disponibles et effets initiaux. |
-| `CharacterDraft` | Gère la préparation du personnage : répartition des points, limites et sélection des buffs/debuffs. |
-| `Player` | Contient les données du personnage créé. Sa méthode `copy()` produit une copie indépendante de ses données de jeu. |
-| `character_creation` | Gère l’interface, le choix du rôle et la confirmation. |
-| `StatRow` | Affiche une caractéristique et transmet les demandes d’augmentation ou de diminution. |
+La scène [character_creation.tscn](character_creation/UI/character_creation.tscn) est la scène de démarrage du projet. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans [created_player.tres](character_creation/Data/out/created_player.tres). Ce fichier sert de modèle aux autres scènes.
 
-**Fonctionnement de la création**
+## Choix du rôle et répartition des points
 
-1. Le rôle sélectionné initialise un `CharacterDraft`. Changer de rôle avant confirmation recommence la répartition.
-2. Chaque augmentation coûte un point. Annuler une augmentation restitue un point.
-3. Une caractéristique ne peut pas descendre sous sa valeur de départ ni dépasser **10**.
-4. Les effets du rôle sont complétés par les effets conditionnels suivants :
+Les trois rôles disposent chacun de **5 points** et de **300 €** au départ. L’argent est affiché au-dessus des points et conserve sa valeur pendant la création.
 
-   | Condition | Effet ajouté |
-   |---|---|
-   | Discipline > 7 | `disciplined` |
-   | Discipline < 4 | `undisciplined` |
-   | Motivation > 7 | `motivated` |
-   | Motivation < 4 | `unmotivated` |
+| Rôle | Santé mentale | Intelligence | Endurance | Discipline | Motivation |
+|---|---:|---:|---:|---:|---:|
+| Étudiant natif | 8 | 5 | 5 | 5 | 5 |
+| Étudiant étranger | 6 | 8 | 5 | 5 | 8 |
+| Étudiant résident | 7 | 7 | 5 | 6 | 8 |
 
-5. La confirmation appelle `finish()`, qui crée un `Player` et verrouille la préparation. L’interface enregistre ensuite ce personnage dans `GameSession` et émet le signal `character_created`, sans argument.
+Chaque cran ajouté coûte un point. Redescendre le curseur restitue le point investi. Le repère indique la valeur de départ du rôle, qui sert de minimum. Le maximum est **10**. Changer de rôle avant la confirmation recommence la répartition avec les valeurs du nouveau rôle.
 
-Les effets sont enregistrés sous forme d’identifiants. Leur application pendant le jeu, ainsi que la conversion éventuelle des caractéristiques ×10, restent à la charge de la logique de jeu.
+## Effets et notifications
 
-**Utilisation de `GameSession`**
+[CharacterDraft](character_creation/Data/character_draft.gd) combine les effets initiaux du rôle et ceux débloqués par les caractéristiques, sans doublons. Les seuils s’appliquent aux valeurs affichées pendant la création.
 
-L’Autoload reste disponible lors des changements de scène.
+| Caractéristique | Bonus | Malus |
+|---|---|---|
+| Discipline | À partir de 8 → `disciplined` | Jusqu’à 3 → `undisciplined` |
+| Motivation | À partir de 8 → `motivated` | Jusqu’à 3 → `unmotivated` |
+| Endurance | À partir de 8 → `resilient` | Jusqu’à 3 → `delicate` |
+| Santé mentale | — | Jusqu’à 2 → `run-down` |
 
-- `store_player(created_player)` conserve une copie des données initiales.
-- `create_player_copy()` retourne une nouvelle copie de ces données, ou `null` si aucun personnage n’a été enregistré.
+La liste des effets actifs est visible dès le choix du rôle. Ensuite, lorsqu’un effet apparaît ou disparaît, une notification s’affiche à droite du portrait centré. Gagner un bonus ou perdre un malus affiche un message vert. Perdre un bonus ou gagner un malus affiche un message rouge. Les couleurs viennent des variantes `NotificationGood` et `NotificationBad` du [thème commun](Design/themes/theme_commun.tres).
 
-Exemple dans une autre scène :
+Chaque message remplace le précédent, clignote deux fois et relance le décompte. Le fondu commence 10 secondes après son apparition et dure une seconde.
+
+## Configuration et sauvegarde
+
+- [PlayerRole](character_creation/Data/player_role.gd) définit le nom, le portrait, les valeurs de départ, les effets initiaux et la liste de cartes du rôle (`cards`). Pour proposer un nouveau rôle, créer une ressource `PlayerRole`, puis l’ajouter au tableau **Roles** de la scène dans l’inspecteur.
+- [StatRow](character_creation/UI/stat_row.gd) transmet les mouvements de son curseur au brouillon. Celui-ci vérifie le budget et les limites, puis avertit l’interface via le signal `changed`.
+- À la confirmation, `CharacterDraft.finish()` verrouille la répartition et crée un [Player](character_creation/Data/player.gd) contenant le rôle, les cinq valeurs finales, l’argent et les identifiants des effets. La logique de jeu peut ensuite utiliser ces identifiants pour appliquer les effets.
+- [L’interface](character_creation/UI/character_creation.gd) enregistre une copie dans `res://character_creation/Data/out/created_player.tres`, en remplaçant le modèle précédent. Après une sauvegarde réussie, elle émet `character_created` sans argument et ouvre la scène **Next Scene** si elle est renseignée.
+
+## Utiliser le personnage dans une autre scène
+
+Ajouter ce script à un nœud de la scène de jeu. Le champ **Player File** de l’inspecteur permet de choisir le fichier généré. L’exemple le relit à l’ouverture de la scène pour récupérer la dernière création, même si ce chemin a déjà été chargé.
 
 ```gdscript
 extends Node
 
-@export var player_template: Player
-
+@export_file("*.tres") var player_file: String = "res://character_creation/Data/out/created_player.tres"
 var player: Player
 
 func _ready() -> void:
-	player = GameSession.create_player_copy()
-
-	if player == null and player_template != null:
-		player = player_template.copy()
-
-	if player == null:
-		push_error("Assign Player Template in the Inspector.")
-		return
+    var template := ResourceLoader.load(player_file, "", ResourceLoader.CACHE_MODE_IGNORE) as Player
+    if template == null:
+        push_error("Impossible de charger le personnage : %s" % player_file)
+        return
+    player = template.copy()
 ```
 
-Cette modification concerne uniquement la copie obtenue. Les caractéristiques, l’argent, les listes d’effets et les paramètres du rôle sont indépendants. La texture externe du portrait peut rester partagée.
+Utiliser cette copie pour la partie et transmettre la même instance aux systèmes qui partagent la progression. Modifier son argent, ses caractéristiques ou ses listes d’effets préserve le modèle enregistré. `copy()` duplique aussi le rôle, mais les ressources externes référencées par celui-ci, comme le portrait ou une carte, peuvent rester partagées.
 
-**Chaque appel crée une copie distincte à partir de l’état initial.** Pour partager la progression entre plusieurs systèmes, créer une seule copie de travail et leur transmettre cette même instance.
-
-Les données de `GameSession` restent en mémoire pendant l’exécution ; elles ne constituent pas une sauvegarde sur disque.
+Le fichier fourni dans le dépôt peut correspondre à une création antérieure. Pour obtenir un modèle aux valeurs actuelles des rôles, confirmer un nouveau personnage dans l’éditeur.
