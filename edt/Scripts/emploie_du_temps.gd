@@ -244,13 +244,18 @@ func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> St
 ## Clic sur une carte posée dans la grille : on la retire (effets annulés, carte de nouveau disponible)
 func _on_clic_carte(jour: int, entree: Dictionary) -> void:
 	var action: ActionCard = entree["action"]
+	
 	if action.id == &"sieste":
 		card_panel.afficher_message("La sieste est automatique : elle ne peut pas être retirée.")
 		return
-	if action.name_effect == "nuit_blanche" or action.name_effect == "job_weekday":
-		card_panel.afficher_message("« %s » ne peut pas être retirée : elle déclenche la sieste du lendemain." % action.title)
-		return
+
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+
+	var retire_sieste := false
+	if action.name_effect == "nuit_blanche" or action.name_effect == "job_weekday":
+		retire_sieste = _retirer_sieste_liee(semaine, jour, entree)
+
+	# Retirer la carte d'origine
 	var cours: Array = semaine.get(jour, [])
 	var index := cours.find(entree)
 	if index == -1:
@@ -258,4 +263,25 @@ func _on_clic_carte(jour: int, entree: Dictionary) -> void:
 	cours.remove_at(index)
 	remplir_jour(jour, cours)
 	card_panel.retirer_carte(action, entree.get("appliques", {}))
-	card_panel.afficher_message("« %s » retirée." % action.title)
+
+	if retire_sieste:
+		card_panel.afficher_message("« %s » retirée (avec la sieste du lendemain)." % action.title)
+	else:
+		card_panel.afficher_message("« %s » retirée." % action.title)
+
+
+## Retire la carte "sieste" du lendemain et renvoie true si trouvée.
+func _retirer_sieste_liee(semaine: Dictionary, jour: int, entree_origine: Dictionary) -> bool:
+	var jour_sieste := jour + 1
+	if jour_sieste > 6:  # 0=lundi … 6=dimanche (à adapter à ta convention)
+		return false
+	var cours_lendemain: Array = semaine.get(jour_sieste, [])
+	for i in range(cours_lendemain.size() - 1, -1, -1):  # parcours arrière
+		var e: Dictionary = cours_lendemain[i]
+		var a: ActionCard = e.get("action")
+		if a and a.id == &"sieste":
+			cours_lendemain.remove_at(i)
+			remplir_jour(jour_sieste, cours_lendemain)
+			card_panel.retirer_carte(a, e.get("appliques", {}))
+			return true
+	return false
