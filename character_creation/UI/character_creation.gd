@@ -7,7 +7,6 @@ const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_ro
 const STAT_TITLES: Dictionary[StringName, String] = {
 	&"mental_health" : "Santé mentale",
 	&"intelligence" : "Intellignece",
-	&"mobility" : "Mobilité",
 	&"endurance" : "Endurance",
 	&"discipline" : "Discipline",
 	&"motivation" : "Motivation"
@@ -18,8 +17,9 @@ const EFFECT_TEXT: Dictionary[StringName, String] = {
 	&"undisciplined" : "Faible discipline : pertes de santé mentale +50%",
 	&"motivated" : "Motivation : gains d'intellignece +50%",
 	&"unmotivated" : "Faible motivation : gains d'intelligence -50%",
-	&"Has a bike" : "Vélo (300€)",
-	&"Has a car" : "Voiture(2000€)"
+	&"resilient" : "Endurante : possibilité d'aller au deuxième cours après une nuit blanche",
+	&"delicate" : "pass all day",
+	&"run-down" : "Toutes vos caractéristiques sont réduites de 1"
 }
 
 @export var roles: Array[PlayerRole] = []
@@ -29,12 +29,17 @@ const EFFECT_TEXT: Dictionary[StringName, String] = {
 var draft : CharacterDraft
 var player : Player
 var stat_row : Array[StatRow] = []
+var _notif_tween : Tween
+var _prev_buff : Array[StringName] = []
+var _prev_deBuff : Array[StringName] = []
 
 @onready var role_selector: OptionButton = $Margin/Content/RoleSelector
 @onready var points_label : Label = $Margin/Content/Summary/Points
 @onready var money_label : Label = $Margin/Content/Summary/Money
-@onready var portrait : TextureRect = $Margin/Content/Portrait
+@onready var portrait : TextureRect = $Margin/Content/Header/Portrait
 @onready var default_portrait : Texture2D = portrait.texture
+@onready var notif_window : PanelContainer = $Margin/Content/Header/RightSpace/NotifWindow
+@onready var notif : RichTextLabel = $Margin/Content/Header/RightSpace/NotifWindow/Notification
 @onready var role_label : Label = $Margin/Content/Role
 @onready var effects_label : Label = $Margin/Content/Effects
 @onready var confirm_button : Button = $Margin/Content/Confirm
@@ -77,6 +82,8 @@ func _set_details_visible(show_details : bool)-> void:
 	$Margin/Content/StatsScroll.visible = show_details
 	effects_label.visible = show_details
 	confirm_button.visible = show_details
+	if not show_details:
+		_reset_notif()
 		
 func _on_role_selected(index : int)->void:
 	if index <= 0 or index > roles.size():
@@ -90,6 +97,11 @@ func _on_role_selected(index : int)->void:
 	
 	draft = CharacterDraft.new(roles[index - 1])
 	draft.changed.connect(_refresh_ui)
+	
+	_reset_notif()
+	
+	_prev_buff = draft.get_buffs().duplicate()
+	_prev_deBuff = draft.get_debuffs().duplicate()
 	
 	_refresh_ui()
 	_set_details_visible(true)
@@ -131,6 +143,57 @@ func _on_confirm_pressed()->void:
 		if scene_err != OK:
 			push_error("Unable to open scene: %s" % error_string(scene_err))
 			
+func _reset_notif()->void:
+	if _notif_tween != null:
+		if _notif_tween.is_valid():
+			_notif_tween.kill()
+		_notif_tween = null
+	
+	notif_window.hide()
+	notif_window.modulate.a=1.0
+	notif.clear()
+	
+func _add_notif(message : String, color: StringName = &"")->void:
+	_reset_notif()
+	
+	notif.remove_theme_color_override("default_color")
+	notif.theme_type_variation = color
+	notif.text = message
+	
+	notif_window.show()
+	_notif_tween = create_tween()
+	
+	for i in range(2):
+		_notif_tween.tween_property(notif_window, "modulate:a", 0.35, 0.15)
+		_notif_tween.tween_property(notif_window, "modulate:a", 1.0, 0.15)
+		
+	_notif_tween.tween_interval(5.4)
+	_notif_tween.tween_property(notif_window, "modulate:a", 0.0, 1.0)
+	_notif_tween.tween_callback(notif_window.hide)
+	
+func _update_notifs()->void:
+	var buffs := draft.get_buffs()
+	var debuffs := draft.get_debuffs()
+	
+	for eff_id in buffs:
+		if not _prev_buff.has(eff_id):
+			_add_notif("Nouveau buff : %s" %EFFECT_TEXT.get(eff_id, str(eff_id)), &"NotificationGood")
+			
+	for eff_id in _prev_buff:
+		if not buffs.has(eff_id):
+			_add_notif("Buff perdu : %s" %EFFECT_TEXT.get(eff_id, str(eff_id)), &"NotificationBad")
+			
+	for eff_id in debuffs:
+		if not _prev_deBuff.has(eff_id):
+			_add_notif("Nouveau debuff : %s" %EFFECT_TEXT.get(eff_id, str(eff_id)), &"NotificationBad")
+			
+	for eff_id in _prev_deBuff:
+		if not debuffs.has(eff_id):
+			_add_notif("Debuff supprimé : %s" %EFFECT_TEXT.get(eff_id), &"NotificationGood")
+			
+	_prev_buff = buffs.duplicate()
+	_prev_deBuff = debuffs.duplicate()
+	
 func _refresh_ui()->void:
 	var role: PlayerRole = draft.get_role()
 	
@@ -171,3 +234,5 @@ func _refresh_ui()->void:
 		effects_label.text = "Aucune effet actif"
 	else:
 		effects_label.text = "\n".join(lines)
+		
+	_update_notifs()

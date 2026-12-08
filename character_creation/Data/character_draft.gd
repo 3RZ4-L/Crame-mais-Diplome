@@ -8,7 +8,6 @@ const MAX_STAT : int = 10
 const STAT_IDS : Array[StringName] = [
 	&"mental_health",
 	&"intelligence",
-	&"mobility",
 	&"endurance",
 	&"discipline",
 	&"motivation"
@@ -35,7 +34,6 @@ func _init(selected_role: PlayerRole)-> void:
 	_base_stats = {
 		&"mental_health" : selected_role.base_mental_health,
 		&"intelligence" : selected_role.base_intelligence,
-		&"mobility" : selected_role.base_mobility,
 		&"endurance" : selected_role.base_endurance,
 		&"discipline" : selected_role.base_discipline,
 		&"motivation" : selected_role.base_motivation
@@ -65,12 +63,7 @@ func get_available_points() -> int:
 		spent += bonus
 	return _starting_points - spent
 	
-func get_remaining_money()->int:
-	match get_transport_buff():
-		&"Has a car":
-			return _starting_money - 2000
-		&"Has a bike":
-			return _starting_money - 300
+func get_remaining_money() ->int:
 	return _starting_money
 	
 func is_complete()->bool:
@@ -108,9 +101,8 @@ func get_buffs()-> Array[StringName]:
 	if get_stat(&"motivation") > 7:
 		conditional.append(&"motivated")
 		
-	var transport := get_transport_buff()
-	if transport != &"":
-		conditional.append(transport)
+	if get_stat(&"endurance") > 7:
+		conditional.append(&"resilient")
 		
 	return _merge_effects(_role_buffs, conditional)
 	
@@ -123,16 +115,14 @@ func get_debuffs()->Array[StringName]:
 	if get_stat(&"motivation") < 4:
 		conditioanl.append(&"unmotivated")
 		
+	if get_stat(&"endurance") < 4:
+		conditioanl.append(&"delicate")
+		
+	if get_stat(&"mental_health") < 3:
+		conditioanl.append(&"run-down")
+		
 	return _merge_effects(_role_debuffs, conditioanl)
 	
-func get_transport_buff()->StringName:
-	var mobility := get_stat(&"mobility")
-	
-	if mobility == 10 and _starting_money >= 2000:
-		return &"Has a car"
-	elif mobility >= 8 and _starting_money >= 300:
-		return &"Has a bike"
-	return &""
 	
 func _merge_effects(
 	inherited: Array[StringName],
