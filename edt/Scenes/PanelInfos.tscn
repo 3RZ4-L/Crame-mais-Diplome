@@ -71,12 +71,3 @@ theme_override_font_sizes/font_size = 16
 text = "Santé mentale: "
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="InfosPopup" parent="." unique_id=1825502183 instance=ExtResource("4_ocyo1")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 72.0
-offset_top = 8.0
-offset_right = 271.0
-offset_bottom = 261.0

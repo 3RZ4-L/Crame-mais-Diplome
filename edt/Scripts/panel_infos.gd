@@ -1,7 +1,8 @@
 extends Panel
 
 @onready var _portrait: TextureRect = %Portrait
-@onready var _popup: Panel = %InfosPopup
+@onready var _popup: Panel = get_node("/root/InterfaceEDT/InfosPerso") 
+
 
 func _ready() -> void:
 	_portrait.mouse_entered.connect(func(): _popup.visible = true)

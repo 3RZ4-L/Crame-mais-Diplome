@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_grille"]
 [ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_cartes"]
 [ext_resource type="PackedScene" uid="uid://disxvaf18q23l" path="res://edt/Scenes/PanelInfos.tscn" id="3_infos"]
+[ext_resource type="PackedScene" uid="uid://b1yrttig6acfb" path="res://edt/Scenes/InfosPerso.tscn" id="5_infosperso"]
 
 [sub_resource type="StyleBoxFlat" id="Style_normal"]
 bg_color = Color(0.85, 0.89, 0.97, 1)
@@ -75,6 +76,15 @@ theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
+
+
+[node name="InfosPerso" parent="." instance=ExtResource("5_infosperso")]
+visible = false
+layout_mode = 0
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 271.0
+offset_bottom = 301.0
 
 [node name="Colonne" type="VBoxContainer" parent="Marges" unique_id=1013936235]
 layout_mode = 2
