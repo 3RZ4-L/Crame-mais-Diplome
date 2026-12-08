@@ -40,18 +40,6 @@ theme_override_constants/margin_bottom = 32
 [node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1232478022]
 layout_mode = 2
 
-[node name="TopBar" type="HBoxContainer" parent="Margin/Layout" unique_id=946546713]
-layout_mode = 2
-
-[node name="Spacer" type="Control" parent="Margin/Layout/TopBar" unique_id=131837443]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="SoundButton" type="Button" parent="Margin/Layout/TopBar" unique_id=1501424436]
-custom_minimum_size = Vector2(200, 48)
-layout_mode = 2
-text = "Son : activé"
-
 [node name="Center" type="CenterContainer" parent="Margin/Layout" unique_id=952401701]
 layout_mode = 2
 size_flags_vertical = 3
@@ -101,11 +89,19 @@ offset_right = 130.0
 offset_bottom = 52.0
 theme = ExtResource("1_3shxk")
 
-[node name="VolumeLabel" type="Label" parent="Margin/SettingsDialog/SettingsContent" unique_id=589290504]
+[node name="MusicOnOff" type="CheckBox" parent="Margin/SettingsDialog/SettingsContent" unique_id=1152351454]
 layout_mode = 2
-text = "Volume général"
+text = "Musique"
 
-[node name="VolumeSlider" type="HSlider" parent="Margin/SettingsDialog/SettingsContent" unique_id=527717699]
+[node name="MusicVolume" type="HSlider" parent="Margin/SettingsDialog/SettingsContent" unique_id=527717699]
+layout_mode = 2
+value = 100.0
+
+[node name="SFXOnOff" type="CheckBox" parent="Margin/SettingsDialog/SettingsContent" unique_id=1055253691]
+layout_mode = 2
+text = "Effets sonores"
+
+[node name="SFXVolume" type="HSlider" parent="Margin/SettingsDialog/SettingsContent" unique_id=453243918]
 layout_mode = 2
 value = 100.0
 
@@ -113,3 +109,4 @@ value = 100.0
 stream = ExtResource("2_d3a7t")
 volume_db = -10.0
 autoplay = true
+bus = &"Music"
