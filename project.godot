@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SoundFX="*uid://ewe7rph62jyg"
+MusicPlayer="*uid://cqrwk3q0pnxb3"
 
 [display]
 

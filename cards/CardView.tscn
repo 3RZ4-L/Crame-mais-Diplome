@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://1dg8lq71rxm3"]
+
+[ext_resource type="Script" uid="uid://diowltxew52yr" path="res://cards/card_view.gd" id="1_c5og8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.65098, 0.792157, 0.92549, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.54902, 0.709804, 0.87451, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.74902, 0.85098, 0.94902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CardView" type="PanelContainer" unique_id=789625048]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_normal")
+script = ExtResource("1_c5og8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=733440305]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=211731520]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Titre"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Description" type="Label" parent="VBoxContainer" unique_id=1542758893]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "DESC"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effects" type="Label" parent="VBoxContainer" unique_id=1482655828]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "EFFETS"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1368796991]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3331953, 0.436946, 0.5286452, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+flat = true

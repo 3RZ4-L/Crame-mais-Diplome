@@ -2,7 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="1_3shxk"]
 [ext_resource type="Script" uid="uid://bkmj4gqhtnnwo" path="res://main_menu/main_menu.gd" id="1_oa53l"]
-[ext_resource type="AudioStream" uid="uid://cuva0lvc0pxja" path="res://audio/main_menu_music.mp3" id="2_d3a7t"]
+[ext_resource type="PackedScene" uid="uid://ot6omeu17j50" path="res://character_creation/UI/character_creation.tscn" id="3_3f7m4"]
+[ext_resource type="AudioStream" uid="uid://dwn2sistx57nk" path="res://audio/soundFX/ui_click.mp3" id="4_6tl50"]
 
 [node name="MainMenu" type="Control" unique_id=4749719]
 layout_mode = 3
@@ -13,6 +14,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_3shxk")
 script = ExtResource("1_oa53l")
+next_scene = ExtResource("3_3f7m4")
+settings_sound = ExtResource("4_6tl50")
 
 [node name="BackGround" type="Panel" parent="." unique_id=1418522412]
 layout_mode = 1
@@ -104,9 +107,3 @@ text = "Effets sonores"
 [node name="SFXVolume" type="HSlider" parent="Margin/SettingsDialog/SettingsContent" unique_id=453243918]
 layout_mode = 2
 value = 100.0
-
-[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=173505906]
-stream = ExtResource("2_d3a7t")
-volume_db = -10.0
-autoplay = true
-bus = &"Music"

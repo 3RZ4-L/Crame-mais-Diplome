@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cqrwk3q0pnxb3"]
+
+[ext_resource type="AudioStream" uid="uid://cuva0lvc0pxja" path="res://audio/main_menu_music.mp3" id="1_0uqv8"]
+
+[node name="MenuMusic" type="AudioStreamPlayer" unique_id=107601552]
+stream = ExtResource("1_0uqv8")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
