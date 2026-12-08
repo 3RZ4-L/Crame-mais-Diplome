@@ -122,7 +122,6 @@ func _make_test_player() -> Player:
 	var stats: Dictionary[StringName, int] = {
 		&"mental_health": role.base_mental_health,
 		&"intelligence": role.base_intelligence,
-		&"mobility": role.base_mobility,
 		&"endurance": role.base_endurance,
 		&"discipline": role.base_discipline,
 		&"motivation": role.base_motivation
@@ -179,8 +178,8 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 	joueur_modifie.emit(player)
 
 func _print_stats(label: String) -> void:
-	print("[%s] santé mentale=%d | intelligence=%d | mobilité=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
-		label, player.mental_health, player.intelligence, player.mobility,
+	print("[%s] santé mentale=%d | intelligence=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
+		label, player.mental_health, player.intelligence,
 		player.endurance, player.discipline, player.motivation, player.money
 	])
 
