@@ -204,5 +204,3 @@ func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
 		description.text = card.format_placement()
 	if effets != null:
 		effets.add_theme_font_size_override("font_size", 10)
-
-

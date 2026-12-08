@@ -198,11 +198,13 @@ func _planifier_sieste() -> void:
 	if debut == -1:
 		card_panel.afficher_message("Pas de sieste : ta matinée de demain est déjà prise.")
 		return
-	sans_cours.append({"debut": debut, "duree": sieste.duration_hours, "nom": sieste.title, "type": 1, "action": sieste})
+	var entree_sieste := {"debut": debut, "duree": sieste.duration_hours, "nom": sieste.title, "type": 1, "action": sieste}
+	sans_cours.append(entree_sieste)
 	semaine[lendemain] = sans_cours
 	remplir_jour(lendemain, sans_cours)
-	card_panel.valider_placement(sieste)
-	card_panel.afficher_message("Demain matin, tu récupères en dormant.")
+	# On memorise les effets reellement appliques, pour pouvoir les annuler si la carte est retiree
+	entree_sieste["appliques"] = card_panel.valider_placement(sieste)
+	card_panel.afficher_message("Nuit blanche : demain matin, tu sèches les cours.")
 
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
 func _on_semaine_changee(numero: int) -> void:
@@ -281,7 +283,14 @@ func _retirer_sieste_liee(semaine: Dictionary, jour: int, entree_origine: Dictio
 		var a: ActionCard = e.get("action")
 		if a and a.id == &"sieste":
 			cours_lendemain.remove_at(i)
+			_remettre_cours_du_matin(cours_lendemain, jour_sieste, a.end_limit)
 			remplir_jour(jour_sieste, cours_lendemain)
 			card_panel.retirer_carte(a, e.get("appliques", {}))
 			return true
 	return false
+
+## Remet les cours du matin que la sieste avait remplaces (copies depuis le modele de depart)
+func _remettre_cours_du_matin(cours: Array, jour: int, limite: int) -> void:
+	for c in _modele.get(jour, []):
+		if c["debut"] < limite:
+			cours.append(c.duplicate())
