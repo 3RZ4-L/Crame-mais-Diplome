@@ -38,12 +38,8 @@ var semaine1: Dictionary = {
 		{"debut": 12, "duree": 4, "nom": "P12 - TP\nRichard Véronique\n205", "type": 0},
 		{"debut": 16, "duree": 4, "nom": "L12 - TP\nWesterduin Nicole\n008", "type": 0},
 	],
-	5: [
-		{"debut": 9,  "duree": 3, "nom": "\n", "type": 0},
-	],
-	6: [
-		{"debut": 9,  "duree": 3, "nom": "\n", "type": 0},
-	],
+	5: [],
+	6: [],
 }
 
 @export var emploie_du_temps: Dictionary = {
