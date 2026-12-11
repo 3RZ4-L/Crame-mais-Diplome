@@ -32,7 +32,7 @@ func _on_start_pressed()->void:
 	if error != OK:
 		push_error("Unable to open the next scene : %s" %error)
 	
-	start_button.disbled = true;
+	start_button.disabled = true;
 	settings_button.disabled = true;
 	exit_button.disabled = true;
 	SoundFX.play_effect(settings_sound)

@@ -6,22 +6,23 @@
 
 [sub_resource type="Resource" id="Resource_yrqnd"]
 script = ExtResource("2_wkc8c")
-id = &"etudiant_natif"
-display_name = "Étudiant natif"
-base_mental_health = 8
-base_intelligence = 5
+id = &"etudiant_etranger"
+display_name = "Étudiant etranger"
+base_mental_health = 6
+base_intelligence = 8
 base_endurance = 5
 base_discipline = 5
-base_motivation = 5
-base_money = 2000
+base_motivation = 8
+base_money = 300
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
 
 [resource]
 script = ExtResource("3_qtx8y")
 role = SubResource("Resource_yrqnd")
-mental_health = 8
-intelligence = 5
+mental_health = 6
+intelligence = 8
 endurance = 5
 discipline = 5
-motivation = 5
-money = 2000
+motivation = 8
+money = 300
+buffs = Array[StringName]([&"motivated"])

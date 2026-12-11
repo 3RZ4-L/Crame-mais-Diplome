@@ -94,7 +94,7 @@ func _on_role_selected(index : int)->void:
 			return
 	
 		draft.changed.disconnect(_refresh_ui)
-	
+	SoundFX.play_effect()
 	draft = CharacterDraft.new(roles[index - 1])
 	draft.changed.connect(_refresh_ui)
 	
@@ -134,6 +134,7 @@ func _on_confirm_pressed()->void:
 		confirm_button.disabled = false;
 		return
 	
+	SoundFX.play_effect()
 	confirm_button.disabled = true
 	character_created.emit()
 	
