@@ -2,15 +2,20 @@
 
 [ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Data/action_card.gd" id="1_3kdnt"]
 [ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="1_b4xpo"]
+[ext_resource type="Texture2D" uid="uid://dlhhpjarjerqm" path="res://Design/portraits/etudiant_resident.png" id="2_7m5bk"]
 
 [resource]
 script = ExtResource("1_b4xpo")
 id = &"etudiant_resident"
 display_name = "Étudiant résident"
-base_mental_health = 7
-base_intelligence = 7
+description = "À la résidence U, il révise à voix haute pendant que ses pâtes cuisent. À force, même son voisin connaît le premier chapitre. Pour le partiel, il se sent prêt. Pour la vaisselle, un peu moins.
+
+Il démarre avec une santé mentale plutôt bonne. Pour le reste, ses stats pourraient être meilleures."
+portrait = ExtResource("2_7m5bk")
+base_mental_health = 6
+base_intelligence = 4
 base_endurance = 5
-base_discipline = 6
-base_motivation = 8
+base_discipline = 4
+base_motivation = 4
 base_money = 300
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
