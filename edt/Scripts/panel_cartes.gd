@@ -102,6 +102,26 @@ func _on_valider_semaine() -> void:
 		print("=== Semaine %d ===" % semaine)
 		semaine_changee.emit(semaine)
 		_print_stats("Début semaine %d" % semaine)
+		
+		player.money -= 100
+		if player.money <= 0:
+			var card_path: String
+			if player.role.id == "Étudiant etranger":
+				card_path = "res://cards/Data/job_weekday.tres"
+			else:
+				card_path = "res://cards/Data/job_weekend.tres"
+			var card: ActionCard = load(card_path)
+			if !card.is_mandatory:
+				card.is_mandatory = true
+			player.mental_health -= 2
+		else:
+			var card_weekday: ActionCard = load("res://cards/Data/job_weekday.tres")
+			var card_weekend: ActionCard = load("res://cards/Data/job_weekend.tres")
+			if card_weekday.is_mandatory || card_weekend.is_mandatory:
+				player.mental_health += 2
+				card_weekday.is_mandatory = false
+				card_weekend.is_mandatory = false
+				
 		joueur_modifie.emit(player)
 
 ## Game over immédiat si la santé mentale tombe à 0
