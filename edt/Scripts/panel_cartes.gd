@@ -5,7 +5,7 @@ signal placer(card: ActionCard)
 signal semaine_changee(semaine: int)
 signal joueur_modifie(joueur: Player)
 
-const CARD_PATHS: Array[String] = [
+var CARD_PATHS: Array[String] = [
 	"res://cards/Data/menage.tres",
 	"res://cards/Data/nuit_blanche.tres",
 	"res://cards/Data/prefecture.tres",
@@ -17,6 +17,12 @@ const CARD_PATHS: Array[String] = [
 	"res://cards/Data/job_weekday.tres",
 	"res://cards/Data/job_weekend.tres",
 	"res://cards/Data/repas.tres",
+]
+
+var _cartes_cheres_actives: bool = true
+const CARTES_CHERES: Array[String] = [
+	"res://cards/Data/repas.tres",
+	"res://cards/Data/amis.tres",
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
@@ -80,16 +86,23 @@ func _charger_joueur() -> Player:
 
 ## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
 func _maj_bouton_semaine() -> void:
+	if manager == null:
+		return
 	var semaine: int = manager.get_current_week()
+	if manager.is_last_week():
+		if manager.can_advance_week():
+			_bouton_semaine.text = "Passer les examens"
+			_bouton_semaine.disabled = false
+		else:
+			_bouton_semaine.text = "Cartes obligatoires à placer"
+			_bouton_semaine.disabled = true
+		return
 	if not manager.can_advance_week():
 		_bouton_semaine.text = "Cartes obligatoires à placer"
 		_bouton_semaine.disabled = true
-	elif manager.is_last_week():
-		_bouton_semaine.text = "Passer les examens"
-		_bouton_semaine.disabled = false
-	else:
-		_bouton_semaine.text = "Valider la semaine %d / %d" % [semaine, CardManager.MAX_WEEK]
-		_bouton_semaine.disabled = false
+		return
+	_bouton_semaine.text = "Valider la semaine %d / %d" % [semaine, CardManager.MAX_WEEK]
+	_bouton_semaine.disabled = false
 
 func _on_valider_semaine() -> void:
 	if _partie_finie:
@@ -97,32 +110,41 @@ func _on_valider_semaine() -> void:
 	if manager.is_last_week():
 		_terminer_partie()
 		return
-	if manager.advance_week():
-		var semaine: int = manager.get_current_week()
-		print("=== Semaine %d ===" % semaine)
-		semaine_changee.emit(semaine)
-		_print_stats("Début semaine %d" % semaine)
-		
-		player.money -= 100
-		if player.money <= 0:
-			var card_path: String
-			if player.role.id == "Étudiant etranger":
-				card_path = "res://cards/Data/job_weekday.tres"
-			else:
-				card_path = "res://cards/Data/job_weekend.tres"
-			var card: ActionCard = load(card_path)
-			if !card.is_mandatory:
-				card.is_mandatory = true
+
+	if not manager.advance_week():
+		afficher_message("Place d'abord les cartes obligatoires.")
+		return
+
+	var semaine: int = manager.get_current_week()
+	print("=== Semaine %d ===" % semaine)
+	semaine_changee.emit(semaine)
+	_print_stats("Début semaine %d" % semaine)
+
+	player.money -= 100
+	var card_weekday: ActionCard = load("res://cards/Data/job_weekday.tres")
+	var card_weekend: ActionCard = load("res://cards/Data/job_weekend.tres")
+	if player.money <= 0:
+		var card: ActionCard = card_weekday if player.role.id == "Étudiant etranger" else card_weekend
+		if not card.is_mandatory:
+			card.is_mandatory = true
+			_effet_precartie(true)
 			player.mental_health -= 2
-		else:
-			var card_weekday: ActionCard = load("res://cards/Data/job_weekday.tres")
-			var card_weekend: ActionCard = load("res://cards/Data/job_weekend.tres")
-			if card_weekday.is_mandatory || card_weekend.is_mandatory:
-				player.mental_health += 2
-				card_weekday.is_mandatory = false
-				card_weekend.is_mandatory = false
-				
-		joueur_modifie.emit(player)
+	else:
+		if card_weekday.is_mandatory or card_weekend.is_mandatory:
+			card_weekday.is_mandatory = false
+			card_weekend.is_mandatory = false
+			_effet_precartie(false)
+			player.mental_health += 2
+
+	joueur_modifie.emit(player)
+	_maj_bouton_semaine()
+
+## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
+func _effet_precartie(suppression: bool) -> void:
+	_cartes_cheres_actives = not suppression
+	manager.set_cartes_cheres_actives(_cartes_cheres_actives)
+	_populate()
+	_maj_bouton_semaine()
 
 ## Game over immédiat si la santé mentale tombe à 0
 func _verifier_game_over() -> void:
@@ -160,6 +182,8 @@ func _populate() -> void:
 		child.queue_free()
 
 	for card in manager.get_available_cards():
+		if not _cartes_cheres_actives and card.resource_path in CARTES_CHERES:
+			continue
 		var view: CardView = card_view_scene.instantiate()
 		_cards.add_child(view)
 		view.setup(card)
@@ -204,10 +228,13 @@ func _print_stats(label: String) -> void:
 	])
 
 ## Affiche un message pendant 4 secondes
+var _message_generation: int = 0
 func afficher_message(texte: String) -> void:
+	_message_generation += 1
+	var ma_generation := _message_generation
 	_label_message.text = texte
 	await get_tree().create_timer(4.0).timeout
-	if is_instance_valid(_label_message) and _label_message.text == texte:
+	if is_instance_valid(_label_message) and _message_generation == ma_generation:
 		_label_message.text = ""
 
 ## Affiche sur la carte son horaire, sa durée, le nombre de placements restants (polices plus lisibles)

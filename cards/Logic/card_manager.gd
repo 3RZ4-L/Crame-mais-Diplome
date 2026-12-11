@@ -12,6 +12,12 @@ var _current_week: int = 1
 var _current_profile: StringName = &""
 var effets_derniere_carte: Dictionary = {}  # effets réellement appliqués par le dernier place_card
 
+const CARTES_CHERES: Array[String] = [
+	"res://cards/Data/repas.tres",
+	"res://cards/Data/amis.tres",
+]
+var _cartes_cheres_actives: bool = true
+
 func _init(cards: Array[ActionCard]) -> void:
 	_all_cards = cards
 
@@ -26,9 +32,26 @@ func start_game(profile: StringName) -> void:
 func get_remaining(card: ActionCard) -> int:
 	return card.max_per_week - int(_placed_counts.get(card.id, 0))
 
+func set_cartes_cheres_actives(actif: bool) -> void:
+	_cartes_cheres_actives = actif
+	availability_changed.emit()
+
 func get_available_cards() -> Array[ActionCard]:
 	var result: Array[ActionCard] = []
+	# Si une carte job est obligatoire, on masque l'autre
+	var weekday_mandatory := false
+	var weekend_mandatory := false
+	for c in _all_cards:
+		if c.resource_path == "res://cards/Data/job_weekday.tres":
+			weekday_mandatory = c.is_mandatory
+		elif c.resource_path == "res://cards/Data/job_weekend.tres":
+			weekend_mandatory = c.is_mandatory
+
 	for card in _all_cards:
+		if card.resource_path == "res://cards/Data/job_weekday.tres" and weekend_mandatory:
+			continue
+		if card.resource_path == "res://cards/Data/job_weekend.tres" and weekday_mandatory:
+			continue
 		if _matches_week_and_profile(card) and get_remaining(card) > 0:
 			result.append(card)
 	return result
@@ -87,3 +110,5 @@ func _matches_week_and_profile(card: ActionCard) -> bool:
 		week_ok = _current_week == card.first_week
 	var profile_ok: bool = card.profile == &"" or card.profile == _current_profile
 	return week_ok and profile_ok
+	
+	
