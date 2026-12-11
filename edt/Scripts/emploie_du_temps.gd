@@ -6,11 +6,6 @@ const SIESTE_PATH := "res://cards/Data/sieste.tres"
 const JOURS := 7
 
 # Couleurs de la grille (crème et or, comme le thème commun)
-const COULEUR_FOND := Color("fbf7ec")
-const COULEUR_ENTETE := Color("f4ecd3")
-const COULEUR_COLONNE := Color("f3ecd8")
-const COULEUR_LIGNE := Color(0.72, 0.58, 0.15, 0.25)
-const COULEUR_TEXTE := Color("1f2a44")
 const NOMS_JOURS: Array[String] = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
 
 @onready var card_panel: PanelCartes = %Panel
@@ -40,30 +35,12 @@ func _ready() -> void:
 	for colonne_jour in _jours.get_children():
 		_entetes.append(colonne_jour.get_node("Entete") as Label)
 		_colonnes.append(colonne_jour.get_node("Colonne") as Panel)
-	_appliquer_couleurs()
 	_btn_prev.pressed.connect(_on_prev)
 	_btn_next.pressed.connect(_on_next)
 	card_panel.placer.connect(ajouter_carte)
 	card_panel.semaine_changee.connect(_on_semaine_changee)
 	_colonnes[0].resized.connect(_mettre_en_page)
 	_mettre_en_page.call_deferred()
-
-## Couleurs du thème commun sur les éléments de la scène
-func _appliquer_couleurs() -> void:
-	_fond.color = COULEUR_FOND
-	for heure in _heures.get_children():
-		heure.add_theme_color_override("font_color", COULEUR_TEXTE)
-	var style_ligne := StyleBoxFlat.new()
-	style_ligne.draw_center = false
-	style_ligne.border_width_top = 1
-	style_ligne.border_color = COULEUR_LIGNE
-	for ligne in _lignes.get_children():
-		ligne.add_theme_stylebox_override("panel", style_ligne)
-	for j in JOURS:
-		_entetes[j].add_theme_stylebox_override("normal", _style_plein(COULEUR_ENTETE, Color(0, 0, 0, 0), 4, 0))
-		_entetes[j].add_theme_color_override("font_color", COULEUR_TEXTE)
-		_colonnes[j].add_theme_stylebox_override("panel", _style_plein(COULEUR_COLONNE, Color(0, 0, 0, 0), 4, 0))
-	_label_jour.add_theme_color_override("font_color", COULEUR_TEXTE)
 
 ## Les colonnes sont placées par la scène : on en déduit la taille d'un créneau pour poser les cellules
 func _mettre_en_page() -> void:

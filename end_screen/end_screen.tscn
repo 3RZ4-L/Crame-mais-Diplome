@@ -1,49 +1,59 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://spuoxoxcynmd"]
 
-[ext_resource type="Theme" path="res://Design/themes/theme_commun.tres" id="9_theme"]
+[ext_resource type="Script" uid="uid://b88tnst55a1vw" path="res://end_screen/end_screen.gd" id="1_end"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="9_theme"]
 
-[ext_resource type="Script" path="res://end_screen/end_screen.gd" id="1_end"]
-
-[node name="EndScreen" type="Control"]
-theme = ExtResource("9_theme")
+[node name="EndScreen" type="Control" unique_id=1810865177]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_theme")
 script = ExtResource("1_end")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="Panel" parent="." unique_id=643178322]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.09019608, 0.1254902, 0.18039216, 1)
+mouse_filter = 2
+theme = ExtResource("9_theme")
+theme_type_variation = &"ScreenBackground"
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1079801843]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
 
-[node name="Content" type="VBoxContainer" parent="Center"]
+[node name="Center" type="CenterContainer" parent="Margin" unique_id=607875463]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Center" unique_id=511757165]
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Titre" type="Label" parent="Center/Content"]
+[node name="Titre" type="Label" parent="Margin/Center/Content" unique_id=1547505343]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("9_theme")
+theme_type_variation = &"TitleLabel"
 theme_override_font_sizes/font_size = 40
 text = "Fin de partie"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="Center/Content"]
+[node name="Message" type="Label" parent="Margin/Center/Content" unique_id=305412729]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -51,22 +61,23 @@ text = "Message"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Score" type="Label" parent="Center/Content"]
+[node name="Score" type="Label" parent="Margin/Center/Content" unique_id=898245933]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Score : 0"
 horizontal_alignment = 1
 
-[node name="Stats" type="Label" parent="Center/Content"]
+[node name="Stats" type="Label" parent="Margin/Center/Content" unique_id=560188111]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Stats"
 horizontal_alignment = 1
 
-[node name="BoutonRejouer" type="Button" parent="Center/Content"]
+[node name="BoutonRejouer" type="Button" parent="Margin/Center/Content" unique_id=720445128]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
+theme = ExtResource("9_theme")
 text = "Rejouer"

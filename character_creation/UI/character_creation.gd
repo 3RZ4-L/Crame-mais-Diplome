@@ -24,7 +24,6 @@ const EFFECT_TEXT: Dictionary[StringName, String] = {
 
 @export var roles: Array[PlayerRole] = []
 
-@export var next_scene: PackedScene
 
 var draft : CharacterDraft
 var player : Player
@@ -137,12 +136,7 @@ func _on_confirm_pressed()->void:
 	SoundFX.play_effect()
 	confirm_button.disabled = true
 	character_created.emit()
-	
-	if next_scene != null:
-		var scene_err := get_tree().change_scene_to_packed(next_scene)
-		
-		if scene_err != OK:
-			push_error("Unable to open scene: %s" % error_string(scene_err))
+	get_tree().change_scene_to_file("res://edt/Scenes/InterfaceEDT.tscn")
 			
 func _reset_notif()->void:
 	if _notif_tween != null:
