@@ -29,4 +29,5 @@ func _ready() -> void:
 	_bouton_rejouer.pressed.connect(_on_rejouer)
 
 func _on_rejouer() -> void:
+	SoundFX.play_effect()
 	get_tree().change_scene_to_file(GAME_SCENE)

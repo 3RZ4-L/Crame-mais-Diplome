@@ -216,9 +216,11 @@ func _copier_sans_cartes(source: Dictionary) -> Dictionary:
 	return copie
 
 func _on_prev() -> void:
+	SoundFX.play_effect()
 	afficher_jour(jour_actif - 1)
 
 func _on_next() -> void:
+	SoundFX.play_effect()
 	afficher_jour(jour_actif + 1)
 
 ## Fond plein avec coins arrondis et liseré optionnel
@@ -234,6 +236,7 @@ func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> St
 ## Clic sur une carte posée dans la grille : on la retire (effets annulés, carte de nouveau disponible)
 func _on_clic_carte(jour: int, entree: Dictionary) -> void:
 	var action: ActionCard = entree["action"]
+	SoundFX.play_effect()
 	
 	if action.id == &"sieste":
 		card_panel.afficher_message("La sieste est automatique : elle ne peut pas être retirée.")

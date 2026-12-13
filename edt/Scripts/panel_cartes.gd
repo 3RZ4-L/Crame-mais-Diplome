@@ -111,6 +111,7 @@ func _maj_bouton_semaine() -> void:
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
+	SoundFX.play_effect()
 	if manager.is_last_week():
 		_terminer_partie()
 		return
