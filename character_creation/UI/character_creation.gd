@@ -36,6 +36,7 @@ var _prev_deBuff : Array[StringName] = []
 @onready var points_label : Label = $Margin/Content/Summary/Points
 @onready var money_label : Label = $Margin/Content/Summary/Money
 @onready var portrait : TextureRect = $Margin/Content/Header/Portrait
+@onready var description_label : Label=$Margin/Content/Header/LeftSpace/Description
 @onready var default_portrait : Texture2D = portrait.texture
 @onready var notif_window : PanelContainer = $Margin/Content/Header/RightSpace/NotifWindow
 @onready var notif : RichTextLabel = $Margin/Content/Header/RightSpace/NotifWindow/Notification
@@ -81,6 +82,8 @@ func _set_details_visible(show_details : bool)-> void:
 	$Margin/Content/StatsScroll.visible = show_details
 	effects_label.visible = show_details
 	confirm_button.visible = show_details
+	portrait.visible = show_details
+	description_label.visible = show_details
 	if not show_details:
 		_reset_notif()
 		
@@ -191,6 +194,8 @@ func _update_notifs()->void:
 	
 func _refresh_ui()->void:
 	var role: PlayerRole = draft.get_role()
+	
+	description_label.text = role.description
 	
 	role_label.text = "Classe choisie : %s"%role.display_name
 	portrait.texture = (role.portrait if role.portrait != null else default_portrait)
