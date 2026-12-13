@@ -34,7 +34,7 @@ var _prev_buff : Array[StringName] = []
 var _prev_deBuff : Array[StringName] = []
 
 @onready var role_selector: OptionButton = $Margin/Content/RoleSelector
-@onready var points_label : Label = $Margin/Content/Summary/Points
+@onready var points_label : PointsCounter = $Margin/Content/Summary/Points
 @onready var money_label : Label = $Margin/Content/Summary/Money
 @onready var portrait : TextureRect = $Margin/Content/Header/Portrait
 @onready var description_label : Label=$Margin/Content/Header/LeftSpace/Description
@@ -209,8 +209,10 @@ func _refresh_ui()->void:
 	if draft.is_complete():
 		points_label.text = "Personnage créé"
 	else:
-		points_label.text = "Vous avez : %d choix à faire"%draft.get_available_points()
-		
+		points_label.show_points(
+			draft.get_available_points(),
+			role.starting_points
+		)
 	money_label.text = "Argent : %d €" %draft.get_remaining_money()
 		
 	role_selector.disabled = draft.is_complete()

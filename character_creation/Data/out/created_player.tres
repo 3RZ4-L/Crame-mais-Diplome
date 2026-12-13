@@ -1,14 +1,19 @@
 [gd_resource type="Resource" script_class="Player" format=3]
 
-[ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_u7rar"]
-[ext_resource type="Script" path="res://character_creation/Data/player_role.gd" id="2_wkc8c"]
-[ext_resource type="Script" path="res://character_creation/Data/player.gd" id="3_qtx8y"]
+[ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_wkc8c"]
+[ext_resource type="Texture2D" path="res://Design/portraits/etudiant_etranger.png" id="2_qtx8y"]
+[ext_resource type="Script" path="res://character_creation/Data/player_role.gd" id="3_yrqnd"]
+[ext_resource type="Script" path="res://character_creation/Data/player.gd" id="4_exjxm"]
 
-[sub_resource type="Resource" id="Resource_yrqnd"]
-script = ExtResource("2_wkc8c")
+[sub_resource type="Resource" id="Resource_t0304"]
+script = ExtResource("3_yrqnd")
 id = &"etudiant_etranger"
 display_name = "Étudiant etranger"
-base_mental_health = 6
+description = "Avant même de poser sa valise en France, il avait déjà lu le premier chapitre du cours. Son premier défi à la fac ? Trouver l’amphi 2. Il vient de passer deux fois devant.
+
+Il démarre avec une intelligence et une motivation élevées. Son endurance et sa discipline sont dans la moyenne."
+portrait = ExtResource("2_qtx8y")
+base_mental_health = 5
 base_intelligence = 8
 base_endurance = 5
 base_discipline = 5
@@ -17,12 +22,12 @@ base_money = 300
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
 
 [resource]
-script = ExtResource("3_qtx8y")
-role = SubResource("Resource_yrqnd")
-mental_health = 6
+script = ExtResource("4_exjxm")
+role = SubResource("Resource_t0304")
+mental_health = 5
 intelligence = 8
 endurance = 5
-discipline = 5
+discipline = 8
 motivation = 8
 money = 300
-buffs = Array[StringName]([&"motivated"])
+buffs = Array[StringName]([&"disciplined", &"motivated"])
