@@ -1,6 +1,6 @@
 # Création de personnage
 
-La scène [character_creation.tscn](character_creation/UI/character_creation.tscn) est la scène de démarrage du projet. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans [created_player.tres](character_creation/Data/out/created_player.tres). Ce fichier sert de modèle aux autres scènes.
+La scène [character_creation.tscn](character_creation/UI/character_creation.tscn) est ouverte par le bouton « Commencer » du menu principal. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans `user://created_player.tres`, hors du dépôt. Ce fichier sert de modèle aux autres scènes.
 
 ## Choix du rôle et répartition des points
 
@@ -9,8 +9,8 @@ Les trois rôles disposent chacun de **5 points** et de **300 €** au départ. 
 | Rôle | Santé mentale | Intelligence | Endurance | Discipline | Motivation |
 |---|---:|---:|---:|---:|---:|
 | Étudiant natif | 8 | 5 | 5 | 5 | 5 |
-| Étudiant étranger | 6 | 8 | 5 | 5 | 8 |
-| Étudiant résident | 7 | 7 | 5 | 6 | 8 |
+| Étudiant étranger | 5 | 8 | 5 | 5 | 8 |
+| Étudiant résident | 6 | 4 | 5 | 4 | 4 |
 
 Chaque cran ajouté coûte un point. Redescendre le curseur restitue le point investi. Le repère indique la valeur de départ du rôle, qui sert de minimum. Le maximum est **10**. Changer de rôle avant la confirmation recommence la répartition avec les valeurs du nouveau rôle.
 
@@ -34,7 +34,7 @@ Chaque message remplace le précédent, clignote deux fois et relance le décomp
 - [PlayerRole](character_creation/Data/player_role.gd) définit le nom, le portrait, les valeurs de départ, les effets initiaux et la liste de cartes du rôle (`cards`). Pour proposer un nouveau rôle, créer une ressource `PlayerRole`, puis l’ajouter au tableau **Roles** de la scène dans l’inspecteur.
 - [StatRow](character_creation/UI/stat_row.gd) transmet les mouvements de son curseur au brouillon. Celui-ci vérifie le budget et les limites, puis avertit l’interface via le signal `changed`.
 - À la confirmation, `CharacterDraft.finish()` verrouille la répartition et crée un [Player](character_creation/Data/player.gd) contenant le rôle, les cinq valeurs finales, l’argent et les identifiants des effets. La logique de jeu peut ensuite utiliser ces identifiants pour appliquer les effets.
-- [L’interface](character_creation/UI/character_creation.gd) enregistre une copie dans `res://character_creation/Data/out/created_player.tres`, en remplaçant le modèle précédent. Après une sauvegarde réussie, elle émet `character_created` sans argument et ouvre la scène **Next Scene** si elle est renseignée.
+- [L’interface](character_creation/UI/character_creation.gd) enregistre une copie dans `user://created_player.tres`, en remplaçant le modèle précédent. Après une sauvegarde réussie, elle émet `character_created` sans argument et ouvre l'emploi du temps (`InterfaceEDT.tscn`).
 
 ## Utiliser le personnage dans une autre scène
 
@@ -43,7 +43,7 @@ Ajouter ce script à un nœud de la scène de jeu. Le champ **Player File** de l
 ```gdscript
 extends Node
 
-@export_file("*.tres") var player_file: String = "res://character_creation/Data/out/created_player.tres"
+@export_file("*.tres") var player_file: String = "user://created_player.tres"
 var player: Player
 
 func _ready() -> void:
@@ -56,4 +56,4 @@ func _ready() -> void:
 
 Utiliser cette copie pour la partie et transmettre la même instance aux systèmes qui partagent la progression. Modifier son argent, ses caractéristiques ou ses listes d’effets préserve le modèle enregistré. `copy()` duplique aussi le rôle, mais les ressources externes référencées par celui-ci, comme le portrait ou une carte, peuvent rester partagées.
 
-Le fichier fourni dans le dépôt peut correspondre à une création antérieure. Pour obtenir un modèle aux valeurs actuelles des rôles, confirmer un nouveau personnage dans l’éditeur.
+Le personnage n'est pas enregistré dans le dépôt : chaque création remplace le fichier précédent. 

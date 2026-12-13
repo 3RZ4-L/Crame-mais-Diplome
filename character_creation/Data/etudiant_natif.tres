@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="PlayerRole" format=3 uid="uid://cfwbtflmg0xcu"]
 
-[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Data/action_card.gd" id="1_8on3h"]
 [ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/Data/player_role.gd" id="1_44f5g"]
 [ext_resource type="Texture2D" uid="uid://b5c300knqicmt" path="res://Design/portraits/etudiant_natif.png" id="2_o77kb"]
 

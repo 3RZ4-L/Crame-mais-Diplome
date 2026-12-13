@@ -50,7 +50,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
-text = "Ressources financière : "
+text = "Ressources financières : "
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -59,7 +59,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
-text = "Réussite scolaire: "
+text = "Réussite scolaire : "
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -68,6 +68,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
-text = "Santé mentale: "
+text = "Santé mentale : "
 horizontal_alignment = 1
 vertical_alignment = 1

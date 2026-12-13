@@ -6,20 +6,20 @@ const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_ro
 
 const STAT_TITLES: Dictionary[StringName, String] = {
 	&"mental_health" : "Santé mentale",
-	&"intelligence" : "Intellignece",
+	&"intelligence" : "Intelligence",
 	&"endurance" : "Endurance",
 	&"discipline" : "Discipline",
 	&"motivation" : "Motivation"
 }
 
 const EFFECT_TEXT: Dictionary[StringName, String] = {
-	&"disciplined" : "Discipline : pertes de santé mentale -50%",
-	&"undisciplined" : "Faible discipline : pertes de santé mentale +50%",
-	&"motivated" : "Motivation : gains d'intellignece +50%",
-	&"unmotivated" : "Faible motivation : gains d'intelligence -50%",
-	&"resilient" : "Endurante : possibilité d'aller au deuxième cours après une nuit blanche",
-	&"delicate" : "pass all day",
-	&"run-down" : "Toutes vos caractéristiques sont réduites de 1"
+	&"disciplined" : "Discipline : pertes de santé mentale -50 %",
+	&"undisciplined" : "Faible discipline : pertes de santé mentale +50 %",
+	&"motivated" : "Motivation : gains d'intelligence +50 %",
+	&"unmotivated" : "Faible motivation : gains d'intelligence -50 %",
+	&"resilient" : "Endurance : tu peux aller au deuxième cours après une nuit blanche",
+	&"delicate" : "Faible endurance",
+	&"run-down" : "Toutes tes caractéristiques sont réduites de 1"
 }
 
 @export var roles: Array[PlayerRole] = []
@@ -52,7 +52,7 @@ func _ready()->void:
 	confirm_button.disabled = true
 	
 	role_selector.clear()
-	role_selector.add_item("Cliquer pour choisir un class")
+	role_selector.add_item("Choisir une classe")
 	role_selector.set_item_disabled(0, true)
 	
 	if roles.is_empty() or roles.has(null):
@@ -123,14 +123,14 @@ func _on_confirm_pressed()->void:
 	if player == null:
 		return
 		
-	var div_err := DirAccess.make_dir_recursive_absolute("res://character_creation/Data/out")
+	var div_err := DirAccess.make_dir_recursive_absolute("user://")
 	
 	if div_err != OK:
 		push_error("Unable to create folder: %s" % error_string(div_err))
 		confirm_button.disabled = false
 		return
 		
-	var save_err := ResourceSaver.save(player.copy(), "res://character_creation/Data/out/created_player.tres")
+	var save_err := ResourceSaver.save(player.copy(), "user://created_player.tres")
 	if save_err != OK:
 		push_error("Unable to save player: %s" % error_string(save_err))
 		confirm_button.disabled = false;
@@ -187,7 +187,7 @@ func _update_notifs()->void:
 			
 	for eff_id in _prev_deBuff:
 		if not debuffs.has(eff_id):
-			_add_notif("Debuff supprimé : %s" %EFFECT_TEXT.get(eff_id), &"NotificationGood")
+			_add_notif("Debuff supprimé : %s" %EFFECT_TEXT.get(eff_id, str(eff_id)), &"NotificationGood")
 			
 	_prev_buff = buffs.duplicate()
 	_prev_deBuff = debuffs.duplicate()
@@ -203,7 +203,7 @@ func _refresh_ui()->void:
 	if draft.is_complete():
 		points_label.text = "Personnage créé"
 	else:
-		points_label.text = "Vous avez : %d choix à faire"%draft.get_available_points()
+		points_label.text = "Points à répartir : %d"%draft.get_available_points()
 		
 	money_label.text = "Argent : %d €" %draft.get_remaining_money()
 		
@@ -231,7 +231,7 @@ func _refresh_ui()->void:
 		)
 		
 	if lines.is_empty():
-		effects_label.text = "Aucune effet actif"
+		effects_label.text = "Aucun effet actif"
 	else:
 		effects_label.text = "\n".join(lines)
 		

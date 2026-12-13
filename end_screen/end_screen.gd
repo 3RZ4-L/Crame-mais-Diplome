@@ -1,6 +1,6 @@
 extends Control
 
-## Scène lancée quand on clique sur "Rejouer" (à changer quand le menu principal sera branché)
+## Scène lancée quand on clique sur "Rejouer" : retour au menu principal
 const GAME_SCENE := "res://main_menu/main_menu.tscn"
 
 @onready var _titre: Label = %Titre

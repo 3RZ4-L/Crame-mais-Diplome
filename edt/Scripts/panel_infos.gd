@@ -11,9 +11,9 @@ func _ready() -> void:
 ## Met à jour la barre du haut et la fiche en étoiles
 ## (le signal joueur_modifie du panel de cartes est relié à afficher() dans InterfaceEDT.tscn)
 func afficher(joueur: Player) -> void:
-	%LblReussite.text = "Réussite scolaire: " + str(_reussite(joueur))
-	%LblRessources.text = "Ressources financière : " + str(joueur.money)
-	%LblSanteMentale.text = "Santé mentale: " + str(joueur.mental_health)
+	%LblReussite.text = "Réussite scolaire : " + str(_reussite(joueur))
+	%LblRessources.text = "Ressources financières : " + str(joueur.money)
+	%LblSanteMentale.text = "Santé mentale : " + str(joueur.mental_health)
 	_popup.afficher(joueur)
 
 func _reussite(joueur: Player) -> int:
