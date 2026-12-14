@@ -1,6 +1,8 @@
 class_name PanelCartes
 extends Panel
 
+@export var click_sound: AudioStream = preload("res://audio/soundFX/ui_click.mp3")
+
 signal placer(card: ActionCard)
 signal semaine_changee(semaine: int)
 signal joueur_modifie(joueur: Player)
@@ -111,7 +113,8 @@ func _maj_bouton_semaine() -> void:
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
-	SoundFX.play_effect()
+	SoundFX.play_effect(click_sound)
+	await SoundFX.finished
 	if manager.is_last_week():
 		_terminer_partie()
 		return
@@ -210,6 +213,7 @@ func _laisser_passer_la_molette(view: CardView) -> void:
 		bouton.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _on_card_clicked(view: CardView) -> void:
+	SoundFX.play_effect(click_sound)
 	placer.emit(view.card)
 
 ## Appelé par l'EDT une fois la carte réellement posée dans la grille
