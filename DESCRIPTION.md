@@ -47,11 +47,11 @@ extends Node
 var player: Player
 
 func _ready() -> void:
-    var template := ResourceLoader.load(player_file, "", ResourceLoader.CACHE_MODE_IGNORE) as Player
-    if template == null:
-        push_error("Impossible de charger le personnage : %s" % player_file)
-        return
-    player = template.copy()
+	var template := ResourceLoader.load(player_file, "", ResourceLoader.CACHE_MODE_IGNORE) as Player
+	if template == null:
+		push_error("Impossible de charger le personnage : %s" % player_file)
+		return
+	player = template.copy()
 ```
 
 Utiliser cette copie pour la partie et transmettre la même instance aux systèmes qui partagent la progression. Modifier son argent, ses caractéristiques ou ses listes d’effets préserve le modèle enregistré. `copy()` duplique aussi le rôle, mais les ressources externes référencées par celui-ci, comme le portrait ou une carte, peuvent rester partagées.
