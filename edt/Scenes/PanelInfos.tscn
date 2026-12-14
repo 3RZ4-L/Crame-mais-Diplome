@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://disxvaf18q23l"]
 
-[ext_resource type="Script" uid="uid://6qsaer6l72gw" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
+[ext_resource type="Script" uid="uid://vb8j0y43rtyi" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_icon"]
 
 [node name="PanelInfos" type="Panel" unique_id=1073203586]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 64)
 offset_right = 1152.0
-offset_bottom = 40.0
+offset_bottom = 64.0
 script = ExtResource("1_infos")
 
 [node name="Marge" type="MarginContainer" parent="." unique_id=252314913]
@@ -44,29 +44,55 @@ focus_mode = 0
 mouse_filter = 2
 flat = true
 
-[node name="LblRessources" type="Label" parent="Marge/Ligne" unique_id=1280592180]
+[node name="Ligne2" type="HBoxContainer" parent="Marge/Ligne" unique_id=1031262597]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LblStats" type="Label" parent="Marge/Ligne/Ligne2" unique_id=569179717]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 17
+text = "❤️ ☆☆☆☆☆  🧠 ☆☆☆☆☆  🔥 ☆☆☆☆☆  🎯 ☆☆☆☆☆  💪 ☆☆☆☆☆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LblEffets" type="Label" parent="Marge/Ligne/Ligne2" unique_id=106557188]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "✨ Aucun   💀 Aucun"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="LblRessources" type="Label" parent="Marge/Ligne/Ligne2" unique_id=1280592180]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 text = "Ressources"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LblScore" type="Label" parent="Marge/Ligne" unique_id=1244997185]
+[node name="Popup" type="PanelContainer" parent="." unique_id=1900012345]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-text = "Score :"
-horizontal_alignment = 1
-vertical_alignment = 1
+visible = false
+top_level = true
+z_index = 100
+layout_mode = 0
+mouse_filter = 2
 
-[node name="LblSanteMentale" type="Label" parent="Marge/Ligne" unique_id=1569261814]
+[node name="PopupLabel" type="Label" parent="Popup" unique_id=1900012346]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-text = "Santé mentale: "
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 15
+text = "✨ Buffs
+  Aucun
+
+💀 Debuffs
+  Aucun"
+autowrap_mode = 2
